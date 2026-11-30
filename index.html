@@ -413,23 +413,12 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <div class="table-wrap"><table id="cartTable"><colgroup><col style="width:39%" /><col style="width:15%" /><col style="width:20%" /><col style="width:19%" /><col style="width:7%" /></colgroup><thead><tr><th>商品</th><th>数量</th><th>单价</th><th>小计</th><th></th></tr></thead><tbody id="cartBody"></tbody></table></div>
 <div class="empty" id="empty"><div class="empty-icon">＋</div>还没有商品<br />请从左侧添加商品</div>
 <div class="summary"><div class="sum-label"><span id="modeSummary">11月活动</span><strong id="pieces">0 件</strong></div><div class="promo-breakdown" id="promoBreakdown" hidden><div class="promo-breakdown-line"><span>活动折后商品小计</span><strong id="promoEligibleSubtotal">¥0.00</strong></div><div class="promo-breakdown-line" id="promoExcludedRow" hidden><span>其中：原价商品</span><strong id="promoExcludedSubtotal">¥0.00</strong></div><div class="promo-breakdown-line"><span id="promoThresholdLabel">活动满减（未达门槛）</span><strong id="promoDiscount">-¥0.00</strong></div></div><div class="total-line"><span>订单总额</span><strong id="grandTotal">¥0.00</strong></div><div id="warning" class="warning" hidden></div></div>
-<div class="actions"><button type="button" class="btn primary" id="copy">复制订单</button><button type="button" class="btn" id="csv">导出 CSV</button><button type="button" class="btn muted" id="clear">清空商品</button></div>
+<div class="actions"><button type="button" class="btn" id="csv">导出 CSV</button><button type="button" class="btn muted" id="clear">清空商品</button></div>
 </section>
 </div>
 <p class="hint sales-only"><b>价格说明：</b>11月活动每款商品单独定价（部分8折、部分原价、三件套特价）；<b>全部商品</b>都按活动折后订单总额参加满500减25／满1000减100，只享最高一档。代理价仍按商品折扣计算，面膜代理订单满50盒时每盒¥38（进货价）。两种优惠不叠加。金额不含运费。收货地址仅在复制订单时填写；粘贴识别的地址会在复制对话框自动带入。</p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
-<div class="backdrop" id="copyModal" role="presentation">
-<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="modal-top"><div><h2 id="modalTitle">复制私域订单</h2><p>可以选择添加收货地址，也可以直接复制无地址版本。</p></div><button class="close" id="closeModal" type="button" aria-label="关闭">×</button></div>
-<label for="shippingAddress">收货地址 <span class="optional">选填，仅用于本次复制</span></label>
-<textarea id="shippingAddress" placeholder="收件人、手机、详细地址；或填写“自提”"></textarea>
-<div style="display:flex;justify-content:flex-end;margin-top:8px"><button type="button" class="btn" id="selfPickup">填写“自提”</button></div>
-<div class="copy-preview-title">复制内容预览</div><div class="copy-preview" id="copyPreview"></div>
-<div class="dialog-actions"><button class="btn" type="button" id="copyNoAddress">复制（不含地址）</button><button class="btn" type="button" id="copyWithAddress">复制（含地址）</button><button class="btn primary" type="button" id="copyAndOpenFeishu">复制并打开飞书表单</button></div>
-<div class="caption">收货地址仅用于本次复制，不会出现在主界面，也不会保存。</div>
-</section>
-</div>
 <script>
 const products = [{"cat":"植物纯露","name":"玫瑰天竺葵纯露","spec":"100ml","retail":69,"factor":0.6,"special":null,"pending":false,"id":0,"promoEligible":true},{"cat":"植物纯露","name":"玫瑰天竺葵纯露","spec":"500ml","retail":345,"factor":0.6,"special":null,"pending":false,"id":1,"promoEligible":true},{"cat":"植物纯露","name":"玫瑰天竺葵纯露","spec":"1000ml","retail":586,"factor":0.6,"special":null,"pending":false,"id":2,"promoEligible":true},{"cat":"植物纯露","name":"墨红玫瑰纯露","spec":"100ml","retail":69,"factor":0.6,"special":null,"pending":false,"id":3,"promoEligible":true},{"cat":"植物纯露","name":"墨红玫瑰纯露","spec":"500ml","retail":345,"factor":0.6,"special":null,"pending":false,"id":4,"promoEligible":true},{"cat":"植物纯露","name":"墨红玫瑰纯露","spec":"1000ml","retail":586,"factor":0.6,"special":null,"pending":false,"id":5,"promoEligible":true},{"cat":"植物纯露","name":"薰衣草纯露","spec":"100ml","retail":69,"factor":0.6,"special":null,"pending":false,"id":6,"promoEligible":true},{"cat":"植物纯露","name":"薰衣草纯露","spec":"500ml","retail":345,"factor":0.6,"special":null,"pending":false,"id":7,"promoEligible":true},{"cat":"植物纯露","name":"薰衣草纯露","spec":"1000ml","retail":586,"factor":0.6,"special":null,"pending":false,"id":8,"promoEligible":true},{"cat":"植物纯露","name":"百里香纯露","spec":"100ml","retail":45,"factor":0.6,"special":null,"pending":false,"id":9,"promoEligible":true},{"cat":"植物纯露","name":"百里香纯露","spec":"500ml","retail":225,"factor":0.6,"special":null,"pending":false,"id":10,"promoEligible":true},{"cat":"植物纯露","name":"百里香纯露","spec":"1000ml","retail":380,"factor":0.6,"special":null,"pending":false,"id":11,"promoEligible":true},{"cat":"植物纯露","name":"迷迭香纯露","spec":"100ml","retail":45,"factor":0.6,"special":null,"pending":false,"id":12,"promoEligible":true},{"cat":"植物纯露","name":"迷迭香纯露","spec":"500ml","retail":225,"factor":0.6,"special":null,"pending":false,"id":13,"promoEligible":true},{"cat":"植物纯露","name":"迷迭香纯露","spec":"1000ml","retail":380,"factor":0.6,"special":null,"pending":false,"id":14,"promoEligible":true},{"cat":"植物纯露","name":"薄荷纯露","spec":"100ml","retail":45,"factor":0.6,"special":null,"pending":false,"id":15,"promoEligible":true},{"cat":"植物纯露","name":"薄荷纯露","spec":"500ml","retail":225,"factor":0.6,"special":null,"pending":false,"id":16,"promoEligible":true},{"cat":"植物纯露","name":"薄荷纯露","spec":"1000ml","retail":380,"factor":0.6,"special":null,"pending":false,"id":17,"promoEligible":true},{"cat":"植物纯露","name":"大马士革玫瑰纯露","spec":"50ml","retail":59,"factor":0.6,"special":null,"pending":false,"id":18,"promoEligible":true},{"cat":"植物纯露","name":"大马士革玫瑰纯露","spec":"200ml","retail":188,"factor":0.6,"special":null,"pending":false,"id":19,"promoEligible":true},{"cat":"植物纯露","name":"大马士革玫瑰纯露","spec":"500ml","retail":470,"factor":0.6,"special":null,"pending":false,"id":20,"promoEligible":true},{"cat":"植物纯露","name":"大马士革玫瑰纯露","spec":"1000ml","retail":940,"factor":0.6,"special":null,"pending":false,"id":21,"promoEligible":true},{"cat":"植物护肤","name":"护肤三件套","spec":"套","retail":368,"factor":0.6,"special":null,"pending":false,"id":22,"promoEligible":true},{"cat":"植物护肤","name":"大马士革玫瑰面膜","spec":"1盒（5片）","retail":88,"factor":0.6,"special":{"minQty":50,"price":38},"pending":false,"id":23,"promoEligible":true},{"cat":"植物护肤","name":"洋甘菊保湿霜","spec":"100g","retail":149,"factor":0.6,"special":null,"pending":false,"id":24,"promoEligible":true},{"cat":"植物护肤","name":"阿苏果乳","spec":"100ml","retail":199,"factor":0.6,"special":null,"pending":false,"id":25,"promoEligible":true},{"cat":"植物护肤","name":"植物卸妆油","spec":"100ml","retail":99,"factor":0.8,"special":null,"pending":false,"id":26,"promoEligible":true},{"cat":"植物护肤","name":"植物护肤油","spec":"20ml","retail":70,"factor":0.8,"special":null,"pending":false,"id":27,"promoEligible":true},{"cat":"植物护肤","name":"植物润唇膏","spec":"2支","retail":60,"factor":0.9,"special":null,"pending":false,"id":28,"promoEligible":true},{"cat":"植物护肤","name":"植物口红","spec":"1支","retail":68,"factor":0.9,"special":null,"pending":false,"id":29,"promoEligible":true},{"cat":"植物护肤","name":"眼霜","spec":"18g","retail":88,"factor":0.9,"special":null,"pending":false,"id":30,"promoEligible":true},{"cat":"植物护肤","name":"植物防晒面霜 SPF50","spec":"瓶","retail":98,"factor":0.8,"special":null,"pending":false,"id":31,"promoEligible":true},{"cat":"自产精油","name":"开运招财精油","spec":"10ml","retail":158,"factor":0.8,"special":null,"pending":false,"id":32,"promoEligible":true},{"cat":"自产精油","name":"提神醒脑精油","spec":"10ml","retail":88,"factor":0.8,"special":null,"pending":false,"id":33,"promoEligible":true},{"cat":"精油与洗护","name":"万用滴","spec":"瓶","retail":75,"factor":0.9,"special":null,"pending":false,"id":34,"promoEligible":true},{"cat":"精油与洗护","name":"生姜洗发水","spec":"600g","retail":139,"factor":0.9,"special":null,"pending":false,"id":35,"promoEligible":true},{"cat":"精油与洗护","name":"生姜护发液","spec":"400ml","retail":159,"factor":0.9,"special":null,"pending":false,"id":36,"promoEligible":true},{"cat":"精油与洗护","name":"染发膏·黑色","spec":"盒","retail":50,"factor":0.9,"special":null,"pending":false,"id":37,"promoEligible":true},{"cat":"精油与洗护","name":"染发膏·浅棕色","spec":"盒","retail":50,"factor":0.9,"special":null,"pending":false,"id":38,"promoEligible":true},{"cat":"精油与洗护","name":"染发膏·深棕色","spec":"盒","retail":50,"factor":0.9,"special":null,"pending":false,"id":39,"promoEligible":true},{"cat":"天然清洁","name":"酵素洗衣液","spec":"瓶","retail":59,"factor":0.9,"special":null,"pending":false,"id":40,"promoEligible":true},{"cat":"天然清洁","name":"酵素洗碗液","spec":"瓶","retail":59,"factor":0.9,"special":null,"pending":false,"id":41,"promoEligible":true},{"cat":"天然食品","name":"元气大米","spec":"份","retail":188,"factor":0.9,"special":null,"pending":false,"id":42,"promoEligible":true},{"cat":"天然食品","name":"纳豆酱油","spec":"瓶","retail":68,"factor":0.8,"special":null,"pending":false,"id":43,"promoEligible":true},{"cat":"天然食品","name":"红糖","spec":"2斤","retail":88,"factor":0.9,"special":null,"pending":false,"id":44,"promoEligible":true},{"cat":"天然食品","name":"古法酸梅粉","spec":"500g","retail":58,"factor":0.8,"special":null,"pending":false,"id":45,"promoEligible":true},{"cat":"天然食品","name":"井盐","spec":"500g","retail":55,"factor":0.9,"special":null,"pending":false,"id":46,"promoEligible":true},{"cat":"天然食品","name":"野生红茶","spec":"罐","retail":198,"factor":0.8,"special":null,"pending":false,"id":47,"promoEligible":true},{"cat":"天然食品","name":"墨红玫瑰干花","spec":"份","retail":108,"factor":0.8,"special":null,"pending":false,"id":48,"promoEligible":true},{"cat":"天然食品","name":"油鸡枞","spec":"1斤装","retail":188,"factor":0.9,"special":null,"pending":false,"id":49,"promoEligible":true}];
 const novemberConfig = {"0":{"rate":0.8,"fixed":null,"note":""},"1":{"rate":0.8,"fixed":null,"note":""},"2":{"rate":0.8,"fixed":null,"note":""},"3":{"rate":0.8,"fixed":null,"note":""},"4":{"rate":0.8,"fixed":null,"note":""},"5":{"rate":0.8,"fixed":null,"note":""},"6":{"rate":0.8,"fixed":null,"note":""},"7":{"rate":0.8,"fixed":null,"note":""},"8":{"rate":0.8,"fixed":null,"note":""},"9":{"rate":0.8,"fixed":null,"note":""},"10":{"rate":0.8,"fixed":null,"note":""},"11":{"rate":0.8,"fixed":null,"note":""},"12":{"rate":0.8,"fixed":null,"note":""},"13":{"rate":0.8,"fixed":null,"note":""},"14":{"rate":0.8,"fixed":null,"note":""},"15":{"rate":0.8,"fixed":null,"note":""},"16":{"rate":0.8,"fixed":null,"note":""},"17":{"rate":0.8,"fixed":null,"note":""},"18":{"rate":0.8,"fixed":null,"note":""},"19":{"rate":0.8,"fixed":null,"note":""},"20":{"rate":0.8,"fixed":null,"note":""},"21":{"rate":0.8,"fixed":null,"note":""},"22":{"rate":1.0,"fixed":340,"note":"活动页面显示三件套¥340"},"23":{"rate":0.8,"fixed":null,"note":"单盒8折；截图另列10盒7.5折；代理50盒进货价不叠加"},"24":{"rate":0.8,"fixed":null,"note":""},"25":{"rate":0.8,"fixed":null,"note":""},"26":{"rate":0.8,"fixed":null,"note":""},"27":{"rate":0.8,"fixed":null,"note":""},"28":{"rate":0.8,"fixed":null,"note":""},"29":{"rate":0.8,"fixed":null,"note":""},"30":{"rate":1.0,"fixed":null,"note":""},"31":{"rate":1.0,"fixed":null,"note":"截图未显示活动折价；代理8折≠本次活动8折"},"32":{"rate":1.0,"fixed":null,"note":"截图显示原价"},"33":{"rate":1.0,"fixed":null,"note":"截图显示原价"},"34":{"rate":1.0,"fixed":null,"note":""},"35":{"rate":1.0,"fixed":null,"note":""},"36":{"rate":1.0,"fixed":null,"note":""},"37":{"rate":1.0,"fixed":null,"note":""},"38":{"rate":1.0,"fixed":null,"note":""},"39":{"rate":1.0,"fixed":null,"note":""},"40":{"rate":1.0,"fixed":null,"note":""},"41":{"rate":1.0,"fixed":null,"note":""},"42":{"rate":1.0,"fixed":null,"note":"活动原价；历史内部表另有代理9折，需单独核对"},"43":{"rate":0.8,"fixed":null,"note":""},"44":{"rate":1.0,"fixed":null,"note":""},"45":{"rate":0.8,"fixed":null,"note":""},"46":{"rate":1.0,"fixed":null,"note":""},"47":{"rate":0.8,"fixed":null,"note":""},"48":{"rate":0.8,"fixed":null,"note":""},"49":{"rate":1.0,"fixed":null,"note":""}};
@@ -493,7 +482,7 @@ function renderOrder(){const d=calculate();const body=$('cartBody');body.replace
  $('modeSummary').textContent=priceTypeLabel();$('grandTotal').textContent=d.missing.length?'待确认':money(d.total);
  $('promoBreakdown').hidden=priceMode!=='november';$('promoEligibleSubtotal').textContent=money(d.subtotalBeforePromo);$('promoExcludedRow').hidden=!d.promoExcludedSubtotal;$('promoExcludedSubtotal').textContent=money(d.promoExcludedSubtotal);$('promoDiscount').textContent='-'+money(d.promoDiscount);$('promoThresholdLabel').textContent=d.promoDiscount===10000?'活动满减（满1,000减100）':d.promoDiscount===2500?'活动满减（满500减25）':'活动满减（未达门槛）';
  $('warning').hidden=!d.missing.length;$('warning').textContent=d.missing.length?(priceMode==='special'?'请填写有效的特殊折扣（例如 7.5 折），才能计算完整总额。':`代理价尚未确认：${[...new Set(d.missing)].join('、')}。请在上方单价栏填写约定价格，才能计算完整总额。`):'';
- if($('copyModal').classList.contains('open'))updatePreview();
+ 
 }
 function setMode(mode){priceMode=mode;$('discountField').hidden=mode!=='special';$('novemberNote').hidden=mode!=='november';$('internalInfoRow').hidden=mode!=='internal';$('internalInfoRow').style.display=mode==='internal'?'grid':'none';
 for(const name of ['retail','agent','special','november','internal']){const btn=$(name+'Mode');const on=(mode===name);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on))}renderCatalog();renderOrder()}
@@ -517,22 +506,16 @@ function copyText(includeAddress){
  if(shipEl&&shipEl.value)lines.push('发货状态：'+shipEl.value);
  if(includeAddress&&$('shippingAddress').value.trim())lines.push('收货地址：'+$('shippingAddress').value.trim());
  return lines.join('\n');}
-function updatePreview(){const inc=!!$('shippingAddress').value.trim();$('copyPreview').textContent=copyText(inc)}
-function openModal(){if(!validateAgency())return;if(!cart.size){showToast('请先添加商品');return}if(!$('orderDate').value){$('orderDate').focus();showToast('请填写订单日期');return}if(!$('customerName').value.trim()){$('customerName').focus();showToast(priceMode==='internal'?'请填写领用/受赠人姓名':'请填写姓名');return}
- if(priceMode==='internal'&&!$('internalPurpose').value.trim()){$('internalPurpose').focus();showToast('请填写用途说明');return}if(calculate().missing.length){showToast(priceMode==='special'?'请先填写特殊折扣':'请先补全商品单价');return}
- $('shippingAddress').value=importedAddress;$('copyModal').classList.add('open');document.body.style.overflow='hidden';updatePreview();$('shippingAddress').focus();}
-function closeModal(){$('copyModal').classList.remove('open');document.body.style.overflow='';$('shippingAddress').value='';$('copy').focus()}
-async function writeClipboard(value){try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(value);return true}catch(e){let area=document.createElement('textarea');area.value=value;area.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}area.remove();return ok}}
-async function doCopy(includeAddress){if(includeAddress&&!$('shippingAddress').value.trim()){showToast('请填写地址，或选择“不含地址”');$('shippingAddress').focus();return}const text=copyText(includeAddress);const ok=await writeClipboard(text);if(ok){closeModal();showToast('私域订单已复制，可以粘贴到微信')}else{$('copyPreview').textContent=text;showToast('自动复制失败，请手动选中预览文字复制')}}
+
 function exportCSV(){if(!validateAgency())return;if(!cart.size){showToast('请先添加商品');return}const d=calculate();const lines=[['日期',$('orderDate').value],['姓名',$('customerName').value],['渠道',orderChannel],['下单人',$('orderPlacedBy').value.trim()||$('customerName').value.trim()],['价格类型',priceTypeLabel()],['是否代理单',isAgency()?'是':'否'],['代理名称',isAgency()?$('agencyName').value.trim():''],[],['商品','规格','数量','单价','小计']];for(const r of d.rows)lines.push([r.p.name,r.p.spec,r.qty,r.unit==null?'待确认':(r.unit/100).toFixed(2),r.subtotal==null?'待确认':(r.subtotal/100).toFixed(2)]);if(priceMode==='november'){lines.push(['活动折后小计（全商品）','','','',(d.promoEligibleSubtotal/100).toFixed(2)]);if(d.promoExcludedSubtotal)lines.push(['其中原价商品','','','',(d.promoExcludedSubtotal/100).toFixed(2)]);lines.push(['活动满减','','','','-'+(d.promoDiscount/100).toFixed(2)]);}lines.push(['订单总额','','','',d.missing.length?'待确认':(d.total/100).toFixed(2)]);
  const safe=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const csv='\ufeff'+lines.map(row=>row.map(safe).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='彩田_私域订单_'+($('orderDate').value||'')+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('已导出 CSV')}
 $('serviceChannel').addEventListener('click',()=>setChannel('客服微信'));$('keleChannel').addEventListener('click',()=>setChannel('可乐微信'));
 $('retailMode').addEventListener('click',()=>setMode('retail'));$('agentMode').addEventListener('click',()=>{setMode('agent');setAgency(true)});$('specialMode').addEventListener('click',()=>setMode('special'));$('novemberMode').addEventListener('click',()=>setMode('november'));$('internalMode').addEventListener('click',()=>{setMode('internal');setAgency(false);});$('discountRate').addEventListener('input',()=>{renderCatalog();renderOrder()});
 $('search').addEventListener('input',renderCatalog);$('category').addEventListener('change',renderCatalog);
-$('copy').addEventListener('click',openModal);$('closeModal').addEventListener('click',closeModal);$('shippingAddress').addEventListener('input',updatePreview);$('selfPickup').addEventListener('click',()=>{$('shippingAddress').value='自提';updatePreview()});
-$('copyNoAddress').addEventListener('click',()=>doCopy(false));$('copyWithAddress').addEventListener('click',()=>doCopy(true));
-$('copyModal').addEventListener('click',e=>{if(e.target===$('copyModal'))closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('copyModal').classList.contains('open'))closeModal()});
+$('selfPickup').addEventListener('click',()=>{$('shippingAddress').value='自提';if($('entryShip'))$('entryShip').value='已自提';});
+
+
+
 $('csv').addEventListener('click',exportCSV);
 $('clear').addEventListener('click',()=>{if(cart.size&&confirm('清空当前订单的商品吗？')){cart.clear();manualPrices.clear();renderOrder();showToast('商品已清空')}});
 
@@ -685,7 +668,7 @@ function applyImportedOrder(){if(!pendingImport)return;
  if(p.date)$('orderDate').value=p.date;
  if(p.priceMode){setMode(p.priceMode);if(p.priceMode==='agent')setAgency(true)}
  if(p.agentName){setAgency(true);$('agencyName').value=p.agentName}
- if(p.address)importedAddress=p.address;
+ if(p.address){importedAddress=p.address;$('shippingAddress').value=p.address;}
  renderCatalog();renderOrder();showToast(`已填入${list.length}款商品，请核对订单`);
  $('pasteContent').hidden=true;$('togglePaste').textContent='展开识别';$('togglePaste').setAttribute('aria-expanded','false');
 }
@@ -713,7 +696,8 @@ function tell(s){E('pStatusMsg').textContent=s;}
 function cart(){return carts[mode]}
 function list(){return procMaster.filter(p=>p.recordType===mode&&!p.temporary)}
 function setTopMode(view){const isPurchase=view==='purchase',isExpense=view==='expense';document.body.classList.toggle('purchase-mode',isPurchase);document.body.classList.toggle('expense-mode',isExpense);for(const [id,on] of [['chooseSales',!isPurchase&&!isExpense],['choosePurchase',isPurchase],['chooseExpense',isExpense]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}}
-E('chooseSales').onclick=()=>{setTopMode('sales');};E('choosePurchase').onclick=()=>setTopMode('purchase');E('chooseExpense').onclick=()=>setTopMode('expense');
+function syncBridgeRows(view){const isSale=view==='sales';E('saleStatusRow').hidden=!isSale;E('addrRow').hidden=!isSale;}
+E('chooseSales').onclick=()=>{setTopMode('sales');syncBridgeRows('sales');};E('choosePurchase').onclick=()=>{setTopMode('purchase');syncBridgeRows('purchase');};E('chooseExpense').onclick=()=>{setTopMode('expense');syncBridgeRows('expense');};
 E('pDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function setMode(type){mode=type;const purchase=type==='采购入库';document.body.classList.toggle('dropship-view',!purchase);for(const [id,on] of [['pProcureMode',purchase],['pDropshipMode',!purchase]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}E('pReceiptField').hidden=!purchase;E('pMonthField').hidden=purchase;E('pExtraSource').hidden=purchase;E('pTotalLabel').textContent=meta[type].label;E('pModeHint').textContent=meta[type].hint;E('pSearch').value='';E('pCategory').value='';E('pPaid').value='';tell('');renderCatalog();renderCart()}
 E('pProcureMode').onclick=()=>setMode('采购入库');E('pDropshipMode').onclick=()=>setMode('一件代发货款结算');
@@ -788,7 +772,7 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
 </style>
 <section id="bridge">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-  <h2 style="margin:0">提交到飞书</h2>
+  <h2 style="margin:0">提交到飞书并复制发群</h2>
   <button type="button" class="btn" id="toggleFormCfg" style="font-size:11px;padding:5px 10px;color:#718175">⚙ 更换表单链接</button>
 </div>
 <div id="formCfgRow" style="margin-top:12px" hidden>
@@ -804,8 +788,15 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
     <select id="entryShip"><option value="">未选择</option><option>待发货</option><option>已发货</option><option>已自提</option><option>供应商发货</option><option>广州仓发货</option><option>暂缓发货</option></select>
   </label>
 </div>
+<div id="addrRow" style="margin-bottom:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+    <label for="shippingAddress" style="margin:0">收货地址（或自提）</label>
+    <button type="button" class="btn" id="selfPickup" style="font-size:11px;padding:4px 10px">填写“自提”</button>
+  </div>
+  <textarea id="shippingAddress" placeholder="收件人、手机、详细地址；如果是自提请点右上角「填写“自提”」" style="min-height:68px"></textarea>
+</div>
 <div id="bridgeMainActions">
-  <button class="btn primary" id="bridgeCopyAndGo" type="button">提交到飞书（自动预填）</button>
+  <button class="btn primary" id="bridgeCopyAndGo" type="button">提交到飞书并复制（发私域群）</button>
 </div>
 <p id="bridgeStatus" role="status"></p>
 <textarea id="bridgeReceipt" aria-label="已复制内容预览" readonly hidden></textarea>
@@ -860,14 +851,6 @@ async function copyTextSafe(txt){
   return ok;
 }
 
-$('copyAndOpenFeishu').addEventListener('click',async()=>{
-  const inc=!!$('shippingAddress').value.trim();
-  const txt=copyText(inc);
-  const ok=await copyTextSafe(txt);
-  closeModal();
-  openFeishuForm(txt);
-  showToast(ok?'已自动预填并打开飞书表单，核对后直接点提交即可':'已打开飞书表单，请从下方框手动复制文本');
-});
 
 
 
@@ -884,11 +867,19 @@ E('bridgeCopyAndGo').addEventListener('click',async()=>{
       if(!$('customerName').value.trim()){$('customerName').focus();showToast(priceMode==='internal'?'请填写领用/受赠人姓名':'请先填写客户姓名');return;}
  if(priceMode==='internal'&&!$('internalPurpose').value.trim()){$('internalPurpose').focus();showToast('请填写用途说明');return;}
       if(calculate().missing.length){showToast('请先补全单价或折扣');return;}
-      txt=copyText(!!(importedAddress||$('shippingAddress').value.trim()));
+      const addrText=($('shippingAddress').value.trim()||importedAddress||'').trim();
+      if(addrText&&!$('shippingAddress').value.trim())$('shippingAddress').value=addrText;
+      const hasAddr=!!addrText;
+      if(!hasAddr && $('entryShip')?.value!=='已自提' && priceMode!=='internal'){
+        $('shippingAddress').focus();
+        showToast('请先填写收货地址，或点击「填写“自提”」');
+        return;
+      }
+      txt=copyText(hasAddr);
     }
     const ok=await copyTextSafe(txt);
     openFeishuForm(txt);
-    status(ok?'✅ 已自动预填并打开飞书表单（同时已写入剪贴板），核对后直接点提交即可。':'⚠️ 自动复制失败，请手动复制下方文本框内容并提交到飞书。');
+    status(ok?'✅ 已打开飞书表单（请在新页面点「提交」），同时订单已复制进剪贴板，可直接粘贴发到私域群！':'⚠️ 已打开飞书表单；自动复制失败，请手动复制下方文本框内容发群。');
   }catch(e){
     status(e.message||'请先补齐单据信息');
   }
