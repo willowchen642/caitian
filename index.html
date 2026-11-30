@@ -810,7 +810,7 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
 </div>
 <div id="bridgeMainActions">
   <button class="btn primary" id="bridgeCopyAndGo" type="button">一键复制当前单据并打开飞书表单</button>
-  <button class="btn" id="bridgeOpenFeishuOnly" type="button">直接打开飞书表单</button>
+  
 </div>
 <p id="bridgeStatus" role="status"></p>
 <textarea id="bridgeReceipt" aria-label="已复制内容预览" readonly hidden></textarea>
@@ -875,7 +875,7 @@ $('copyAndOpenFeishu').addEventListener('click',async()=>{
   showToast(ok?'已自动预填并打开飞书表单，核对后直接点提交即可':'已打开飞书表单，请从下方框手动复制文本');
 });
 
-E('bridgeOpenFeishuOnly').addEventListener('click',()=>openFeishuForm(''));
+
 
 E('bridgeCopyAndGo').addEventListener('click',async()=>{
   try{
