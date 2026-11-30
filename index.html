@@ -28,7 +28,7 @@ h2{font-size:16px;line-height:1.3;margin:0;color:var(--ink);font-weight:770}
 .field input,.field select,.searchbar input,.searchbar select,.modal textarea{width:100%;min-width:0;border:1px solid #d5e0d7;background:#fff;color:var(--ink);border-radius:8px;outline:none}
 .field input,.field select{height:44px;padding:0 12px}
 .field input:focus,.field select:focus,.searchbar input:focus,.searchbar select:focus,.modal textarea:focus,.qty:focus,.manual:focus{border-color:#5c9972;box-shadow:0 0 0 3px rgba(65,127,80,.13)}
-.mode-toggle{height:44px;padding:4px;display:flex;gap:5px;background:#f0f4f0;border:1px solid #e2e9e3;border-radius:9px;max-width:100%;width:520px;flex:none}
+.mode-toggle{height:44px;padding:4px;display:flex;gap:5px;background:#f0f4f0;border:1px solid #e2e9e3;border-radius:9px;max-width:100%;width:640px;flex:none}
 .mode-toggle button{flex:1;border:0;border-radius:6px;background:transparent;color:#617468;font-weight:700;font-size:13px;white-space:nowrap}
 .mode-toggle button.active{background:#fff;color:var(--green);box-shadow:0 1px 5px #163b231d}
 .mode-field{grid-column:1/-1}.price-controls{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.discount-field{max-width:190px}.discount-field[hidden]{display:none!important}.discount-help{margin-top:5px;font-size:11px;color:var(--sub)}.promo-note{color:#4c7857;font-size:11.5px;line-height:1.7;margin-top:7px}.promo-breakdown{margin-top:11px;padding-top:11px;border-top:1px dashed #d7e3d9}.promo-breakdown[hidden]{display:none!important}.promo-breakdown-line{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#637566;font-size:12px;margin:5px 0}.promo-breakdown-line strong{color:#2f6348;font-size:12px}.promo-tag{display:inline-block;font-size:10px;line-height:1.5;border-radius:4px;padding:1px 5px;margin-left:5px;background:#eaf5ec;color:#2f6348}.promo-tag.excluded{background:#f6f2ec;color:#866c48}
@@ -289,7 +289,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
   <span class="mode-caption">录单类型</span>
   <button type="button" class="entry-tab active" id="chooseSales" aria-pressed="true">销售单（私域）</button>
   <button type="button" class="entry-tab" id="choosePurchase" aria-pressed="false">采购 / 货款结算</button>
-  <button type="button" class="entry-tab" id="chooseExpense" aria-pressed="false">费用与报销</button><button class="entry-tab" id="openInternal" type="button">公司自用／赠送</button>
+  <button type="button" class="entry-tab" id="chooseExpense" aria-pressed="false">费用与报销</button>
 </nav>
 <section id="purchaseSection" aria-label="采购与货款结算录入">
   <section class="panel purchase-pane">
@@ -393,7 +393,11 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <div class="field"><label for="customerName">姓名</label><input id="customerName" type="text" autocomplete="off" maxlength="80" placeholder="客户姓名" required /></div>
 <div class="field"><label>渠道</label><div class="channel-buttons" role="group" aria-label="下单渠道"><button type="button" class="channel-choice active" id="serviceChannel" data-channel="客服微信" aria-pressed="true">客服微信</button><button type="button" class="channel-choice" id="keleChannel" data-channel="可乐微信" aria-pressed="false">可乐微信</button></div></div>
 <div class="field"><label for="orderPlacedBy">下单人</label><input id="orderPlacedBy" type="text" autocomplete="off" maxlength="80" placeholder="不填则同姓名" /></div>
-<div class="mode-field"><span class="mode-label">价格类型</span><div class="price-controls"><div class="mode-toggle" role="group" aria-label="订单价格类型"><button type="button" id="novemberMode" class="active" aria-pressed="true">11月活动</button><button type="button" id="retailMode" aria-pressed="false">正常</button><button type="button" id="agentMode" aria-pressed="false">代理价</button><button type="button" id="specialMode" aria-pressed="false">特殊折扣</button></div><div class="field discount-field" id="discountField" hidden><label for="discountRate">整单折扣（折）</label><input id="discountRate" type="number" min="0.1" max="10" step="0.1" inputmode="decimal" placeholder="例如 7.5" /><div class="discount-help">按零售价计算；例如输入 7.5 表示 7.5 折</div></div><div class="promo-note" id="novemberNote" hidden>部分商品按截图活动价（8折、原价或特别定价）；<b>所有商品都计入折后订单金额满减</b>：满 ¥500 减 ¥25，满 ¥1,000 减 ¥100（只享最高一档）。代理价和进货价不叠加活动。</div></div></div>
+<div class="mode-field"><span class="mode-label">价格类型</span><div class="price-controls"><div class="mode-toggle" role="group" aria-label="订单价格类型"><button type="button" id="novemberMode" class="active" aria-pressed="true">11月活动</button><button type="button" id="retailMode" aria-pressed="false">正常</button><button type="button" id="agentMode" aria-pressed="false">代理价</button><button type="button" id="specialMode" aria-pressed="false">特殊折扣</button><button type="button" id="internalMode" aria-pressed="false">公司自用／赠送</button></div><div class="field discount-field" id="discountField" hidden><label for="discountRate">整单折扣（折）</label><input id="discountRate" type="number" min="0.1" max="10" step="0.1" inputmode="decimal" placeholder="例如 7.5" /><div class="discount-help">按零售价计算；例如输入 7.5 表示 7.5 折</div></div><div class="promo-note" id="novemberNote" hidden>部分商品按截图活动价（8折、原价或特别定价）；<b>所有商品都计入折后订单金额满减</b>：满 ¥500 减 ¥25，满 ¥1,000 减 ¥100（只享最高一档）。代理价和进货价不叠加活动。</div></div></div>
+<div id="internalInfoRow" class="field" style="grid-column:1/-1;display:grid;grid-template-columns:180px 1fr;gap:12px" hidden>
+  <div><label for="internalTypeSelect">出库类型</label><select id="internalTypeSelect"><option value="公司自用">公司自用</option><option value="赠送">赠送</option></select></div>
+  <div><label for="internalPurpose">用途说明 <span class="p-required">*</span></label><input id="internalPurpose" type="text" maxlength="150" placeholder="例如：农业大会样品、客户赠礼（不计销售收入）" /></div>
+</div>
 <div class="agency-box"><div class="agency-line"><span class="mode-label">是否代理单</span><div class="agency-toggle" role="group" aria-label="是否代理单"><button type="button" id="agencyNo" class="active" aria-pressed="true">否</button><button type="button" id="agencyYes" aria-pressed="false">是</button></div></div><div id="agencyNameRow" class="agency-name" hidden><label for="agencyName">代理名称 <span class="p-required">*</span></label><input id="agencyName" type="text" maxlength="100" placeholder="填写该订单所属代理，方便对账" /><div class="agency-help">代理名称用于订单归属核对，不代表客户实际付款金额。</div></div></div>
 </div>
 </section>
@@ -448,10 +452,11 @@ $('orderDate').value=todayBeijing();
 function showToast(str){const e=$('toast');e.textContent=str;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2200)}
 function agentUnit(p,qty){if(p.special&&qty>=p.special.minQty)return cents(p.special.price);if(p.factor==null)return manualPrices.has(p.id)?manualPrices.get(p.id):null;return Math.round(cents(p.retail)*p.factor)}
 function specialRate(){const raw=$('discountRate').value.trim();const val=Number(raw);return raw!==''&&Number.isFinite(val)&&val>=0.1&&val<=10?Math.round(val*100)/100:null}
-function priceTypeLabel(){if(priceMode==='retail')return '正常';if(priceMode==='agent')return '代理价';if(priceMode==='november')return '11月活动（分商品优惠＋全商品满减）';return specialRate()==null?'特殊折扣（未填写）':`特殊折扣（${specialRate()}折）`}
+function priceTypeLabel(){if(priceMode==='retail')return '正常';if(priceMode==='agent')return '代理价';if(priceMode==='november')return '11月活动（分商品优惠＋全商品满减）';if(priceMode==='internal')return ($('internalTypeSelect')?.value||'公司自用')+'（按成本参考，不计销售收入）';return specialRate()==null?'特殊折扣（未填写）':`特殊折扣（${specialRate()}折）`}
 function novemberLabel(p,qty=1){const conf=novemberConfig[p.id];if(p.id===23&&qty>=10)return '10盒起7.5折';if(conf.fixed!=null)return '活动特价';return conf.rate===1?'活动原价':(conf.rate*10).toFixed(0)+'折'}
 function novemberUnit(p,qty){const conf=novemberConfig[p.id];if(p.id===23&&qty>=10)return Math.round(cents(p.retail)*.75);if(conf.fixed!=null)return cents(conf.fixed);return Math.round(cents(p.retail)*conf.rate)}
-function currentUnit(p,qty){if(priceMode==='retail')return cents(p.retail);if(priceMode==='agent')return agentUnit(p,qty);if(priceMode==='november')return novemberUnit(p,qty);const rate=specialRate();return rate==null?null:Math.round(cents(p.retail)*rate/10)}
+function internalCostCents(p){const m=window.ctPurchase?.catalog?.().find(x=>x.id===p.id||(x.name===p.name&&x.spec===p.spec));return m&&m.cost!=null?cents(m.cost):0}
+function currentUnit(p,qty){if(priceMode==='retail')return cents(p.retail);if(priceMode==='agent')return agentUnit(p,qty);if(priceMode==='november')return novemberUnit(p,qty);if(priceMode==='internal')return internalCostCents(p);const rate=specialRate();return rate==null?null:Math.round(cents(p.retail)*rate/10)}
 function renderCatalog(){
  const q=$('search').value.trim().toLowerCase().replace(/\s+/g,'');const category=$('category').value;
  const matches=products.filter(p=>(!category||p.cat===category)&&(!q||(p.name+p.spec+p.cat).toLowerCase().replace(/\s+/g,'').includes(q)));
@@ -461,7 +466,7 @@ function renderCatalog(){
  for(const p of matches){
   const row=document.createElement('div');row.className='product';const info=document.createElement('div');
   const nm=document.createElement('div');nm.className='name';nm.textContent=p.name;const sp=document.createElement('span');sp.className='spec';sp.textContent=p.spec;nm.appendChild(sp);info.appendChild(nm);
-  const pr=document.createElement('div');pr.className='price';pr.textContent=priceMode==='retail'?'正常价 ':priceMode==='agent'?'代理价 ':priceMode==='november'?'11月活动价 ':'特殊折扣价 ';const strong=document.createElement('strong');strong.textContent=money(currentUnit(p,1));pr.appendChild(strong);if(priceMode==='november'){const tag=document.createElement('span');tag.className='promo-tag'+(novemberConfig[p.id].rate===1?' excluded':'');tag.textContent=novemberLabel(p,1);pr.appendChild(tag)}info.appendChild(pr);row.appendChild(info);
+  const pr=document.createElement('div');pr.className='price';pr.textContent=priceMode==='retail'?'正常价 ':priceMode==='agent'?'代理价 ':priceMode==='november'?'11月活动价 ':priceMode==='internal'?'参考成本 ':'特殊折扣价 ';const strong=document.createElement('strong');strong.textContent=money(currentUnit(p,1));pr.appendChild(strong);if(priceMode==='november'){const tag=document.createElement('span');tag.className='promo-tag'+(novemberConfig[p.id].rate===1?' excluded':'');tag.textContent=novemberLabel(p,1);pr.appendChild(tag)}info.appendChild(pr);row.appendChild(info);
   const add=document.createElement('button');add.className='add';add.type='button';add.textContent='+';add.title='添加 '+p.name+' '+p.spec;add.setAttribute('aria-label',add.title);add.addEventListener('click',()=>{cart.set(p.id,(cart.get(p.id)||0)+1);renderOrder();showToast('已加入订单')});row.appendChild(add);
   box.appendChild(row);
  }
@@ -490,7 +495,8 @@ function renderOrder(){const d=calculate();const body=$('cartBody');body.replace
  $('warning').hidden=!d.missing.length;$('warning').textContent=d.missing.length?(priceMode==='special'?'请填写有效的特殊折扣（例如 7.5 折），才能计算完整总额。':`代理价尚未确认：${[...new Set(d.missing)].join('、')}。请在上方单价栏填写约定价格，才能计算完整总额。`):'';
  if($('copyModal').classList.contains('open'))updatePreview();
 }
-function setMode(mode){priceMode=mode;$('discountField').hidden=mode!=='special';$('novemberNote').hidden=mode!=='november';for(const name of ['retail','agent','special','november']){const btn=$(name+'Mode');const on=(mode===name);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on))}renderCatalog();renderOrder()}
+function setMode(mode){priceMode=mode;$('discountField').hidden=mode!=='special';$('novemberNote').hidden=mode!=='november';$('internalInfoRow').hidden=mode!=='internal';$('internalInfoRow').style.display=mode==='internal'?'grid':'none';
+for(const name of ['retail','agent','special','november','internal']){const btn=$(name+'Mode');const on=(mode===name);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on))}renderCatalog();renderOrder()}
 function setChannel(value){orderChannel=value;for(const button of document.querySelectorAll('.channel-choice')){const active=button.dataset.channel===value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))}}
 function isAgency(){return $('agencyYes').classList.contains('active')}
 function setAgency(yes){for(const [id,on] of [['agencyYes',yes],['agencyNo',!yes]]){const b=$(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}$('agencyNameRow').hidden=!yes;renderOrder()}
@@ -501,17 +507,19 @@ function copyText(includeAddress){
  const d=calculate();
  const customer=$('customerName').value.trim();
  const placedBy=$('orderPlacedBy').value.trim()||customer;
- const lines=['私域订单','日期：'+$('orderDate').value,'姓名：'+customer,'渠道：'+orderChannel,'下单人：'+placedBy,'价格类型：'+priceTypeLabel(),'是否代理单：'+(isAgency()?'是':'否'),...(isAgency()?['代理名称：'+$('agencyName').value.trim()]:[]),'','商品：'];
+ const isInt=priceMode==='internal';
+ const lines=[isInt?($('internalTypeSelect').value+'记录（不计销售收入）'):'私域订单','日期：'+$('orderDate').value,'姓名：'+customer,'渠道：'+orderChannel,'下单人：'+placedBy,'价格类型：'+priceTypeLabel(),...(isInt&&$('internalPurpose').value.trim()?['用途：'+$('internalPurpose').value.trim()]:[]),'是否代理单：'+(isAgency()?'是':'否'),...(isAgency()?['代理名称：'+$('agencyName').value.trim()]:[]),'','商品：'];
  d.rows.forEach((r,index)=>{const price=money(r.unit);const sub=money(r.subtotal);const suffix=r.p.special&&priceMode==='agent'&&r.qty>=r.p.special.minQty?'（50盒及以上进货价）':priceMode==='november'?'（'+novemberLabel(r.p,r.qty)+'）':'';lines.push(`${index+1}. ${r.p.name}｜${r.p.spec}`);lines.push(`   件数：${r.qty}`);lines.push(`   单价：${price}${suffix}`);lines.push(`   小计：${sub}`)});
  if(priceMode==='november'){lines.push('',`活动折后小计（全商品）：${money(d.subtotalBeforePromo)}`);if(d.promoExcludedSubtotal)lines.push(`其中原价商品：${money(d.promoExcludedSubtotal)}`);lines.push(`活动满减：-${money(d.promoDiscount)}${d.promoDiscount===10000?'（满1000减100）':d.promoDiscount===2500?'（满500减25）':''}`)}
- lines.push('','总件数：'+d.quantity,'总额：'+(d.missing.length?'待确认':money(d.total)));
+ lines.push('','总件数：'+d.quantity,(priceMode==='internal'?'参考成本合计：':'总额：')+(d.missing.length?'待确认':money(d.total)));
  const paidEl=$('entryPaid'),shipEl=$('entryShip');
  if(paidEl&&paidEl.value)lines.push('收款状态：'+(paidEl.value==='yes'?'已收款':'欠款未收'));
  if(shipEl&&shipEl.value)lines.push('发货状态：'+shipEl.value);
  if(includeAddress&&$('shippingAddress').value.trim())lines.push('收货地址：'+$('shippingAddress').value.trim());
  return lines.join('\n');}
 function updatePreview(){const inc=!!$('shippingAddress').value.trim();$('copyPreview').textContent=copyText(inc)}
-function openModal(){if(!validateAgency())return;if(!cart.size){showToast('请先添加商品');return}if(!$('orderDate').value){$('orderDate').focus();showToast('请填写订单日期');return}if(!$('customerName').value.trim()){$('customerName').focus();showToast('请填写姓名');return}if(calculate().missing.length){showToast(priceMode==='special'?'请先填写特殊折扣':'请先补全商品单价');return}
+function openModal(){if(!validateAgency())return;if(!cart.size){showToast('请先添加商品');return}if(!$('orderDate').value){$('orderDate').focus();showToast('请填写订单日期');return}if(!$('customerName').value.trim()){$('customerName').focus();showToast(priceMode==='internal'?'请填写领用/受赠人姓名':'请填写姓名');return}
+ if(priceMode==='internal'&&!$('internalPurpose').value.trim()){$('internalPurpose').focus();showToast('请填写用途说明');return}if(calculate().missing.length){showToast(priceMode==='special'?'请先填写特殊折扣':'请先补全商品单价');return}
  $('shippingAddress').value=importedAddress;$('copyModal').classList.add('open');document.body.style.overflow='hidden';updatePreview();$('shippingAddress').focus();}
 function closeModal(){$('copyModal').classList.remove('open');document.body.style.overflow='';$('shippingAddress').value='';$('copy').focus()}
 async function writeClipboard(value){try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(value);return true}catch(e){let area=document.createElement('textarea');area.value=value;area.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}area.remove();return ok}}
@@ -519,7 +527,7 @@ async function doCopy(includeAddress){if(includeAddress&&!$('shippingAddress').v
 function exportCSV(){if(!validateAgency())return;if(!cart.size){showToast('请先添加商品');return}const d=calculate();const lines=[['日期',$('orderDate').value],['姓名',$('customerName').value],['渠道',orderChannel],['下单人',$('orderPlacedBy').value.trim()||$('customerName').value.trim()],['价格类型',priceTypeLabel()],['是否代理单',isAgency()?'是':'否'],['代理名称',isAgency()?$('agencyName').value.trim():''],[],['商品','规格','数量','单价','小计']];for(const r of d.rows)lines.push([r.p.name,r.p.spec,r.qty,r.unit==null?'待确认':(r.unit/100).toFixed(2),r.subtotal==null?'待确认':(r.subtotal/100).toFixed(2)]);if(priceMode==='november'){lines.push(['活动折后小计（全商品）','','','',(d.promoEligibleSubtotal/100).toFixed(2)]);if(d.promoExcludedSubtotal)lines.push(['其中原价商品','','','',(d.promoExcludedSubtotal/100).toFixed(2)]);lines.push(['活动满减','','','','-'+(d.promoDiscount/100).toFixed(2)]);}lines.push(['订单总额','','','',d.missing.length?'待确认':(d.total/100).toFixed(2)]);
  const safe=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const csv='\ufeff'+lines.map(row=>row.map(safe).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='彩田_私域订单_'+($('orderDate').value||'')+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('已导出 CSV')}
 $('serviceChannel').addEventListener('click',()=>setChannel('客服微信'));$('keleChannel').addEventListener('click',()=>setChannel('可乐微信'));
-$('retailMode').addEventListener('click',()=>setMode('retail'));$('agentMode').addEventListener('click',()=>{setMode('agent');setAgency(true)});$('specialMode').addEventListener('click',()=>setMode('special'));$('novemberMode').addEventListener('click',()=>setMode('november'));$('discountRate').addEventListener('input',()=>{renderCatalog();renderOrder()});
+$('retailMode').addEventListener('click',()=>setMode('retail'));$('agentMode').addEventListener('click',()=>{setMode('agent');setAgency(true)});$('specialMode').addEventListener('click',()=>setMode('special'));$('novemberMode').addEventListener('click',()=>setMode('november'));$('internalMode').addEventListener('click',()=>{setMode('internal');setAgency(false);});$('discountRate').addEventListener('input',()=>{renderCatalog();renderOrder()});
 $('search').addEventListener('input',renderCatalog);$('category').addEventListener('change',renderCatalog);
 $('copy').addEventListener('click',openModal);$('closeModal').addEventListener('click',closeModal);$('shippingAddress').addEventListener('input',updatePreview);$('selfPickup').addEventListener('click',()=>{$('shippingAddress').value='自提';updatePreview()});
 $('copyNoAddress').addEventListener('click',()=>doCopy(false));$('copyWithAddress').addEventListener('click',()=>doCopy(true));
@@ -705,7 +713,7 @@ function tell(s){E('pStatusMsg').textContent=s;}
 function cart(){return carts[mode]}
 function list(){return procMaster.filter(p=>p.recordType===mode&&!p.temporary)}
 function setTopMode(view){const isPurchase=view==='purchase',isExpense=view==='expense';document.body.classList.toggle('purchase-mode',isPurchase);document.body.classList.toggle('expense-mode',isExpense);for(const [id,on] of [['chooseSales',!isPurchase&&!isExpense],['choosePurchase',isPurchase],['chooseExpense',isExpense]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}}
-E('chooseSales').onclick=()=>setTopMode('sales');E('choosePurchase').onclick=()=>setTopMode('purchase');E('chooseExpense').onclick=()=>setTopMode('expense');
+E('chooseSales').onclick=()=>{setTopMode('sales');};E('choosePurchase').onclick=()=>setTopMode('purchase');E('chooseExpense').onclick=()=>setTopMode('expense');
 E('pDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function setMode(type){mode=type;const purchase=type==='采购入库';document.body.classList.toggle('dropship-view',!purchase);for(const [id,on] of [['pProcureMode',purchase],['pDropshipMode',!purchase]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}E('pReceiptField').hidden=!purchase;E('pMonthField').hidden=purchase;E('pExtraSource').hidden=purchase;E('pTotalLabel').textContent=meta[type].label;E('pModeHint').textContent=meta[type].hint;E('pSearch').value='';E('pCategory').value='';E('pPaid').value='';tell('');renderCatalog();renderCart()}
 E('pProcureMode').onclick=()=>setMode('采购入库');E('pDropshipMode').onclick=()=>setMode('一件代发货款结算');
@@ -794,20 +802,6 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
     <select id="entryShip"><option value="">未选择</option><option>待发货</option><option>已发货</option><option>已自提</option><option>供应商发货</option><option>广州仓发货</option><option>暂缓发货</option></select>
   </label>
 </div>
-<div id="internalFields" hidden>
-  <div class="bridge-grid">
-    <label>类型 <select id="useType"><option>公司自用</option><option>赠送</option></select></label>
-    <label>领用人／受赠人 <input id="usePerson" placeholder="姓名"></label>
-    <label>经办人 <input id="useOperator" placeholder="例如：可乐"></label>
-    <label>出库日期 <input id="useDate" type="date"></label>
-  </div>
-  <label>用途 <input id="usePurpose" placeholder="例如：农业大会样品、客户赠礼"></label>
-  <div id="useRows"></div>
-  <button class="btn" id="useAdd" type="button">＋ 添加商品</button>
-  <button class="btn primary" id="useCopy" type="button">复制自用／赠送记录</button>
-  <button class="btn" id="backToMain" type="button">← 返回经营录单中心</button>
-  <p>整瓶／整盒按商品库参考成本计算，仅复制出库明细用于核对登记，不计销售收入。</p>
-</div>
 <div id="bridgeMainActions">
   <button class="btn primary" id="bridgeCopyAndGo" type="button">一键复制当前单据并打开飞书表单</button>
   
@@ -843,7 +837,7 @@ function buildPrefillUrl(baseUrl,txt){
     if(!document.body.classList.contains('purchase-mode')&&!document.body.classList.contains('expense-mode')&&!document.body.classList.contains('internal-page')){
       const d=calculate();
       const paidVal=$('entryPaid')?.value;
-      const amt=paidVal==='no'?'0':((d.total||0)/100).toFixed(2);
+      const amt=(priceMode==='internal'||paidVal==='no')?'0':((d.total||0)/100).toFixed(2);
       u.searchParams.set('prefill_渠道',orderChannel);
       u.searchParams.set('prefill_代理单',isAgency()?'是':'否');
       u.searchParams.set('prefill_实付',amt);
@@ -887,7 +881,8 @@ E('bridgeCopyAndGo').addEventListener('click',async()=>{
     }else{
       if(!validateAgency())return;
       if(!cart.size){showToast('请先添加商品');return;}
-      if(!$('customerName').value.trim()){$('customerName').focus();showToast('请先填写客户姓名');return;}
+      if(!$('customerName').value.trim()){$('customerName').focus();showToast(priceMode==='internal'?'请填写领用/受赠人姓名':'请先填写客户姓名');return;}
+ if(priceMode==='internal'&&!$('internalPurpose').value.trim()){$('internalPurpose').focus();showToast('请填写用途说明');return;}
       if(calculate().missing.length){showToast('请先补全单价或折扣');return;}
       txt=copyText(!!(importedAddress||$('shippingAddress').value.trim()));
     }
