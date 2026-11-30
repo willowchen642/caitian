@@ -278,18 +278,12 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 @media(max-width:580px){.entry-mode{gap:8px}.entry-tab{gap:5px}.entry-tab::before{height:6px;width:6px}}
 
 </style>
-<style>
-#internalSection{display:none}body.internal-mode #internalSection{display:block}body.internal-mode .sales-only,body.internal-mode #purchaseSection,body.internal-mode #expenseSection{display:none!important}
-#openInternal.active{background:#8b7352;border-color:#8b7352;color:white}#internalSection{padding:24px;border-top:3px solid #ab9472}
-.use-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}.use-form label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:650}.use-form input,.use-form select,#useRows select,#useRows input{width:100%;padding:10px;border:1px solid #d6e3d8;border-radius:8px;background:white;color:#294231;min-height:44px;font:inherit}.use-full{grid-column:1/-1}
-.use-table-head,.use-row{display:grid;grid-template-columns:minmax(180px,2fr) 75px minmax(160px,1fr) 60px;gap:12px;align-items:center}.use-table-head{padding:12px;background:#f4f0e9;border-radius:8px;color:#6e604b}.use-row{padding:12px 0;border-bottom:1px solid #e4ece6}.use-cost{font-size:13px;color:#627466}#useTotal{padding:16px;background:#f4f0e9;border-radius:8px;margin:16px 0;font-weight:700}#internalSection .btn{margin:5px 8px 5px 0}#usePreview{width:100%;min-height:220px;padding:15px;border:1px solid #d6e3d8;border-radius:9px;font:inherit;line-height:1.7}#useFeedback{color:#7b6039;min-height:24px}#internalSection [hidden]{display:none!important}
-@media(max-width:640px){.use-form{grid-template-columns:1fr}.use-full{grid-column:auto}.use-table-head{display:none}.use-row{grid-template-columns:minmax(0,1fr) 64px}.use-cost{grid-column:1}#internalSection{padding:18px 15px}}
-</style></head>
+</head>
 <body>
 <main>
 <header>
 <div><div class="brand">CAITIAN / 彩田</div><h1>彩田 · 经营录单中心</h1><p>销售订单 · 采购入库 · 一件代发结算 · 费用与报销</p></div>
-<div class="chip">一个入口 · 日常经营记录</div>
+<div class="chip">一个入口 · 四种日常记录</div>
 </header>
 <nav class="entry-mode" aria-label="录单类型">
   <span class="mode-caption">录单类型</span>
@@ -297,26 +291,6 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
   <button type="button" class="entry-tab" id="choosePurchase" aria-pressed="false">采购 / 货款结算</button>
   <button type="button" class="entry-tab" id="chooseExpense" aria-pressed="false">费用与报销</button><button class="entry-tab" id="openInternal" type="button">公司自用／赠送</button>
 </nav>
-<section id="internalSection" class="panel">
-<div class="section-head"><span class="step">01</span><h2>公司自用／赠送</h2></div>
-<p class="p-sub">选择商品、填写数量，核对成本后复制记录。</p>
-<div class="use-form">
-<label>类型<select id="useType"><option>公司自用</option><option>赠送</option></select></label>
-<label>日期（北京时间）<input id="useDate" type="date"></label>
-<label>领用人／受赠人<input id="usePerson" placeholder="填写姓名"></label>
-<label>经办人<input id="useOperator" placeholder="例如：可乐"></label>
-<label class="use-full">用途<input id="usePurpose" placeholder="例如：农业大会样品、客户赠礼"></label>
-<label>出库状态<select id="useState"><option>待出库</option><option>已出库</option></select></label>
-</div>
-<div class="section-head" style="margin-top:26px"><span class="step">02</span><h2>选择商品</h2></div>
-<p class="p-sub">成本来自内置清单；缺失成本会标为“待核”，不会按零计算。</p>
-<div class="use-table-head"><span>商品 / 规格</span><span>数量</span><span>成本</span><span></span></div>
-<div id="useRows"></div><button class="btn" id="useAdd" type="button">＋ 添加商品</button>
-<div id="useTotal" aria-live="polite"></div>
-<button class="btn primary" id="useCopy" type="button">复制自用／赠送记录</button><button class="btn" id="useClear" type="button">清空本单</button>
-<p id="useFeedback" role="status"></p><textarea id="usePreview" readonly hidden aria-label="出库记录复制预览"></textarea>
-<p class="p-sub">本页只生成记录，不会自动修改库存或账本。公司自用／赠送不计销售收入。</p>
-</section>
 <section id="purchaseSection" aria-label="采购与货款结算录入">
   <section class="panel purchase-pane">
    <div class="section-head" style="margin-bottom:3px"><span class="step">01</span><h2>采购 / 货款结算</h2></div>
@@ -333,7 +307,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
     <div class="p-field p-full"><label for="pBuyer">采购 / 录单人</label><input id="pBuyer" placeholder="选填" maxlength="100"></div>
     <div class="p-field p-full"><label for="pRemarks">备注</label><input id="pRemarks" placeholder="选填，例如：采购批次说明、月结差额、预计到货日期" maxlength="250"></div>
    </div>
-   <p class="p-soft-note">采购金额、货款结算金额代表本单应付货款；<b>只有填写的「本次实际付款金额」才可作为已发生现金流出</b>。待收货不表示已入库；一件代发结算不产生本仓库存入库。填写后可复制单据或导出 CSV。</p>
+   <p class="p-soft-note">采购金额、货款结算金额代表本单应付货款；<b>只有填写的「本次实际付款金额」才可作为已发生现金流出</b>。待收货不表示已入库；一件代发结算不产生本仓库存入库。核对后可使用页底的飞书录入入口。</p>
   </section>
   <section class="panel purchase-pane">
    <div class="p-flex"><div><div class="section-head" style="margin:0"><span class="step">02</span><h2>选择商品</h2></div><p class="p-sub" id="pModeHint">这里只展示需要采购入库的商品，不包含自产商品。</p></div><label for="pImportFile" class="p-import-label">导入商品库成本 CSV</label><input id="pImportFile" type="file" accept=".csv,text/csv"></div>
@@ -400,7 +374,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    <button type="button" class="btn muted" id="exClear">清空填写</button>
    <span class="ex-feedback" id="exFeedback" role="status" aria-live="polite"></span>
   </div>
-  <p class="ex-note">费用只记录一次；个人垫付后报销不会再生成第二笔经营费用。填写后可复制费用记录或导出 CSV。</p>
+  <p class="ex-note">费用只记录一次；个人垫付后报销不会再生成第二笔经营费用。复制与导出可离线使用；飞书录入需部署联网版并配置费用表。</p>
  </section>
 </section>
 <section class="panel paste-panel sales-only" aria-label="粘贴订单辅助填写">
@@ -448,7 +422,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <textarea id="shippingAddress" placeholder="收件人、手机、详细地址；或填写“自提”"></textarea>
 <div style="display:flex;justify-content:flex-end;margin-top:8px"><button type="button" class="btn" id="selfPickup">填写“自提”</button></div>
 <div class="copy-preview-title">复制内容预览</div><div class="copy-preview" id="copyPreview"></div>
-<div class="dialog-actions"><button class="btn" type="button" id="copyNoAddress">复制（不含地址）</button><button class="btn primary" type="button" id="copyWithAddress">复制（含地址）</button></div>
+<div class="dialog-actions"><button class="btn" type="button" id="copyNoAddress">复制（不含地址）</button><button class="btn" type="button" id="copyWithAddress">复制（含地址）</button><button class="btn primary" type="button" id="copyAndOpenFeishu">复制并打开飞书表单</button></div>
 <div class="caption">收货地址仅用于本次复制，不会出现在主界面，也不会保存。</div>
 </section>
 </div>
@@ -531,6 +505,9 @@ function copyText(includeAddress){
  d.rows.forEach((r,index)=>{const price=money(r.unit);const sub=money(r.subtotal);const suffix=r.p.special&&priceMode==='agent'&&r.qty>=r.p.special.minQty?'（50盒及以上进货价）':priceMode==='november'?'（'+novemberLabel(r.p,r.qty)+'）':'';lines.push(`${index+1}. ${r.p.name}｜${r.p.spec}`);lines.push(`   件数：${r.qty}`);lines.push(`   单价：${price}${suffix}`);lines.push(`   小计：${sub}`)});
  if(priceMode==='november'){lines.push('',`活动折后小计（全商品）：${money(d.subtotalBeforePromo)}`);if(d.promoExcludedSubtotal)lines.push(`其中原价商品：${money(d.promoExcludedSubtotal)}`);lines.push(`活动满减：-${money(d.promoDiscount)}${d.promoDiscount===10000?'（满1000减100）':d.promoDiscount===2500?'（满500减25）':''}`)}
  lines.push('','总件数：'+d.quantity,'总额：'+(d.missing.length?'待确认':money(d.total)));
+ const paidEl=$('entryPaid'),shipEl=$('entryShip');
+ if(paidEl&&paidEl.value)lines.push('收款状态：'+(paidEl.value==='yes'?'已收款':'欠款未收'));
+ if(shipEl&&shipEl.value)lines.push('发货状态：'+shipEl.value);
  if(includeAddress&&$('shippingAddress').value.trim())lines.push('收货地址：'+$('shippingAddress').value.trim());
  return lines.join('\n');}
 function updatePreview(){const inc=!!$('shippingAddress').value.trim();$('copyPreview').textContent=copyText(inc)}
@@ -727,8 +704,8 @@ const cents=v=>Math.round((Number(v)+Number.EPSILON)*100);
 function tell(s){E('pStatusMsg').textContent=s;}
 function cart(){return carts[mode]}
 function list(){return procMaster.filter(p=>p.recordType===mode&&!p.temporary)}
-function setTopMode(view){const isPurchase=view==='purchase',isExpense=view==='expense',isInternal=view==='internal';document.body.classList.toggle('internal-mode',isInternal);document.body.classList.toggle('purchase-mode',isPurchase);document.body.classList.toggle('expense-mode',isExpense);for(const [id,on] of [['chooseSales',!isPurchase&&!isExpense&&!isInternal],['choosePurchase',isPurchase],['chooseExpense',isExpense],['openInternal',isInternal]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}}
-E('chooseSales').onclick=()=>setTopMode('sales');E('choosePurchase').onclick=()=>setTopMode('purchase');E('chooseExpense').onclick=()=>setTopMode('expense');E('openInternal').onclick=()=>setTopMode('internal');
+function setTopMode(view){const isPurchase=view==='purchase',isExpense=view==='expense';document.body.classList.toggle('purchase-mode',isPurchase);document.body.classList.toggle('expense-mode',isExpense);for(const [id,on] of [['chooseSales',!isPurchase&&!isExpense],['choosePurchase',isPurchase],['chooseExpense',isExpense]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}}
+E('chooseSales').onclick=()=>setTopMode('sales');E('choosePurchase').onclick=()=>setTopMode('purchase');E('chooseExpense').onclick=()=>setTopMode('expense');
 E('pDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function setMode(type){mode=type;const purchase=type==='采购入库';document.body.classList.toggle('dropship-view',!purchase);for(const [id,on] of [['pProcureMode',purchase],['pDropshipMode',!purchase]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}E('pReceiptField').hidden=!purchase;E('pMonthField').hidden=purchase;E('pExtraSource').hidden=purchase;E('pTotalLabel').textContent=meta[type].label;E('pModeHint').textContent=meta[type].hint;E('pSearch').value='';E('pCategory').value='';E('pPaid').value='';tell('');renderCatalog();renderCart()}
 E('pProcureMode').onclick=()=>setMode('采购入库');E('pDropshipMode').onclick=()=>setMode('一件代发货款结算');
@@ -798,15 +775,158 @@ window.ctExpense={read:()=>{const s=validate();if(!s)throw Error('请补齐费�
 E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(false);updatePreview();
 })();
 </script>
+<style>
+#bridge{margin:25px auto;max-width:1116px;padding:22px;background:white;border:1px solid #d8e6dc;border-radius:13px;color:#31463a}#bridge label{display:block;margin:12px 0;font-size:14px}#bridge input,#bridge select,#bridge textarea{font:inherit;padding:9px;border:1px solid #cadbce;border-radius:7px;max-width:100%;box-sizing:border-box}#bridge textarea{display:block;width:100%;min-height:90px}#bridge button{margin:6px 6px 6px 0}#bridge [hidden]{display:none!important}.bridge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#bridge pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f6f1;padding:15px}#mapRows label{padding:9px;background:#f4f8f4}#useRows>div{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}#bridgeStatus{white-space:pre-wrap;color:#7b5133}
+</style>
+<section id="bridge">
+<h2>提交到飞书多维表格（免服务器版）</h2>
+<p>当前为 GitHub Pages 纯静态版：所有价格计算、粘贴识别与格式校验在本地完成，不走第三方后端，国内可直连飞书收集表。</p>
+<div class="bridge-grid" style="margin-bottom:14px">
+  <label>飞书私域订单收集表链接（换月时可在此修改并自动记住）
+    <input id="feishuFormUrl" type="url" placeholder="https://feishu.cn/base/..." style="width:100%" />
+  </label>
+</div>
+<div id="saleStatusRow" class="bridge-grid" style="margin-bottom:10px">
+  <label>收款状态（选填，将写入复制文本）
+    <select id="entryPaid"><option value="">未选择</option><option value="yes">已收款</option><option value="no">欠款未收</option></select>
+  </label>
+  <label>发货状态（选填，将写入复制文本）
+    <select id="entryShip"><option value="">未选择</option><option>待发货</option><option>已发货</option><option>已自提</option><option>供应商发货</option><option>广州仓发货</option><option>暂缓发货</option></select>
+  </label>
+</div>
+<div id="internalFields" hidden>
+  <div class="bridge-grid">
+    <label>类型 <select id="useType"><option>公司自用</option><option>赠送</option></select></label>
+    <label>领用人／受赠人 <input id="usePerson" placeholder="姓名"></label>
+    <label>经办人 <input id="useOperator" placeholder="例如：可乐"></label>
+    <label>出库日期 <input id="useDate" type="date"></label>
+  </div>
+  <label>用途 <input id="usePurpose" placeholder="例如：农业大会样品、客户赠礼"></label>
+  <div id="useRows"></div>
+  <button class="btn" id="useAdd" type="button">＋ 添加商品</button>
+  <button class="btn primary" id="useCopy" type="button">复制自用／赠送记录</button>
+  <button class="btn" id="backToMain" type="button">← 返回经营录单中心</button>
+  <p>整瓶／整盒按商品库参考成本计算，仅复制出库明细用于核对登记，不计销售收入。</p>
+</div>
+<div id="bridgeMainActions">
+  <button class="btn primary" id="bridgeCopyAndGo" type="button">一键复制当前单据并打开飞书表单</button>
+  <button class="btn" id="bridgeOpenFeishuOnly" type="button">直接打开飞书表单</button>
+</div>
+<p id="bridgeStatus" role="status"></p>
+<textarea id="bridgeReceipt" aria-label="已复制内容预览" readonly hidden></textarea>
+<p class="caption" style="margin-top:10px">提交说明：在飞书收集表选择「渠道」「代理单」，将剪贴板内容粘贴进「订单原文」并填写「实付」后提交即可；每天运行「👉 点这个.command」时会自动拆单入账。</p>
+</section>
+<script>(()=>{
+'use strict';
+const DEFAULT_FEISHU_URL='https://feishu.cn/base/OoBQb5fbMahF63sMTnmc02tuntg?table=tblxbdMNhYzv3GZu&view=vewgzsZmfC';
+const STORAGE_KEY='ct_feishu_form_url_v1';
+const E=id=>document.getElementById(id);
+const status=s=>{E('bridgeStatus').textContent=s};
 
-<script>
-(()=>{const E=id=>document.getElementById(id),cash=n=>'¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const known=window.ctPurchase.catalog(),catalog=products.map(p=>{const c=known.find(x=>x.id===p.id);return {...p,cost:c?.cost??null}});
-const rows=()=>[...E('useRows').children].map(r=>({p:catalog.find(p=>String(p.id)===r.querySelector('select').value),qty:Number(r.querySelector('input').value),el:r}));
-function totals(){let sum=0,qty=0,missing=false;for(const r of rows()){let t='请选择商品';if(r.p){if(!Number.isInteger(r.qty)||r.qty<1)t='数量须为正整数';else{qty+=r.qty;if(r.p.cost==null){missing=true;t='成本待核'}else{sum+=Math.round(r.p.cost*100)*r.qty;t='单价 '+cash(r.p.cost)+' · 小计 '+cash(r.p.cost*r.qty)}}}r.el.querySelector('.use-cost').textContent=t}E('useTotal').textContent='共 '+qty+' 件 · '+(missing?'已知成本 ':'成本合计 ')+cash(sum/100)+(missing?'（另有成本待核）':'');E('usePreview').hidden=true;E('useFeedback').textContent=''}
-function add(){const row=document.createElement('div');row.className='use-row';const sel=document.createElement('select'),qty=document.createElement('input'),cost=document.createElement('span'),remove=document.createElement('button');sel.setAttribute('aria-label','领用商品');sel.add(new Option('选择商品与规格',''));for(const p of catalog)sel.add(new Option(p.name+' · '+p.spec,p.id));qty.type='number';qty.min='1';qty.step='1';qty.value='1';qty.setAttribute('aria-label','领用数量');cost.className='use-cost';remove.className='btn';remove.textContent='删除';remove.onclick=()=>{row.remove();totals()};sel.onchange=totals;qty.oninput=totals;row.append(sel,qty,cost,remove);E('useRows').append(row);totals()}
-E('useAdd').onclick=add;E('useDate').value=todayBeijing();add();
-E('useCopy').onclick=async()=>{try{for(const id of ['usePerson','useOperator','usePurpose','useDate'])if(!E(id).value.trim())throw Error('请填齐姓名、经办人、日期和用途');const items=rows();if(!items.length||items.some(r=>!r.p||!Number.isInteger(r.qty)||r.qty<1))throw Error('请选择商品，并填写正整数数量');let total=0,missing=false;const lines=['彩田 · '+E('useType').value+'记录','日期：'+E('useDate').value,'领用人／受赠人：'+E('usePerson').value,'经办人：'+E('useOperator').value,'用途：'+E('usePurpose').value,'出库状态：'+E('useState').value,''];for(const [i,r] of items.entries()){if(r.p.cost==null)missing=true;else total+=Math.round(r.p.cost*100)*r.qty;lines.push((i+1)+'. '+r.p.name+'｜'+r.p.spec+' ×'+r.qty+'　'+(r.p.cost==null?'成本待核':'成本单价 '+cash(r.p.cost)+'，小计 '+cash(r.p.cost*r.qty)))}lines.push('',(missing?'已知成本：':'成本合计：')+cash(total/100)+(missing?'（另有成本待核）':''),'不计销售收入。');const text=lines.join('\n');E('usePreview').value=text;E('usePreview').hidden=false;try{await navigator.clipboard.writeText(text);E('useFeedback').textContent='已复制，可直接粘贴到微信'}catch(e){E('usePreview').focus();E('usePreview').select();E('useFeedback').textContent='请复制下方已选中的文字'}}catch(e){E('useFeedback').textContent=e.message}};
-E('useClear').onclick=()=>{if(!confirm('清空这笔自用／赠送记录？'))return;for(const id of ['usePerson','useOperator','usePurpose'])E(id).value='';E('useState').value='待出库';E('useRows').replaceChildren();add()};
+const savedUrl=localStorage.getItem(STORAGE_KEY)||DEFAULT_FEISHU_URL;
+E('feishuFormUrl').value=savedUrl;
+E('feishuFormUrl').addEventListener('change',()=>{
+  const v=E('feishuFormUrl').value.trim()||DEFAULT_FEISHU_URL;
+  E('feishuFormUrl').value=v;
+  localStorage.setItem(STORAGE_KEY,v);
+  status('已保存飞书表单链接');
+});
+
+function getFeishuUrl(){
+  return (E('feishuFormUrl').value.trim()||DEFAULT_FEISHU_URL);
+}
+
+function openFeishuForm(){
+  window.open(getFeishuUrl(),'_blank','noopener');
+}
+
+async function copyTextSafe(txt){
+  const ok=await writeClipboard(txt);
+  E('bridgeReceipt').value=txt;
+  E('bridgeReceipt').hidden=false;
+  return ok;
+}
+
+$('copyAndOpenFeishu').addEventListener('click',async()=>{
+  const inc=!!$('shippingAddress').value.trim();
+  const txt=copyText(inc);
+  const ok=await copyTextSafe(txt);
+  closeModal();
+  openFeishuForm();
+  showToast(ok?'已复制订单并打开飞书表单，请直接粘贴到「订单原文」':'已打开飞书表单，请从下方框手动复制文本');
+});
+
+E('bridgeOpenFeishuOnly').addEventListener('click',openFeishuForm);
+
+E('bridgeCopyAndGo').addEventListener('click',async()=>{
+  try{
+    let txt='';
+    if(document.body.classList.contains('expense-mode')){
+      txt=window.ctExpense.read().receipt;
+    }else if(document.body.classList.contains('purchase-mode')){
+      txt=window.ctPurchase.read().receipt;
+    }else{
+      if(!validateAgency())return;
+      if(!cart.size){showToast('请先添加商品');return;}
+      if(!$('customerName').value.trim()){$('customerName').focus();showToast('请先填写客户姓名');return;}
+      if(calculate().missing.length){showToast('请先补全单价或折扣');return;}
+      txt=copyText(!!(importedAddress||$('shippingAddress').value.trim()));
+    }
+    const ok=await copyTextSafe(txt);
+    openFeishuForm();
+    status(ok?'✅ 已复制标准单据并打开飞书表单，请直接粘贴提交。':'⚠️ 自动复制失败，请手动复制下方文本框内容并提交到飞书。');
+  }catch(e){
+    status(e.message||'请先补齐单据信息');
+  }
+});
+
+let internalCatalog=[];
+function loadInternalCatalog(){
+  if(internalCatalog.length)return internalCatalog;
+  internalCatalog=window.ctPurchase.catalog().filter(p=>p.sku).map(p=>({...p,id:p.sku,unit:p.spec}));
+  return internalCatalog;
+}
+function toggleInternalMode(on){
+  document.body.classList.toggle('internal-page',on);
+  E('internalFields').hidden=!on;
+  E('saleStatusRow').hidden=on;
+  E('bridgeMainActions').hidden=on;
+  E('bridge').querySelector('h2').textContent=on?'公司自用／赠送':'提交到飞书多维表格（免服务器版）';
+  if(on&&!E('useRows').children.length)addUseRow();
+}
+function addUseRow(){
+  const list=loadInternalCatalog();
+  const row=document.createElement('div');
+  const sel=document.createElement('select');
+  let o=document.createElement('option');o.value='';o.textContent='请选择商品 / 规格';sel.append(o);
+  for(const p of list){o=document.createElement('option');o.value=p.id;o.textContent=p.name+' · '+p.spec+' ['+p.id+']';sel.append(o)}
+  const qty=document.createElement('input');qty.type='number';qty.min=1;qty.step=1;qty.value=1;qty.style.width='80px';
+  const rm=document.createElement('button');rm.type='button';rm.className='btn';rm.textContent='删除';rm.onclick=()=>row.remove();
+  row.append(sel,qty,rm);
+  E('useRows').append(row);
+}
+E('useDate').value=todayBeijing();
+E('openInternal').onclick=()=>toggleInternalMode(true);
+E('backToMain').onclick=()=>toggleInternalMode(false);
+E('useAdd').onclick=addUseRow;
+E('useCopy').onclick=async()=>{
+  const person=E('usePerson').value.trim(),op=E('useOperator').value.trim(),note=E('usePurpose').value.trim(),type=E('useType').value;
+  if(!person||!op||!note){status('请填齐领用/受赠人、经办人和用途');return;}
+  const list=loadInternalCatalog();
+  const rows=[...E('useRows').children].map(r=>({code:r.querySelector('select').value,qty:Number(r.querySelector('input').value)})).filter(x=>x.code&&x.qty>0);
+  if(!rows.length){status('请至少添加一项商品');return;}
+  let total=0;
+  const lines=[type+'出库记录','日期：'+E('useDate').value,'领用/受赠人：'+person,'经办人：'+op,'用途：'+note,''];
+  for(const l of rows){
+    const p=list.find(x=>x.id===l.code);
+    if(!p||p.cost==null){status((p?.name||'商品')+' 缺少参考成本');return;}
+    total+=Math.round(p.cost*100)*l.qty;
+    lines.push(p.name+' '+p.spec+' ×'+l.qty+'；参考成本 ¥'+p.cost.toFixed(2));
+  }
+  lines.push('','成本合计：¥'+(total/100).toFixed(2),'说明：不计销售收入，不计新增现金付款。');
+  const ok=await copyTextSafe(lines.join('\n'));
+  status(ok?'✅ 已复制出库记录':'请手动复制下方框内文字');
+};
 })();
-</script></body></html>
+</script>
+</body></html>
