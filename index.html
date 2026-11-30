@@ -787,28 +787,28 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
 #bridge{margin:25px auto;max-width:1116px;padding:22px;background:white;border:1px solid #d8e6dc;border-radius:13px;color:#31463a}#bridge label{display:block;margin:12px 0;font-size:14px}#bridge input,#bridge select,#bridge textarea{font:inherit;padding:9px;border:1px solid #cadbce;border-radius:7px;max-width:100%;box-sizing:border-box}#bridge textarea{display:block;width:100%;min-height:90px}#bridge button{margin:6px 6px 6px 0}#bridge [hidden]{display:none!important}.bridge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#bridge pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f6f1;padding:15px}#mapRows label{padding:9px;background:#f4f8f4}#useRows>div{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}#bridgeStatus{white-space:pre-wrap;color:#7b5133}
 </style>
 <section id="bridge">
-<h2>提交到飞书多维表格（免服务器版）</h2>
-<p>当前为 GitHub Pages 纯静态版：所有价格计算、粘贴识别与格式校验在本地完成，不走第三方后端，国内可直连飞书收集表。</p>
-<div class="bridge-grid" style="margin-bottom:14px">
-  <label>飞书私域订单收集表链接（换月时可在此修改并自动记住）
-    <input id="feishuFormUrl" type="url" placeholder="https://feishu.cn/base/..." style="width:100%" />
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <h2 style="margin:0">提交到飞书</h2>
+  <button type="button" class="btn" id="toggleFormCfg" style="font-size:11px;padding:5px 10px;color:#718175">⚙ 更换表单链接</button>
+</div>
+<div id="formCfgRow" style="margin-top:12px" hidden>
+  <label style="font-size:12px;color:#52665a">飞书收集表链接（换月时修改，自动记住）
+    <input id="feishuFormUrl" type="url" placeholder="https://feishu.cn/base/..." style="width:100%;margin-top:6px" />
   </label>
 </div>
-<div id="saleStatusRow" class="bridge-grid" style="margin-bottom:10px">
-  <label>收款状态（选填，将写入复制文本）
+<div id="saleStatusRow" class="bridge-grid" style="margin:14px 0">
+  <label>收款状态
     <select id="entryPaid"><option value="">未选择</option><option value="yes">已收款</option><option value="no">欠款未收</option></select>
   </label>
-  <label>发货状态（选填，将写入复制文本）
+  <label>发货状态
     <select id="entryShip"><option value="">未选择</option><option>待发货</option><option>已发货</option><option>已自提</option><option>供应商发货</option><option>广州仓发货</option><option>暂缓发货</option></select>
   </label>
 </div>
 <div id="bridgeMainActions">
-  <button class="btn primary" id="bridgeCopyAndGo" type="button">一键复制当前单据并打开飞书表单</button>
-  
+  <button class="btn primary" id="bridgeCopyAndGo" type="button">提交到飞书（自动预填）</button>
 </div>
 <p id="bridgeStatus" role="status"></p>
 <textarea id="bridgeReceipt" aria-label="已复制内容预览" readonly hidden></textarea>
-<p class="caption" style="margin-top:10px">提交说明：在飞书收集表选择「渠道」「代理单」，将剪贴板内容粘贴进「订单原文」并填写「实付」后提交即可；每天运行「👉 点这个.command」时会自动拆单入账。</p>
 </section>
 <script>(()=>{
 'use strict';
