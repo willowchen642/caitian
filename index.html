@@ -894,53 +894,6 @@ E('bridgeCopyAndGo').addEventListener('click',async()=>{
   }
 });
 
-let internalCatalog=[];
-function loadInternalCatalog(){
-  if(internalCatalog.length)return internalCatalog;
-  internalCatalog=window.ctPurchase.catalog().filter(p=>p.sku).map(p=>({...p,id:p.sku,unit:p.spec}));
-  return internalCatalog;
-}
-function toggleInternalMode(on){
-  document.body.classList.toggle('internal-page',on);
-  E('internalFields').hidden=!on;
-  E('saleStatusRow').hidden=on;
-  E('bridgeMainActions').hidden=on;
-  E('bridge').querySelector('h2').textContent=on?'公司自用／赠送':'提交到飞书多维表格（免服务器版）';
-  if(on&&!E('useRows').children.length)addUseRow();
-}
-function addUseRow(){
-  const list=loadInternalCatalog();
-  const row=document.createElement('div');
-  const sel=document.createElement('select');
-  let o=document.createElement('option');o.value='';o.textContent='请选择商品 / 规格';sel.append(o);
-  for(const p of list){o=document.createElement('option');o.value=p.id;o.textContent=p.name+' · '+p.spec+' ['+p.id+']';sel.append(o)}
-  const qty=document.createElement('input');qty.type='number';qty.min=1;qty.step=1;qty.value=1;qty.style.width='80px';
-  const rm=document.createElement('button');rm.type='button';rm.className='btn';rm.textContent='删除';rm.onclick=()=>row.remove();
-  row.append(sel,qty,rm);
-  E('useRows').append(row);
-}
-E('useDate').value=todayBeijing();
-E('openInternal').onclick=()=>toggleInternalMode(true);
-E('backToMain').onclick=()=>toggleInternalMode(false);
-E('useAdd').onclick=addUseRow;
-E('useCopy').onclick=async()=>{
-  const person=E('usePerson').value.trim(),op=E('useOperator').value.trim(),note=E('usePurpose').value.trim(),type=E('useType').value;
-  if(!person||!op||!note){status('请填齐领用/受赠人、经办人和用途');return;}
-  const list=loadInternalCatalog();
-  const rows=[...E('useRows').children].map(r=>({code:r.querySelector('select').value,qty:Number(r.querySelector('input').value)})).filter(x=>x.code&&x.qty>0);
-  if(!rows.length){status('请至少添加一项商品');return;}
-  let total=0;
-  const lines=[type+'出库记录','日期：'+E('useDate').value,'领用/受赠人：'+person,'经办人：'+op,'用途：'+note,''];
-  for(const l of rows){
-    const p=list.find(x=>x.id===l.code);
-    if(!p||p.cost==null){status((p?.name||'商品')+' 缺少参考成本');return;}
-    total+=Math.round(p.cost*100)*l.qty;
-    lines.push(p.name+' '+p.spec+' ×'+l.qty+'；参考成本 ¥'+p.cost.toFixed(2));
-  }
-  lines.push('','成本合计：¥'+(total/100).toFixed(2),'说明：不计销售收入，不计新增现金付款。');
-  const ok=await copyTextSafe(lines.join('\n'));
-  status(ok?'✅ 已复制出库记录':'请手动复制下方框内文字');
-};
 })();
 </script>
 </body></html>
