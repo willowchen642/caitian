@@ -512,7 +512,7 @@ function exportCSV(){if(!validateAgency())return;if(!cart.size){showToast('请�
 $('serviceChannel').addEventListener('click',()=>setChannel('客服微信'));$('keleChannel').addEventListener('click',()=>setChannel('可乐微信'));
 $('retailMode').addEventListener('click',()=>setMode('retail'));$('agentMode').addEventListener('click',()=>{setMode('agent');setAgency(true)});$('specialMode').addEventListener('click',()=>setMode('special'));$('novemberMode').addEventListener('click',()=>setMode('november'));$('internalMode').addEventListener('click',()=>{setMode('internal');setAgency(false);});$('discountRate').addEventListener('input',()=>{renderCatalog();renderOrder()});
 $('search').addEventListener('input',renderCatalog);$('category').addEventListener('change',renderCatalog);
-$('selfPickup').addEventListener('click',()=>{$('shippingAddress').value='自提';if($('entryShip'))$('entryShip').value='已自提';});
+
 
 
 
@@ -810,6 +810,8 @@ const status=s=>{E('bridgeStatus').textContent=s};
 
 const savedUrl=localStorage.getItem(STORAGE_KEY)||DEFAULT_FEISHU_URL;
 E('feishuFormUrl').value=savedUrl;
+E('toggleFormCfg').onclick=()=>{E('formCfgRow').hidden=!E('formCfgRow').hidden;};
+E('selfPickup').onclick=()=>{E('shippingAddress').value='自提';if(E('entryShip'))E('entryShip').value='已自提';showToast('已填写自提');};
 E('feishuFormUrl').addEventListener('change',()=>{
   const v=E('feishuFormUrl').value.trim()||DEFAULT_FEISHU_URL;
   E('feishuFormUrl').value=v;
@@ -844,6 +846,23 @@ function openFeishuForm(txt){
   window.open(buildPrefillUrl(getFeishuUrl(),txt),'_blank','noopener');
 }
 
+async function writeClipboard(value){
+  try{
+    if(!navigator.clipboard?.writeText)throw Error('no-clipboard');
+    await navigator.clipboard.writeText(value);
+    return true;
+  }catch(_){
+    const area=document.createElement('textarea');
+    area.value=value;
+    area.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.appendChild(area);
+    area.select();
+    let ok=false;
+    try{ok=document.execCommand('copy');}catch(__){}
+    area.remove();
+    return ok;
+  }
+}
 async function copyTextSafe(txt){
   const ok=await writeClipboard(txt);
   E('bridgeReceipt').value=txt;
