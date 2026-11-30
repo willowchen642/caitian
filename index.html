@@ -818,8 +818,8 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
 </section>
 <script>(()=>{
 'use strict';
-const DEFAULT_FEISHU_URL='https://feishu.cn/base/OoBQb5fbMahF63sMTnmc02tuntg?table=tblxbdMNhYzv3GZu&view=vewgzsZmfC';
-const STORAGE_KEY='ct_feishu_form_url_v1';
+const DEFAULT_FEISHU_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcndEAn7GEH75MPEURgAbHPXg';
+const STORAGE_KEY='ct_feishu_form_url_v2';
 const E=id=>document.getElementById(id);
 const status=s=>{E('bridgeStatus').textContent=s};
 
@@ -836,8 +836,27 @@ function getFeishuUrl(){
   return (E('feishuFormUrl').value.trim()||DEFAULT_FEISHU_URL);
 }
 
-function openFeishuForm(){
-  window.open(getFeishuUrl(),'_blank','noopener');
+function buildPrefillUrl(baseUrl,txt){
+  if(!txt)return baseUrl;
+  try{
+    const u=new URL(baseUrl);
+    if(!document.body.classList.contains('purchase-mode')&&!document.body.classList.contains('expense-mode')&&!document.body.classList.contains('internal-page')){
+      const d=calculate();
+      const paidVal=$('entryPaid')?.value;
+      const amt=paidVal==='no'?'0':((d.total||0)/100).toFixed(2);
+      u.searchParams.set('prefill_渠道',orderChannel);
+      u.searchParams.set('prefill_代理单',isAgency()?'是':'否');
+      u.searchParams.set('prefill_实付',amt);
+    }
+    u.searchParams.set('prefill_订单原文',txt);
+    return u.toString();
+  }catch(_){
+    return baseUrl;
+  }
+}
+
+function openFeishuForm(txt){
+  window.open(buildPrefillUrl(getFeishuUrl(),txt),'_blank','noopener');
 }
 
 async function copyTextSafe(txt){
@@ -852,11 +871,11 @@ $('copyAndOpenFeishu').addEventListener('click',async()=>{
   const txt=copyText(inc);
   const ok=await copyTextSafe(txt);
   closeModal();
-  openFeishuForm();
-  showToast(ok?'已复制订单并打开飞书表单，请直接粘贴到「订单原文」':'已打开飞书表单，请从下方框手动复制文本');
+  openFeishuForm(txt);
+  showToast(ok?'已自动预填并打开飞书表单，核对后直接点提交即可':'已打开飞书表单，请从下方框手动复制文本');
 });
 
-E('bridgeOpenFeishuOnly').addEventListener('click',openFeishuForm);
+E('bridgeOpenFeishuOnly').addEventListener('click',()=>openFeishuForm(''));
 
 E('bridgeCopyAndGo').addEventListener('click',async()=>{
   try{
@@ -873,8 +892,8 @@ E('bridgeCopyAndGo').addEventListener('click',async()=>{
       txt=copyText(!!(importedAddress||$('shippingAddress').value.trim()));
     }
     const ok=await copyTextSafe(txt);
-    openFeishuForm();
-    status(ok?'✅ 已复制标准单据并打开飞书表单，请直接粘贴提交。':'⚠️ 自动复制失败，请手动复制下方文本框内容并提交到飞书。');
+    openFeishuForm(txt);
+    status(ok?'✅ 已自动预填并打开飞书表单（同时已写入剪贴板），核对后直接点提交即可。':'⚠️ 自动复制失败，请手动复制下方文本框内容并提交到飞书。');
   }catch(e){
     status(e.message||'请先补齐单据信息');
   }
