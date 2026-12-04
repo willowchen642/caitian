@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>A to Z Cafe｜三店经营看板（原型）</title>
+<style>
+  :root{
+    --bg:#faf6f0;--paper:#ffffff;--ink:#2c1e12;--sub:#786452;--line:#eadfce;
+    --brand:#7c5329;--brand2:#a6723b;--soft:#f4ebe0;
+    --green:#1f6f43;--greenBg:#e8f5ec;--red:#b42318;--redBg:#fef0ef;--warn:#a3570a;--warnBg:#fff4e5;--blue:#1b5e96;--blueBg:#e9f2fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:1160px;margin:0 auto;padding:18px 16px 64px}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .brand{font-size:11px;letter-spacing:1.4px;color:var(--brand);font-weight:800;text-transform:uppercase}
+  h1{font-size:23px;margin:4px 0;letter-spacing:-.2px}
+  .sub{margin:0;color:var(--sub);font-size:13px}
+  .demo-badge{background:var(--brand);color:#fff;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(70,45,20,.04)}
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill-btn,.nav-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+  .pill-btn.active,.nav-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .nav-btn.ins{border-color:#d8b589;background:#fffaf2;color:#7c5329}
+  .nav-btn.ins.active{background:linear-gradient(135deg,#7c5329,#a6723b);color:#fff;border-color:transparent}
+  .nav-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .date-inp{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;background:#fcfaf7;color:var(--ink);font-family:inherit}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi .lbl{font-size:12px;color:var(--sub);font-weight:600}
+  .kpi .val{font-size:23px;font-weight:800;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .kpi .hint{font-size:11.5px;color:var(--sub);line-height:1.55}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .sec-head h2{font-size:15.5px;margin:0}
+  .search{border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:13px;min-width:210px;background:#fcfaf7}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .chart-bars{display:flex;align-items:flex-end;gap:6px;height:140px;padding:12px 4px 4px;border-bottom:1px solid var(--line)}
+  .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer}
+  .col-bar{width:100%;max-width:28px;background:#cda67c;border-radius:5px 5px 0 0}
+  .col:hover .col-bar,.col.active .col-bar{background:var(--brand)}
+  .chart-tip{font-size:12.5px;color:var(--brand);margin-top:8px;font-weight:600;min-height:18px}
+  .table-wrap{max-height:380px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{position:sticky;top:0;background:#fbf7f1;font-size:11px;color:var(--sub);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:8px 6px;border-bottom:1px solid #f2eae0;vertical-align:middle}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--brand);font-weight:700;white-space:nowrap}
+  .tag.ok{background:var(--greenBg);color:var(--green)}
+  .tag.neg{background:var(--redBg);color:var(--red)}
+  .tag.warn{background:var(--warnBg);color:var(--warn)}
+  .tag.info{background:var(--blueBg);color:var(--blue)}
+  .tag.vip{background:#7c5329;color:#fff}
+  .tag.imp{background:#f3e2c7;color:#7c5329}
+  .view[hidden],.subview[hidden]{display:none}
+  .click-row{cursor:pointer}.click-row:hover{background:#fbf5ec}
+  .click-name{color:var(--brand);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .bar-track{height:10px;background:#efe6da;border-radius:999px;overflow:hidden;margin:6px 0}
+  .bar-fill{height:100%;background:var(--brand);border-radius:999px}
+  .warn-strip{background:#fff8eb;border:1px solid #f0cfa0;border-left:4px solid #d97706;border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:13px;line-height:1.65}
+  .daily-ins{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6}
+  .insight-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 4px 16px rgba(70,45,20,.05)}
+  .insight-eyebrow{font-size:11px;font-weight:800;color:var(--brand2);letter-spacing:.6px;margin-bottom:4px}
+  .insight-title{font-size:17px;font-weight:800;margin:0 0 10px;line-height:1.35}
+  .big-stat{display:flex;gap:12px;margin:12px 0;flex-wrap:wrap}
+  .stat-box{flex:1;min-width:140px;background:#faf6f0;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat-box.hi{background:#e8f5ec;border-color:#b7dfc4}
+  .stat-box .n{font-size:22px;font-weight:800;margin-bottom:2px}
+  .shift-cell{font-size:11.5px;line-height:1.5;min-width:110px}
+  .shift-pill{display:block;padding:2px 6px;border-radius:5px;margin:2px 0;background:#f4ebe0;color:#4e341a;font-weight:600}
+  .shift-pill.mid{background:#e9f2fb;color:#1b5e96}
+  .shift-pill.late{background:#e8f5ec;color:#1f6f43}
+  .chk-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fcfaf7;font-size:13px;cursor:pointer}
+  .chk-item input{margin-top:3px;accent-color:var(--brand)}
+  .chk-item.done{opacity:.65;text-decoration:line-through}
+  .modal-mask{position:fixed;inset:0;background:rgba(34,22,12,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal-mask[hidden]{display:none}
+  .modal-card{background:#fff;border:1px solid var(--line);border-radius:14px;width:100%;max-width:780px;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 16px 40px rgba(34,22,12,.2)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .modal-close{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:700;color:var(--ink)}
+  .modal-body{padding:14px 18px;overflow:auto}
+  .prof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+  .prof-box{background:#faf6f0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .prof-box .lbl{font-size:11px;color:var(--sub);font-weight:600}
+  .prof-box .val{font-size:17px;font-weight:800;margin-top:3px}
+  @media(max-width:820px){.two-col,.three-col{grid-template-columns:1fr}.search{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <div class="brand">A TO Z CAFE · 三店经营系统原型</div>
+      <h1>A to Z Cafe｜经营看板与客户商品台账</h1>
+      <p class="sub">上邦店（利润 60%）· 义龙店（利润 30%）· 自在空间（利润 10%）</p>
+    </div>
+    <div class="demo-badge">✨ 原型示例（可点击交互）</div>
+  </div>
+
+  <section class="panel">
+    <div class="bar" style="margin-bottom:10px">
+      <span class="sub" style="font-weight:700">选择门店/渠道：</span>
+      <button type="button" class="pill-btn active" data-store="all">全部汇总</button>
+      <button type="button" class="pill-btn" data-store="上邦店">上邦店</button>
+      <button type="button" class="pill-btn" data-store="义龙店">义龙店</button>
+      <button type="button" class="pill-btn" data-store="自在空间">自在空间</button>
+      <button type="button" class="pill-btn" data-store="线上销售">线上销售</button>
+    </div>
+    <div class="bar">
+      <span class="sub" style="font-weight:700">日期筛选：</span>
+      <button type="button" class="pill-btn" data-range="1d">过去 1 天</button>
+      <button type="button" class="pill-btn" data-range="7d">过去一周</button>
+      <button type="button" class="pill-btn active" data-range="30d">过去一个月</button>
+      <span class="sub" style="margin-left:6px">自选：</span>
+      <input type="date" id="startDate" class="date-inp" value="2026-11-05" />
+      <span class="sub">至</span>
+      <input type="date" id="endDate" class="date-inp" value="2026-12-04" />
+    </div>
+  </section>
+
+  <div class="nav-tabs">
+    <button type="button" class="nav-btn active" data-view="overview">总览</button>
+    <button type="button" class="nav-btn" data-view="products">商品</button>
+    <button type="button" class="nav-btn" data-view="customers">客户</button>
+    <button type="button" class="nav-btn" data-view="schedule">排班与清单</button>
+    <button type="button" class="nav-btn ins" data-view="insights">✨ 洞察</button>
+  </div>
+
+  <!-- 1. 总览 -->
+  <div class="view" id="view-overview">
+    <div class="kpis" id="kpiRow"></div>
+    <section class="panel" style="margin-bottom:14px">
+      <div class="sec-head">
+        <h2>🎯 2027 年度与月度目标进度</h2>
+        <span class="sub">按《2027 年度目标》实际数字测算</span>
+      </div>
+      <div class="three-col" id="goalCards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+    </section>
+    <div class="three-col" id="storeCards" style="margin-bottom:14px"></div>
+    <div class="two-col">
+      <section class="panel">
+        <div class="sec-head"><h2>营业额与毛利趋势</h2></div>
+        <div class="chart-bars" id="chartBars"></div>
+        <div class="chart-tip" id="chartTip">点击或悬停柱子查看每天营业额与毛利</div>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><h2>所选日期内下单记录</h2><input id="orderSearch" class="search" type="search" placeholder="搜客户、商品或门店…" /></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>日期</th><th>门店</th><th>客户</th><th>买了什么</th><th class="num">实付</th></tr></thead><tbody id="orderBody"></tbody></table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 2. 商品 -->
+  <div class="view" id="view-products" hidden>
+    <section class="panel">
+      <div class="sec-head">
+        <h2>全部商品明细（售价、原料成本、毛利率、月销量）</h2>
+        <input id="menuSearch" class="search" type="search" placeholder="搜商品名称或分类…" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>商品名称</th><th>分类</th><th class="num">售价</th><th class="num">原料成本</th><th class="num">毛利率</th><th class="num">月售</th><th class="num">月营业额</th></tr></thead>
+          <tbody id="menuBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <div class="two-col">
+      <section class="panel">
+        <div class="sec-head"><h2>🔴 需要补货的原料 / 耗材</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>原料/耗材</th><th>使用门店</th><th class="num">当前库存</th><th>状态</th></tr></thead><tbody id="invLow"></tbody></table></div>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><h2>🟢 库存充足的原料 / 耗材</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>原料/耗材</th><th>使用门店</th><th class="num">当前库存</th><th>状态</th></tr></thead><tbody id="invOk"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 3. 客户（支持顶部日期筛选 + 子选项：分层 / 储值会员 / 高频回头客 + 喜好记录） -->
+  <div class="view" id="view-customers" hidden>
+    <section class="panel">
+      <div class="bar">
+        <span class="sub" style="font-weight:700">客户视角：</span>
+        <button type="button" class="pill-btn active" data-csub="tier">客户分层（VIP / 重要 / 普通）</button>
+        <button type="button" class="pill-btn" data-csub="prepaid">储值会员</button>
+        <button type="button" class="pill-btn" data-csub="frequent">高频回头客</button>
+        <span class="sub" style="margin-left:auto" id="custDateTip">当前统计范围：2026-11-05 至 2026-12-04</span>
+      </div>
+    </section>
+
+    <div class="subview" id="csub-tier">
+      <section class="panel">
+        <div class="sec-head">
+          <h2>客户分层与喜好台账（点击任意客户看完整档案）</h2>
+          <div class="bar" style="gap:6px">
+            <button type="button" class="pill-btn active" data-tier="all">全部</button>
+            <button type="button" class="pill-btn" data-tier="VIP">VIP</button>
+            <button type="button" class="pill-btn" data-tier="重要">重要</button>
+            <button type="button" class="pill-btn" data-tier="普通">普通</button>
+            <input id="custSearch" class="search" type="search" placeholder="搜姓名、门店或喜好（如 伴手礼）…" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>姓名</th><th>分层</th><th>最常去门店</th><th class="num">区间到店</th><th class="num">区间消费</th><th>喜好记录（如伴手礼/活动）</th><th>Top 3 常点商品</th><th>留资状态</th></tr></thead>
+            <tbody id="custBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="subview" id="csub-prepaid" hidden>
+      <section class="panel">
+        <div class="sec-head"><h2>储值会员余额（消费自动扣减 · 点击姓名看明细）</h2></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>姓名</th><th>常去门店</th><th>充值基准日</th><th class="num">充值额</th><th class="num">已消费</th><th class="num">当前余额</th><th>喜好记录</th></tr></thead><tbody id="preBody"></tbody></table>
+        </div>
+      </section>
+    </div>
+
+    <div class="subview" id="csub-frequent" hidden>
+      <section class="panel">
+        <div class="sec-head"><h2>高频回头客（含尚未加企微的高潜名单 · 点击姓名看明细）</h2></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>姓名</th><th>分层</th><th>最常去门店</th><th class="num">到店次数</th><th class="num">累计消费</th><th>喜好记录</th><th>跟进建议</th></tr></thead><tbody id="freqBody"></tbody></table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 4. 排班与清单 -->
+  <div class="view" id="view-schedule" hidden>
+    <div class="warn-strip">
+      <b>⚠️ 排班合理性提醒（系统自动对照上周出杯高峰）：</b><br>
+      • <b>上邦店（占全品牌 60% 利润）周二、周三中班</b>目前只排了 1 人，但午市正餐出餐集中，建议错峰支援 1 人；<br>
+      • <b>义龙店周六晚班</b>下午茶续杯与松饼客流高，已安排「全员支援」配置合理；<br>
+      • <b>三店工作日 17:30–19:30</b> 客流较平缓，最适合店员顺手邀约熟客填问卷 / 加企微。
+    </div>
+    <section class="panel">
+      <div class="sec-head">
+        <h2>本周门店实际排班表（早班 09:30-17:30 · 中班 11:30-19:30 · 晚班 13:30-21:30）</h2>
+        <span class="sub">上方切换门店可单独看某一家店的排班</span>
+      </div>
+      <div class="table-wrap" style="max-height:none">
+        <table>
+          <thead><tr><th>门店</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日</th></tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="sec-head"><h2>✅ 每周工作清单（点击即可勾选完成）</h2></div>
+      <div id="checklistBox"></div>
+    </section>
+  </div>
+
+  <!-- 5. 洞察 -->
+  <div class="view" id="view-insights" hidden>
+    <section class="panel">
+      <div class="sec-head"><h2>📅 每日经营提醒（每天打开一眼就能用上的洞察）</h2><span class="sub">每天自动更新 · 不用翻客如云后台</span></div>
+      <div class="three-col">
+        <div class="daily-ins">
+          <b>🔔 今日回访提醒（VIP 超 10 天未到店）</b><br>
+          上邦店 <b>张明（VIP）</b>、义龙店 <b>林薇（VIP）</b> 已超过 10 天没来，可顺手在企微问候或发一张「秋季新品试吃券」。
+        </div>
+        <div class="daily-ins">
+          <b>📈 昨日新品/单品异动</b><br>
+          上邦店昨日 <b>「肉眼牛肉恰汉堡」</b> 卖出 4 份且全部为回头客加购，建议本周多备 1 批肉眼牛肉冷链片。
+        </div>
+        <div class="daily-ins">
+          <b>💸 昨日外卖抽佣提醒</b><br>
+          昨日外卖占比升至 <b>31%</b>（扣 18% 平台抽佣后利润明显低于堂食/自提），可在外卖袋放小卡片引导加企微走小程序自提。
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-head" style="margin:6px 0 10px"><h2>🧭 阶段大总结（研发方向 · 客群判断 · 留资效果）</h2><span class="sub">每月复盘看一次即可</span></div>
+    <div class="two-col" style="margin-bottom:14px">
+      <section class="insight-card">
+        <div class="insight-eyebrow">总结 01 · 营收结构拆解</div>
+        <h2 class="insight-title">VIP 贡献 48% + 老客贡献 31%，新客仅占 21%</h2>
+        <p class="sub">看清是老客撑住基本盘，还是新客在带来增量，研发和送礼方向立刻清晰。</p>
+        <div class="big-stat">
+          <div class="stat-box hi"><div class="n" style="color:var(--green)">48% + 31%</div><div class="sub">VIP 营收 <b>48%</b> ＋ 非VIP老客 <b>31%</b></div></div>
+          <div class="stat-box"><div class="n">21%</div><div class="sub">第一次来的新客贡献营收</div></div>
+        </div>
+        <div style="font-size:13px;line-height:1.65">
+          <b>👉 怎么用：</b>过年过节送礼/拜访名单直接从 VIP 池里选；新品研发优先把「高复购茶饮和伴手礼盒」做深。
+        </div>
+      </section>
+
+      <section class="insight-card">
+        <div class="insight-eyebrow">总结 02 · 目标客群 vs 真实客群</div>
+        <h2 class="insight-title">想抓年轻新客，但天天买单的是另一群人</h2>
+        <p class="sub">对比「预设目标客群」和「实际消费数据」，直接决定策略调不调。</p>
+        <div class="big-stat">
+          <div class="stat-box"><div class="n">20–30 岁</div><div class="sub">目标新客 · 目前留资率偏低</div></div>
+          <div class="stat-box hi"><div class="n" style="color:var(--green)">70%+ 复购</div><div class="sub">来自 <b>30+ 老客、企业茶歇、家庭客</b></div></div>
+        </div>
+        <div style="font-size:13px;line-height:1.65">
+          <b>👉 怎么用：</b>先把 30+ 老客与企业茶歇复购吃透，稳住 2027 线上 20 万目标；年轻新客放到上邦店小步测试。
+        </div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <section class="insight-card">
+        <div class="insight-eyebrow">总结 03 · 留资到底有没有提升销售？</div>
+        <h2 class="insight-title">引导填资料、加企微后，复购翻了 2.7 倍</h2>
+        <div class="big-stat">
+          <div class="stat-box hi"><div class="n" style="color:var(--green)">58% 复购</div><div class="sub">已留资/加企微 · 月均消费 <b>¥385</b></div></div>
+          <div class="stat-box"><div class="n">21% 复购</div><div class="sub">未留资普通客 · 月均消费 <b>¥124</b></div></div>
+        </div>
+        <div style="font-size:13px;line-height:1.65">
+          <b>👉 怎么用：</b>每多留住 1 位熟客，平均每月多贡献 <b>¥261</b>，收银顺手引导扫码留资非常划算。
+        </div>
+      </section>
+
+      <section class="insight-card">
+        <div class="insight-eyebrow">总结 04 · 三家店利润贡献（60% / 30% / 10%）</div>
+        <h2 class="insight-title">上邦店扛起 60% 利润，三家店定位各不相同</h2>
+        <div style="font-size:13px;line-height:1.85;margin-top:8px">
+          <div>• <b>上邦店（利润占 60% · ¥9.0万/月）</b>：核心赚钱主力，正餐+咖啡+企业团单稳，留资提升空间还很大。</div>
+          <div>• <b>义龙店（利润占 30% · ¥4.5万/月）</b>：老客下午茶据点，金莎松饼 + 红茶玛琪亚朵复购率极高。</div>
+          <div>• <b>自在空间（利润占 10% · ¥1.5万/月）</b>：体量轻但企微留资率最高（51%），最适合做 VIP 活动与礼盒体验客厅。</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 客户详细档案弹窗 -->
+  <div class="modal-mask" id="custModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="custModalTitle" style="margin:0;font-size:17px">客户档案</h2>
+          <p class="sub" id="custModalSub" style="margin:4px 0 0"></p>
+        </div>
+        <button type="button" class="modal-close" id="custModalClose">关闭 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="prof-grid" id="custModalStats"></div>
+        <div style="background:#fffaf2;border:1px solid #ebd2b0;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px" id="custModalPref"></div>
+        <div style="background:#faf6f0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px" id="custModalTop3"></div>
+        <table>
+          <thead><tr><th>消费日期</th><th>门店</th><th>购买商品</th><th class="num">实付</th></tr></thead>
+          <tbody id="custModalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const STORES = {
+  '上邦店': {rev:384000, gp:96000, profitShare:57, orders:6420, guests:1240, firstPct:38, firstRevPct:24, vipRevPct:44, regRevPct:32, over10Pct:16, wecomNew:32, wecom7d:9, wecomNote:'伴手礼偏好占 35% · 午市客流稳', note:'年目标 420W / 利润 110W'},
+  '义龙店': {rev:154000, gp:48000, profitShare:28, orders:2580, guests:620, firstPct:27, firstRevPct:15, vipRevPct:54, regRevPct:31, over10Pct:22, wecomNew:21, wecom7d:6, wecomNote:'下午茶/松饼回头客占 62%', note:'年目标 180W / 利润 50W'},
+  '自在空间': {rev:36000, gp:16000, profitShare:9, orders:540, guests:190, firstPct:31, firstRevPct:18, vipRevPct:55, regRevPct:27, over10Pct:18, wecomNew:15, wecom7d:4, wecomNote:'沙龙活动报名转化 48%', note:'活动 · 研发 · 阅读空间'},
+  '线上销售': {rev:16500, gp:8200, profitShare:6, orders:128, guests:95, firstPct:18, firstRevPct:10, vipRevPct:62, regRevPct:28, over10Pct:25, wecomNew:18, wecom7d:5, wecomNote:'玫瑰醋礼盒咨询最多', note:'年目标 20W / 利润 10W'},
+};
+
+const GOALS = [
+  {store:'上邦店', title:'上邦店', sub:'年营业额 420W · 利润 110W', actual:'¥38.4W', target:'月均目标 ¥35.0W（Q1: 40W/月）', pct:96},
+  {store:'义龙店', title:'义龙店', sub:'年营业额 180W · 利润 50W', actual:'¥15.4W', target:'月均目标 ¥15.0W（Q1: 16W/月）', pct:96},
+  {store:'自在空间', title:'自在空间', sub:'活动 · 研发 · 阅读空间', actual:'¥3.6W', target:'月度参考 ¥3.8W', pct:95},
+  {store:'线上销售', title:'线上销售', sub:'年营业额 20W · 利润 10W', actual:'¥1.65W', target:'Q1 月均目标 ¥2.0W', pct:83},
+];
+
+const MENU = [
+  {nm:'红茶玛琪亚朵',cat:'人气饮品',price:38,cost:8.5,sold:630,tag:'热销第1 · 回头客第1'},
+  {nm:'椒盐黎檬子',cat:'手作咖啡',price:28,cost:7.2,sold:202,tag:'热销第2 · 回头客第2'},
+  {nm:'金莎巧克力松饼（义龙限定）',cat:'招牌甜点',price:48,cost:15.5,sold:163,tag:'热销第3 · 26人复购'},
+  {nm:'橙意',cat:'人气饮品',price:42,cost:11.0,sold:132,tag:'回头客第5'},
+  {nm:'雪恋熔岩蜜糖砖',cat:'招牌甜点',price:46,cost:14.2,sold:126,tag:'回头客第4'},
+  {nm:'经典焦糖冰淇淋松饼',cat:'招牌甜点',price:46,cost:14.8,sold:110,tag:'16人复购'},
+  {nm:'绿茶玛琪亚朵',cat:'人气饮品',price:38,cost:8.8,sold:105,tag:'回头客第3'},
+  {nm:'正餐-日式照烧鸡扒饭',cat:'单点正餐',price:48,cost:18.5,sold:97,tag:'上邦店午市主力'},
+  {nm:'正餐-咕噜卤肉饭',cat:'单点正餐',price:56,cost:20.0,sold:88,tag:'17人复购'},
+  {nm:'四季经典Muaji松饼',cat:'招牌甜点',price:68,cost:21.5,sold:81,tag:'15人复购'},
+  {nm:'炙烤彩椒肉眼牛肉披萨*',cat:'秋季新品',price:68,cost:26.0,sold:7,tag:'秋季新品'},
+  {nm:'炙烤彩椒肉眼牛肉恰汉堡*',cat:'秋季新品',price:68,cost:25.0,sold:8,tag:'秋季新品'},
+  {nm:'玫瑰醋 / 挂耳咖啡礼盒',cat:'线上好物',price:168,cost:54.0,sold:94,tag:'VIP 节庆高复购'},
+];
+
+const CUSTOMERS = [
+  {b:'张明',tier:'VIP',store:'上邦店',n:22,amt:5640,pref:'公司下午茶常客 · 喜欢挂耳咖啡礼盒、过节送伴手礼',prepaid:{dt:'2026-11-15',base:3000,used:1212,rem:1788},top3:['挂耳咖啡礼盒 ×14','四季经典Muaji松饼 ×8','咕噜卤肉饭 ×8'],wecom:'已加企微',orders:[['2026-12-04','上邦店','挂耳礼盒×2 + 照烧鸡扒饭×2',432],['2026-12-02','上邦店','挂耳礼盒×6 + Muaji松饼×3',1212],['2026-11-22','上邦店','日式照烧鸡扒饭×8',384]]},
+  {b:'林薇',tier:'VIP',store:'义龙店',n:19,amt:4280,pref:'喜欢送伴手礼 · 偏爱玫瑰醋礼盒、红茶玛琪亚朵（少冰）',prepaid:{dt:'2026-11-20',base:2000,used:394,rem:1606},top3:['红茶玛琪亚朵 ×12','玫瑰醋礼盒 ×4','金莎巧克力松饼 ×3'],wecom:'已加企微',orders:[['2026-12-03','义龙店','红茶玛琪亚朵×2 + 玫瑰醋礼盒×1',244],['2026-11-28','义龙店','金莎松饼×1 + 橙意×2',132],['2026-11-21','义龙店','红茶玛琪亚朵×2',76]]},
+  {b:'陈静',tier:'VIP',store:'自在空间',n:16,amt:3890,pref:'参加过自在空间沙龙活动 · 喜欢伴手礼与甜品',prepaid:{dt:'2026-11-10',base:2000,used:696,rem:1304},top3:['雪恋熔岩蜜糖砖 ×9','玫瑰醋礼盒 ×6','橙意 ×5'],wecom:'已加企微',orders:[['2026-12-01','自在空间','空间活动 + 玫瑰醋×2',520],['2026-11-19','自在空间','雪恋蜜糖砖×2 + 橙意×2',176]]},
+  {b:'Momo',tier:'重要',store:'义龙店',n:11,amt:1420,pref:'工作日固定下午茶 · 偏好奶盖减糖',top3:['绿茶玛琪亚朵 ×8','经典焦糖松饼 ×5','红茶玛琪亚朵 ×3'],wecom:'已加企微',orders:[['2026-12-03','义龙店','绿茶玛琪亚朵×2 + 经典松饼×1',122],['2026-11-25','义龙店','绿茶玛琪亚朵×2',76]]},
+  {b:'周敏',tier:'重要',store:'自在空间',n:9,amt:1120,pref:'参加过自在空间手作课 · 喜欢送伴手礼',top3:['玫瑰醋礼盒 ×4','红茶玛琪亚朵 ×4','雪恋蜜糖砖 ×2'],wecom:'未加企微',orders:[['2026-11-30','自在空间','玫瑰醋礼盒×2',336],['2026-11-14','自在空间','红茶玛琪亚朵×2 + 蜜糖砖×1',122]]},
+  {b:'阿哲',tier:'重要',store:'上邦店',n:8,amt:980,pref:'喜欢尝试秋季牛肉新品 · 常点清爽果咖',top3:['椒盐黎檬子 ×7','肉眼牛肉恰汉堡 ×3','咕噜卤肉饭 ×3'],wecom:'已加企微',orders:[['2026-12-04','上邦店','椒盐黎檬子×1 + 恰汉堡×1',96],['2026-11-27','上邦店','椒盐黎檬子×2',56]]},
+  {b:'王芳',tier:'普通',store:'上邦店',n:4,amt:348,pref:'周边上班族 · 午市简餐为主',top3:['椒盐黎檬子 ×3','咕噜卤肉饭 ×2','日式照烧鸡扒饭 ×1'],wecom:'未加企微',orders:[['2026-12-02','上邦店','椒盐黎檬子×1 + 卤肉饭×1',84]]},
+  {b:'刘洋',tier:'普通',store:'义龙店',n:3,amt:248,pref:'周末带朋友到店 · 喜欢金莎松饼',top3:['红茶玛琪亚朵 ×3','金莎巧克力松饼 ×2','橙意 ×1'],wecom:'未加企微',orders:[['2026-12-01','义龙店','红茶玛琪亚朵×1 + 金莎松饼×1',86]]},
+  {b:'小许',tier:'普通',store:'上邦店',n:2,amt:136,pref:'新客首次留资 · 偏好冰饮',top3:['日式照烧鸡扒饭 ×2','椒盐黎檬子 ×1'],wecom:'已加企微',orders:[['2026-12-04','上邦店','照烧鸡扒饭×1 + 椒盐黎檬子×1',76]]},
+];
+
+const INV = [
+  {nm:'AZ特制芝士奶盖粉',stores:'上邦 / 义龙',qty:'4 袋',low:true},
+  {nm:'玫瑰醋/挂耳定制礼盒',stores:'三店通用/线上',qty:'12 套',low:true},
+  {nm:'进口肉眼牛肉片（冷链）',stores:'上邦 / 义龙',qty:'6 份',low:true},
+  {nm:'精选阿萨姆红茶底',stores:'三店通用',qty:'24 包',low:false},
+  {nm:'精品意式拼配咖啡豆',stores:'三店通用',qty:'28 kg',low:false},
+  {nm:'松饼预拌粉 & 淡奶油',stores:'义龙 / 自在',qty:'32 份',low:false},
+];
+
+const ROSTER = [
+  {store:'上邦店',days:[
+    ['早：林林','中：小周/阿宇','晚：林林'],
+    ['早：林林/阿宇','中：小周（偏紧）','晚：阿宇'],
+    ['早：小周','中：林林（偏紧）','晚：小周'],
+    ['早：林林/小周','中：阿宇/林林','晚：林林'],
+    ['早：林林/阿宇','中：小周/阿宇','晚：小周/林林'],
+    ['早：小周/阿宇','中：林林/小周','晚：阿宇'],
+    ['早：林林/阿宇','中：小周','晚：林林'],
+  ]},
+  {store:'义龙店',days:[
+    ['早：小夏/阿杰','中：晓晓','晚：小夏/乐乐'],
+    ['早：小夏/阿杰','中：晓晓','晚：乐乐'],
+    ['早：阿杰/晓晓','中：小夏','晚：小夏/乐乐'],
+    ['早：小夏/阿杰','中：乐乐','晚：晓晓/乐乐'],
+    ['早：小夏/晓晓','中：阿杰/乐乐','晚：小夏/晓晓'],
+    ['早：小夏/阿杰','中：晓晓/乐乐','晚：全员支援'],
+    ['早：阿杰/晓晓','中：小夏/乐乐','晚：小夏/乐乐'],
+  ]},
+  {store:'自在空间',days:[
+    ['早：悠悠','中：—','晚：悠悠（预约）'],
+    ['早：悠悠','中：七七','晚：七七'],
+    ['早：七七','中：悠悠（沙龙）','晚：悠悠'],
+    ['早：悠悠','中：七七','晚：七七'],
+    ['早：悠悠/七七','中：七七','晚：悠悠'],
+    ['早：悠悠/七七','中：全天活动','晚：七七'],
+    ['早：七七','中：悠悠','晚：悠悠'],
+  ]},
+];
+
+const CHECKLIST = [
+  {id:'c1',freq:'每周一',status:'已完成',txt:'导出三店客如云数据，更新本周新增回头客与 VIP 偏好记录'},
+  {id:'c2',freq:'每周三',status:'进行中',txt:'核对上周加了企微/填了资料的客人，追踪这周是否回来复购'},
+  {id:'c3',freq:'每周五',status:'进行中',txt:'盘点芝士奶盖粉、红茶底、玫瑰醋礼盒等共用原料库存，发出采购单'},
+  {id:'c4',freq:'周日晚上',status:'未开始',txt:'确认下周三家店的早/中/晚排班表，检查高峰时段人手是否充足'},
+];
+
+const $=id=>document.getElementById(id);
+const fmt=n=>'¥'+Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:0});
+let curStore='all', curTier='all', curCSub='tier';
+
+function tierTag(t){
+  if(t==='VIP')return '<span class="tag vip">VIP</span>';
+  if(t==='重要')return '<span class="tag imp">重要</span>';
+  return '<span class="tag">普通</span>';
+}
+
+function setPreset(r){
+  document.querySelectorAll('.pill-btn[data-range]').forEach(b=>b.classList.toggle('active',b.dataset.range===r));
+  $('endDate').value='2026-12-04';
+  if(r==='1d')$('startDate').value='2026-12-04';
+  else if(r==='7d')$('startDate').value='2026-11-28';
+  else $('startDate').value='2026-11-05';
+  render();
+}
+
+function render(){
+  const sDt=$('startDate').value||'2026-11-05';
+  const eDt=$('endDate').value||'2026-12-04';
+  const daysSpan=Math.max(1,Math.round((new Date(eDt)-new Date(sDt))/86400000)+1);
+  const ratio=Math.min(1.5, daysSpan/30);
+
+  $('custDateTip').textContent=`当前统计范围：${sDt} 至 ${eDt}（共 ${daysSpan} 天）`;
+
+  const keys = curStore==='all' ? Object.keys(STORES) : [curStore];
+  const base = keys.reduce((a,k)=>({rev:a.rev+STORES[k].rev,gp:a.gp+STORES[k].gp,orders:a.orders+STORES[k].orders,guests:a.guests+STORES[k].guests}),{rev:0,gp:0,orders:0,guests:0});
+  const sum = {
+    rev:Math.round(base.rev*ratio),
+    gp:Math.round(base.gp*ratio),
+    orders:Math.max(1,Math.round(base.orders*ratio)),
+    guests:Math.max(1,Math.round(base.guests*Math.min(1,0.18+0.82*ratio))),
+  };
+
+  const firstPct = Math.round(keys.reduce((a,k)=>a+STORES[k].firstPct*STORES[k].guests,0)/base.guests);
+  const firstRevPct = Math.round(keys.reduce((a,k)=>a+STORES[k].firstRevPct*STORES[k].rev,0)/base.rev);
+  const vipRevPct = Math.round(keys.reduce((a,k)=>a+STORES[k].vipRevPct*STORES[k].rev,0)/base.rev);
+  const regRevPct = Math.max(0,100-firstRevPct-vipRevPct);
+  const over10Pct = Math.round(keys.reduce((a,k)=>a+STORES[k].over10Pct*STORES[k].guests,0)/base.guests);
+  const over10Cnt = Math.round(sum.guests * over10Pct / 100);
+  const wecomNew = Math.max(1, Math.round(keys.reduce((a,k)=>a+STORES[k].wecomNew,0)*ratio));
+  const wecom7d = keys.reduce((a,k)=>a+STORES[k].wecom7d,0);
+  const wecomHint = curStore==='all' ? '已填偏好：伴手礼 42% · 茶饮 38%' : STORES[curStore].wecomNote;
+
+  $('kpiRow').innerHTML=`
+    <div class="kpi"><div class="lbl">${curStore==='all'?'三店+线上合计营业额':curStore+'营业额'}（${daysSpan}天）</div><div class="val">${fmt(sum.rev)}</div><div class="hint">总单量 ${sum.orders} 单 · 扣原料毛利 <b style="color:var(--green)">${fmt(sum.gp)}</b></div></div>
+    <div class="kpi"><div class="lbl">客群营收贡献拆解</div><div class="val" style="color:var(--brand)">VIP ${vipRevPct}%</div><div class="hint">• VIP 客人贡献：<b>${vipRevPct}%</b>（${fmt(sum.rev*vipRevPct/100)}）<br>• 非 VIP 老客：<b>${regRevPct}%</b><br>• 第一次来新客：<b>${firstRevPct}%</b></div></div>
+    <div class="kpi"><div class="lbl">活跃顾客数</div><div class="val">${sum.guests} 人</div><div class="hint">• 第一次来：<b>${firstPct}%</b><br>• 老客贡献营收：<b>${vipRevPct+regRevPct}%</b><br>• 来过 10 次以上：<b>${over10Pct}%</b>（约 ${over10Cnt} 人）</div></div>
+    <div class="kpi"><div class="lbl">企微（私域）最新顾客动态</div><div class="val" style="color:var(--green)">+${wecomNew} 人</div><div class="hint">• 最近 7 天新增：<b>+${wecom7d} 人</b><br>• ${wecomHint}</div></div>
+  `;
+
+  const visGoals = curStore==='all' ? GOALS : GOALS.filter(g=>g.store===curStore);
+  $('goalCards').innerHTML = visGoals.map(g=>`
+    <div style="background:#faf6f0;border:1px solid var(--line);border-radius:12px;padding:12px 14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <b style="font-size:14px">${g.title}</b>
+        <span class="tag">${g.pct}%</span>
+      </div>
+      <div class="sub" style="font-size:11.5px">${g.sub}</div>
+      <div style="font-size:13px;margin:6px 0 2px"><b>${g.actual}</b> <span class="sub">/ ${g.target}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${g.pct}%"></div></div>
+    </div>
+  `).join('');
+
+  $('storeCards').hidden = curStore!=='all';
+  $('storeCards').innerHTML = curStore!=='all' ? '' : Object.entries(STORES).map(([k,v])=>`
+    <div class="panel" style="margin:0">
+      <div class="sec-head" style="margin-bottom:6px"><b>${k}</b><span class="tag vip">利润占比 ${v.profitShare}%</span></div>
+      <div style="font-size:19px;font-weight:800">${fmt(v.rev*ratio)} <span class="sub">（毛利 ${fmt(v.gp*ratio)}）</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${v.profitShare}%"></div></div>
+      <div class="sub">企微新增 <b>+${v.wecomNew}人</b> · ${v.note}</div>
+    </div>
+  `).join('');
+
+  const trend = [
+    {d:'11-28',r:6600,g:4500},{d:'11-29',r:8100,g:5500},{d:'11-30',r:8700,g:5900},
+    {d:'12-01',r:6100,g:4150},{d:'12-02',r:6800,g:4620},{d:'12-03',r:7400,g:5030},{d:'12-04',r:7900,g:5380}
+  ];
+  const scale = curStore==='all'?1:STORES[curStore].gp/150000;
+  const maxR = Math.max(...trend.map(x=>x.r*scale),1);
+  $('chartBars').innerHTML='';
+  for(const t of trend){
+    const r=Math.round(t.r*scale), g=Math.round(t.g*scale);
+    const col=document.createElement('div');col.className='col';
+    col.innerHTML=`<div class="col-bar" style="height:${Math.max(10,Math.round(r/maxR*120))}px"></div>`;
+    const show=()=>{document.querySelectorAll('.col.active').forEach(x=>x.classList.remove('active'));col.classList.add('active');$('chartTip').textContent=`${t.d}（${curStore==='all'?'三店':curStore}）：营业额 ${fmt(r)} ｜ 毛利 ${fmt(g)}`;};
+    col.onmouseenter=show;col.onclick=show;
+    $('chartBars').appendChild(col);
+  }
+
+  const oq=$('orderSearch').value.trim().toLowerCase();
+  const flat=[];
+  for(const c of CUSTOMERS)for(const o of c.orders)if(o[0]>=sDt&&o[0]<=eDt)flat.push({d:o[0],s:o[1],b:c.b,it:o[2],amt:o[3]});
+  flat.sort((a,b)=>b.d.localeCompare(a.d));
+  const ob=$('orderBody'); ob.innerHTML='';
+  const filteredFlat=flat.filter(x=>(curStore==='all'||x.s===curStore)&&(!oq||(x.b+x.s+x.it).toLowerCase().includes(oq)));
+  if(!filteredFlat.length){ob.innerHTML='<tr><td colspan="5" class="sub">所选日期内暂无示例记录，可切换「过去一个月」查看</td></tr>';}
+  else for(const o of filteredFlat){
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${o.d}</td><td><span class="tag">${o.s}</span></td><td><b class="click-name">${o.b}</b></td><td>${o.it}</td><td class="num"><b>${fmt(o.amt)}</b></td>`;
+    tr.querySelector('.click-name').onclick=()=>openCust(o.b);
+    ob.appendChild(tr);
+  }
+
+  const mq=$('menuSearch').value.trim().toLowerCase();
+  $('menuBody').innerHTML=MENU.filter(x=>!mq||(x.nm+x.cat+x.tag).toLowerCase().includes(mq)).map(x=>{
+    const m=((x.price-x.cost)/x.price*100).toFixed(1);
+    return `<tr><td><b>${x.nm}</b> <span class="sub">${x.tag}</span></td><td><span class="tag">${x.cat}</span></td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.cost)}</td><td class="num"><span class="tag ok">${m}%</span></td><td class="num"><b>${x.sold}</b></td><td class="num">${fmt(x.price*x.sold)}</td></tr>`;
+  }).join('');
+
+  $('invLow').innerHTML=INV.filter(x=>x.low).map(x=>`<tr><td><b>${x.nm}</b></td><td>${x.stores}</td><td class="num"><b>${x.qty}</b></td><td><span class="tag neg">建议补货</span></td></tr>`).join('');
+  $('invOk').innerHTML=INV.filter(x=>!x.low).map(x=>`<tr><td><b>${x.nm}</b></td><td>${x.stores}</td><td class="num">${x.qty}</td><td><span class="tag ok">充足</span></td></tr>`).join('');
+
+  const cq=$('custSearch').value.trim().toLowerCase();
+  const cb=$('custBody'); cb.innerHTML='';
+  for(const c of CUSTOMERS){
+    if(curStore!=='all'&&c.store!==curStore)continue;
+    if(curTier!=='all'&&c.tier!==curTier)continue;
+    if(cq&&!(c.b+c.store+c.pref+c.top3.join('')+c.tier).toLowerCase().includes(cq))continue;
+    const inRange=c.orders.filter(o=>o[0]>=sDt&&o[0]<=eDt);
+    if(daysSpan<25 && !inRange.length)continue;
+    const rngAmt=daysSpan>=28?c.amt:inRange.reduce((a,o)=>a+o[3],0);
+    const rngN=daysSpan>=28?c.n:inRange.length;
+    const tr=document.createElement('tr'); tr.className='click-row';
+    tr.innerHTML=`<td><b class="click-name">${c.b}</b></td><td>${tierTag(c.tier)}</td><td><span class="tag">${c.store}</span></td><td class="num">${rngN} 次</td><td class="num"><b>${fmt(rngAmt)}</b></td><td style="font-size:12px;max-width:210px">${c.pref}</td><td style="font-size:12px">${c.top3.slice(0,2).join(' · ')}</td><td><span class="tag ${c.wecom==='未加企微'?'warn':'ok'}">${c.wecom}</span></td>`;
+    tr.onclick=()=>openCust(c.b);
+    cb.appendChild(tr);
+  }
+  if(!cb.children.length)cb.innerHTML='<tr><td colspan="8" class="sub">所选日期内暂无匹配客户</td></tr>';
+
+  const pb=$('preBody'); pb.innerHTML='';
+  for(const c of CUSTOMERS.filter(x=>x.prepaid&&(curStore==='all'||x.store===curStore))){
+    const tr=document.createElement('tr'); tr.className='click-row';
+    tr.innerHTML=`<td><b class="click-name">${c.b}</b></td><td><span class="tag">${c.store}</span></td><td>${c.prepaid.dt}</td><td class="num">${fmt(c.prepaid.base)}</td><td class="num">-${fmt(c.prepaid.used)}</td><td class="num"><b style="color:var(--green)">${fmt(c.prepaid.rem)}</b></td><td style="font-size:12px">${c.pref}</td>`;
+    tr.onclick=()=>openCust(c.b);
+    pb.appendChild(tr);
+  }
+
+  const fb=$('freqBody'); fb.innerHTML='';
+  for(const c of CUSTOMERS.filter(x=>x.n>=4&&(curStore==='all'||x.store===curStore)).sort((a,b)=>b.n-a.n)){
+    const act=c.wecom==='未加企微'?'买单送小券引导加企微':'发新品试吃 / 节日礼盒邀约';
+    const tr=document.createElement('tr'); tr.className='click-row';
+    tr.innerHTML=`<td><b class="click-name">${c.b}</b></td><td>${tierTag(c.tier)}</td><td><span class="tag">${c.store}</span></td><td class="num"><b>${c.n} 次</b></td><td class="num">${fmt(c.amt)}</td><td style="font-size:12px">${c.pref}</td><td><span class="tag ${c.wecom==='未加企微'?'warn':'info'}">${act}</span></td>`;
+    tr.onclick=()=>openCust(c.b);
+    fb.appendChild(tr);
+  }
+
+  $('rosterBody').innerHTML=ROSTER.filter(x=>curStore==='all'||x.store===curStore).map(r=>`
+    <tr>
+      <td><b>${r.store}</b></td>
+      ${r.days.map(d=>`<td class="shift-cell"><span class="shift-pill">${d[0]}</span><span class="shift-pill mid">${d[1]}</span><span class="shift-pill late">${d[2]}</span></td>`).join('')}
+    </tr>
+  `).join('');
+
+  const stCls=s=>s==='已完成'?'ok':s==='进行中'?'warn':'';
+  $('checklistBox').innerHTML=CHECKLIST.map((c,idx)=>`
+    <div class="chk-item ${c.status==='已完成'?'done':''}" onclick="cycleTask(${idx})">
+      <span class="tag ${stCls(c.status)}" style="min-width:54px;text-align:center">${c.status}</span>
+      <div><span class="tag info" style="margin-right:6px">${c.freq}</span><b>${c.txt}</b></div>
+    </div>
+  `).join('');
+}
+
+function cycleTask(idx){
+  const order=['未开始','进行中','已完成'];
+  const cur=CHECKLIST[idx].status;
+  CHECKLIST[idx].status=order[(order.indexOf(cur)+1)%order.length];
+  render();
+}
+
+function openCust(name){
+  const c=CUSTOMERS.find(x=>x.b===name);
+  if(!c)return;
+  $('custModalTitle').textContent=`${c.b} · 客户档案`;
+  $('custModalSub').textContent=`留资状态：${c.wecom}`;
+  $('custModalStats').innerHTML=`
+    <div class="prof-box"><div class="lbl">客户分层</div><div class="val">${tierTag(c.tier)}</div></div>
+    <div class="prof-box"><div class="lbl">总到店 / 下单</div><div class="val">${c.n} 次</div></div>
+    <div class="prof-box"><div class="lbl">累计消费总额</div><div class="val" style="color:var(--green)">${fmt(c.amt)}</div></div>
+    <div class="prof-box"><div class="lbl">最常去门店</div><div class="val">${c.store}</div></div>
+  `;
+  $('custModalPref').innerHTML=`<b>喜好记录：</b> ${c.pref}`;
+  $('custModalTop3').innerHTML=`<b>最爱点的 Top 3 商品：</b> ${c.top3.map((x,i)=>`<span class="tag" style="margin-right:4px">${i+1}. ${x}</span>`).join('')}`;
+  $('custModalBody').innerHTML=c.orders.map(o=>`<tr><td>${o[0]}</td><td><span class="tag">${o[1]}</span></td><td>${o[2]}</td><td class="num"><b>${fmt(o[3])}</b></td></tr>`).join('');
+  $('custModal').hidden=false;
+}
+$('custModalClose').onclick=()=>{$('custModal').hidden=true;};
+$('custModal').onclick=e=>{if(e.target===$('custModal'))$('custModal').hidden=true;};
+
+document.querySelectorAll('.pill-btn[data-store]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.pill-btn[data-store]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); curStore=b.dataset.store; render();
+});
+document.querySelectorAll('.pill-btn[data-range]').forEach(b=>b.onclick=()=>setPreset(b.dataset.range));
+$('startDate').onchange=()=>{document.querySelectorAll('.pill-btn[data-range]').forEach(x=>x.classList.remove('active'));render();};
+$('endDate').onchange=()=>{document.querySelectorAll('.pill-btn[data-range]').forEach(x=>x.classList.remove('active'));render();};
+document.querySelectorAll('.pill-btn[data-tier]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.pill-btn[data-tier]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); curTier=b.dataset.tier; render();
+});
+document.querySelectorAll('.pill-btn[data-csub]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.pill-btn[data-csub]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); curCSub=b.dataset.csub;
+  document.querySelectorAll('.subview').forEach(v=>v.hidden=v.id!=='csub-'+curCSub);
+});
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+b.dataset.view);
+});
+$('orderSearch').oninput=render; $('menuSearch').oninput=render; $('custSearch').oninput=render;
+render();
+</script>
+</body>
+</html>
