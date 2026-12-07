@@ -25,7 +25,9 @@ header p{font-size:13px;margin:0;color:var(--sub)}
 h2{font-size:16px;line-height:1.3;margin:0;color:var(--ink);font-weight:770}
 .info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;align-items:end}
 .field label,.mode-label{display:block;font-weight:680;font-size:12px;margin-bottom:8px;color:#52665a}
-.field input,.field select,.searchbar input,.searchbar select,.modal textarea{width:100%;min-width:0;border:1px solid #d5e0d7;background:#fff;color:var(--ink);border-radius:8px;outline:none}
+.field{min-width:0}
+.field input,.field select,.searchbar input,.searchbar select,.modal textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #d5e0d7;background:#fff;color:var(--ink);border-radius:8px;outline:none}
+.field input[type="date"]{-webkit-appearance:none;appearance:none}
 .field input,.field select{height:44px;padding:0 12px}
 .field input:focus,.field select:focus,.searchbar input:focus,.searchbar select:focus,.modal textarea:focus,.qty:focus,.manual:focus{border-color:#5c9972;box-shadow:0 0 0 3px rgba(65,127,80,.13)}
 .mode-toggle{height:44px;padding:4px;display:flex;gap:5px;background:#f0f4f0;border:1px solid #e2e9e3;border-radius:9px;max-width:100%;width:640px;flex:none}
@@ -97,7 +99,7 @@ th:last-child,td:last-child{text-align:center;padding-right:12px}
 .dialog-actions{display:flex;gap:9px;align-items:center;justify-content:flex-end;margin-top:17px;flex-wrap:wrap}
 .caption{color:var(--sub);font-size:11px;margin-top:8px}
 @media(max-width:925px){.grid{grid-template-columns:1fr}.catalog{max-height:310px}.info-grid{grid-template-columns:1fr 1fr}.mode-field{grid-column:1/-1}.panel-top{padding:15px 17px}}
-@media(max-width:580px){.mode-toggle{width:100%;height:auto;flex-wrap:wrap}.mode-toggle button{min-height:36px;min-width:calc(50% - 3px);padding:6px}.price-controls{display:block}main{padding:21px 12px 50px}header{align-items:start}header h1{font-size:24px}.chip{display:none}.details{padding:17px 16px 20px}.info-grid{grid-template-columns:1fr 1fr;gap:11px}.mode-field{grid-column:1/-1}.field input{padding:0 9px;font-size:13px}.searchbar{grid-template-columns:1fr;gap:8px;padding:13px 14px 4px}.catalog-count{padding-left:14px}.catalog{padding-left:14px}.panel-top{padding:14px}.actions{padding:12px}.btn{padding:9px 10px}.btn.primary{flex:1}.modal{padding:17px}.dialog-actions .btn{flex:1}.order-heading{flex-wrap:wrap}.total-line strong{font-size:25px}}
+@media(max-width:580px){.mode-toggle{width:100%;height:auto;flex-wrap:wrap}.mode-toggle button{min-height:36px;min-width:calc(50% - 3px);padding:6px}.price-controls{display:block}main{padding:21px 12px 50px}header{align-items:start}header h1{font-size:24px}.chip{display:none}.details{padding:17px 16px 20px}.info-grid{grid-template-columns:1fr 1fr;gap:11px}.mode-field{grid-column:1/-1}.field input{padding:0 9px;font-size:13px}.searchbar{grid-template-columns:1fr;gap:8px;padding:12px 14px 4px}#salesCatPills{padding:12px 14px 0!important}.catalog-count{padding:7px 14px 9px}.catalog{padding:0 12px 10px 14px}.panel-top{padding:14px}.actions{padding:12px}.btn{padding:9px 10px}.btn.primary{flex:1}.modal{padding:17px}.dialog-actions .btn{flex:1}.order-heading{flex-wrap:wrap}.total-line strong{font-size:25px}}
 @media print{body{background:#fff}main{max-width:none;padding:0}header{margin-bottom:10px}.chip,.catalog-panel,.searchbar,.catalog-note,.actions,.backdrop,.hint,#toast{display:none!important}.grid{display:block}.panel{border:0;box-shadow:none}.details{padding:10px 0;border-bottom:1px solid #ddd}.right .panel-top{padding:10px 0}.summary{border-top:1px solid #ccc}.mode-toggle button{border:0!important}.mode-toggle button:not(.active){display:none}.mode-toggle{background:none;border:0;padding:0;justify-content:start}table{min-width:0}th:last-child,td:last-child{display:none}}
 
 .channel-buttons{height:44px;background:#eef5ef;display:flex;border:1px solid #d9e4da;border-radius:9px;padding:4px;gap:5px}
@@ -392,7 +394,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <div class="field"><label for="customerName">姓名</label><input id="customerName" type="text" autocomplete="off" maxlength="80" placeholder="客户姓名" required /></div>
 <div class="field"><label>渠道</label><div class="channel-buttons" role="group" aria-label="下单渠道"><button type="button" class="channel-choice active" id="serviceChannel" data-channel="客服微信" aria-pressed="true">客服微信</button><button type="button" class="channel-choice" id="keleChannel" data-channel="可乐微信" aria-pressed="false">可乐微信</button></div></div>
 <div class="field"><label for="orderPlacedBy">下单人</label><input id="orderPlacedBy" type="text" autocomplete="off" maxlength="80" placeholder="不填则同姓名" /></div>
-<div class="mode-field"><span class="mode-label">价格类型</span><div class="price-controls"><div class="mode-toggle" role="group" aria-label="订单价格类型"><button type="button" id="novemberMode" aria-pressed="false" hidden>11月活动</button><button type="button" id="retailMode" class="active" aria-pressed="true">正常</button><button type="button" id="agentMode" aria-pressed="false">代理价</button><button type="button" id="specialMode" aria-pressed="false">特殊折扣</button><button type="button" id="internalMode" aria-pressed="false">公司自用／赠送</button></div><div class="field discount-field" id="discountField" hidden><label for="discountRate">整单折扣（折）</label><input id="discountRate" type="number" min="0.1" max="10" step="0.1" inputmode="decimal" placeholder="例如 7.5" /><div class="discount-help">按零售价计算；例如输入 7.5 表示 7.5 折</div></div><div class="promo-note" id="novemberNote" hidden>部分商品按截图活动价（8折、原价或特别定价）；<b>所有商品都计入折后订单金额满减</b>：满 ¥500 减 ¥25，满 ¥1,000 减 ¥100（只享最高一档）。代理价和进货价不叠加活动。</div></div></div>
+<div class="mode-field"><span class="mode-label">价格类型</span><div class="price-controls"><div class="mode-toggle" role="group" aria-label="订单价格类型"><button type="button" id="novemberMode" aria-pressed="false" hidden>11月活动</button><button type="button" id="retailMode" class="active" aria-pressed="true">正常</button><button type="button" id="agentMode" aria-pressed="false">代理价</button><button type="button" id="specialMode" aria-pressed="false">特殊折扣</button><button type="button" id="internalMode" aria-pressed="false">公司自用／赠送</button></div><div class="field discount-field" id="discountField" hidden><label for="discountRate">整单折扣（折）</label><input id="discountRate" type="number" min="0.1" max="10" step="0.1" inputmode="decimal" placeholder="例如 7.5" /><div class="discount-help">按零售价计算；例如输入 7.5 表示 7.5 折</div></div><div class="promo-note" id="novemberNote" hidden style="display:none!important"></div></div></div>
 <div id="internalInfoRow" class="field" style="grid-column:1/-1;display:grid;grid-template-columns:180px 1fr;gap:12px" hidden>
   <div><label for="internalTypeSelect">出库类型</label><select id="internalTypeSelect"><option value="公司自用">公司自用</option><option value="赠送">赠送</option></select></div>
   <div><label for="internalPurpose">用途说明 <span class="p-required">*</span></label><input id="internalPurpose" type="text" maxlength="150" placeholder="例如：农业大会样品、客户赠礼（不计销售收入）" /></div>
@@ -403,7 +405,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <div class="grid sales-only">
 <section class="panel catalog-panel" aria-label="商品目录">
 <div class="panel-top"><div class="section-head" style="margin:0"><span class="step">03</span><h2>添加商品</h2></div><p>搜索商品并点击「＋」，可加入多款商品。</p></div>
-<div id="salesCatPills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+<div id="salesCatPills" style="display:flex;gap:6px;flex-wrap:wrap;padding:14px 18px 0">
  <button type="button" class="btn active" data-grp="" style="padding:6px 12px;font-size:13px">全部</button>
  <button type="button" class="btn" data-grp="纯露" style="padding:6px 12px;font-size:13px">纯露</button>
  <button type="button" class="btn" data-grp="护肤" style="padding:6px 12px;font-size:13px">护肤</button>
@@ -411,7 +413,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
  <button type="button" class="btn" data-grp="食物" style="padding:6px 12px;font-size:13px">食物</button>
 </div>
 <div class="searchbar"><input id="search" type="search" placeholder="搜索商品 / 规格" aria-label="搜索商品" /><select id="category" aria-label="筛选品类"><option value="">全部品类</option></select></div>
-<div class="catalog-count" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span id="catalogCount"></span><label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--green);font-weight:600"><input type="checkbox" id="includeMoreProducts" /><span>搜全部微店代卖（+131款）</span></label></div><div class="catalog" id="catalog"></div>
+<div class="catalog-count" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span id="catalogCount"></span><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--green);font-weight:600"><input type="checkbox" id="includeMoreProducts" style="width:16px;height:16px;margin:0;accent-color:var(--green);flex:none" /><span>搜全部微店代卖（+131款）</span></label></div><div class="catalog" id="catalog"></div>
 <div class="catalog-note">仅展示已提供零售价的商品。元气大米代理按内部价单9折；护手霜已下架。</div>
 </section>
 <section class="panel right" aria-label="当前私域订单">
@@ -728,7 +730,7 @@ $('togglePaste').addEventListener('click',()=>{const newShow=$('pasteContent').h
 $('recognizePaste').addEventListener('click',()=>{const raw=$('pasteOrder').value.trim();if(!raw){showToast('请先粘贴订单文字');return}pendingImport=parseOrderText(raw);renderImportResults(pendingImport)});
 $('clearPaste').addEventListener('click',()=>{$('pasteOrder').value='';$('recognitionResults').hidden=true;pendingImport=null});
 
-setMode('november');
+setMode('retail');
 </script>
 
 <script>
