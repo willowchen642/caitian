@@ -900,6 +900,7 @@ function buildPrefillUrl(baseUrl,txt){
     const m=currentModeKey();
     if(m==='expense'){
       const ex=window.ctExpense.read().data;
+      if(ex.date)u.searchParams.set('prefill_费用日期',ex.date);
       u.searchParams.set('prefill_经办人',ex.person);
       u.searchParams.set('prefill_支出大类',ex.main);
       u.searchParams.set('prefill_支出细项',ex.sub);
@@ -907,9 +908,11 @@ function buildPrefillUrl(baseUrl,txt){
       u.searchParams.set('prefill_费用归属月份',(ex.date||'').slice(0,7));
       u.searchParams.set('prefill_付款与报销状态',ex.payer);
       if(ex.cashOut!==null)u.searchParams.set('prefill_现金流出金额',ex.cashOut.toFixed(2));
+      if(ex.cashDate)u.searchParams.set('prefill_现金流出日期',ex.cashDate);
       u.searchParams.set('prefill_费用说明',ex.description);
     }else if(m==='purchase'){
       const pr=window.ctPurchase.read().data;
+      if(pr.date)u.searchParams.set('prefill_采购日期',pr.date);
       u.searchParams.set('prefill_供应商文本',pr.supplier||'');
       u.searchParams.set('prefill_总金额',Number(pr.total||0).toFixed(2));
       if(pr.paid!==null&&pr.paid!==undefined)u.searchParams.set('prefill_已付款金额',Number(pr.paid).toFixed(2));
