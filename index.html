@@ -289,7 +289,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
   <span class="mode-caption">录单类型</span>
   <button type="button" class="entry-tab active" id="chooseSales" aria-pressed="true">销售单（私域）</button>
   <button type="button" class="entry-tab" id="choosePurchase" aria-pressed="false">采购 / 货款结算</button>
-  <button type="button" class="entry-tab" id="chooseExpense" aria-pressed="false">费用与报销</button>
+  <button type="button" class="entry-tab" id="chooseExpense" aria-pressed="false">经营支出与报销</button>
 </nav>
 <section id="purchaseSection" aria-label="采购与货款结算录入">
   <section class="panel purchase-pane">
@@ -307,7 +307,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
     <div class="p-field p-full"><label for="pBuyer">采购 / 录单人</label><input id="pBuyer" placeholder="选填" maxlength="100"></div>
     <div class="p-field p-full"><label for="pRemarks">备注</label><input id="pRemarks" placeholder="选填，例如：采购批次说明、月结差额、预计到货日期" maxlength="250"></div>
    </div>
-   <p class="p-soft-note">采购金额、货款结算金额代表本单应付货款；<b>只有填写的「本次实际付款金额」才可作为已发生现金流出</b>。待收货不表示已入库；一件代发结算不产生本仓库存入库。核对后可使用页底的飞书录入入口。</p>
+   <p class="p-soft-note">采购金额、货款结算金额代表本单应付货款；<b>只有填写的「本次实际付款金额」才作为「期间采购囤货现金支出」计入经营支出现金流口径</b>。待收货不表示已入库；一件代发结算不产生本仓库存入库。核对后可使用页底的飞书录入入口。</p>
   </section>
   <section class="panel purchase-pane">
    <div class="p-flex"><div><div class="section-head" style="margin:0"><span class="step">02</span><h2>选择商品</h2></div><p class="p-sub" id="pModeHint">这里只展示需要采购入库的商品，不包含自产商品。</p></div><label for="pImportFile" class="p-import-label">导入商品库成本 CSV</label><input id="pImportFile" type="file" accept=".csv,text/csv"></div>
@@ -336,14 +336,14 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 
 <section id="expenseSection" aria-label="日常费用与报销录入">
  <section class="panel ex-section">
-  <div class="section-head"><span class="step">01</span><h2>费用与报销</h2></div>
-  <p class="ex-intro">记录彩田日常经营开支与个人垫付。商品采购入库、代发结算请使用对应入口，避免重复计入费用。</p>
+  <div class="section-head"><span class="step">01</span><h2>经营支出与报销</h2></div>
+  <p class="ex-intro">记录彩田日常经营开支、个人垫付及<b>期间采购囤货现金支出</b>（现金流口径均属于经营支出）。如已按商品逐项录「采购入库」，对应现金实付会自动归入「期间采购囤货现金支出」，勿重复登记。</p>
   <div class="ex-fields">
    <div class="ex-field"><label for="exDate">费用日期（北京时间） <span class="p-required">*</span></label><input id="exDate" type="date" required></div>
    <div class="ex-field"><label for="exPerson">经办人 <span class="p-required">*</span></label><select id="exPerson" required><option value="">请选择经办人</option><option value="可乐">可乐</option><option value="马哥">马哥</option><option value="云天">云天</option><option value="杨帆">杨帆</option><option value="other">其他成员（手动填写）</option></select></div>
    <div class="ex-field ex-full" id="exOtherPersonField" hidden><label for="exOtherPerson">其他经办人姓名 <span class="p-required">*</span></label><input id="exOtherPerson" placeholder="填写新成员姓名" maxlength="80"></div>
    <div class="ex-field"><label for="exAmount">金额（¥） <span class="p-required">*</span></label><input id="exAmount" type="number" min="0.01" step="0.01" placeholder="例如 120.00" required inputmode="decimal"></div>
-   <div class="ex-field"><label for="exMainCat">支出大类 <span class="p-required">*</span></label><select id="exMainCat" required><option value="">请选择大类</option><option value="采购及销售">采购及销售（销售相关费用）</option><option value="人工">人工</option><option value="田间">田间</option><option value="办公室">办公室</option><option value="商务接待及赠送">商务接待及赠送</option><option value="产品测试">产品测试</option><option value="其他">其他</option></select></div>
+   <div class="ex-field"><label for="exMainCat">支出大类 <span class="p-required">*</span></label><select id="exMainCat" required><option value="">请选择大类</option><option value="采购及销售">采购及销售（快递/耗材/销售物料）</option><option value="采购囤货现金支出">采购囤货现金支出（商品/空瓶/采购运费实付）</option><option value="人工">人工</option><option value="田间">田间</option><option value="办公室">办公室</option><option value="商务接待及赠送">商务接待及赠送</option><option value="产品测试">产品测试</option><option value="其他">其他</option></select></div>
    <div class="ex-field ex-full"><label for="exSubCat">支出细项 <span class="p-required">*</span></label><select id="exSubCat" required disabled><option value="">先选择支出大类</option></select><span class="ex-hint" id="exCategoryHelp">大类用于财务汇总；田间临时工归「田间」，普通工资或请阿姨归「人工」。</span></div>
    <div class="ex-field ex-full"><label for="exDescription">费用说明 / 用途 <span class="p-required">*</span></label><textarea id="exDescription" placeholder="写清这笔费用是为了什么，例如：11月私域订单包装纸箱及胶带" maxlength="600" required></textarea></div>
   </div>
@@ -770,6 +770,7 @@ renderExtraOptions();setMode('采购入库');
 const E=id=>document.getElementById(id);
 const groups={
  '采购及销售':['销售物料','包装耗材','快递费','其他销售费用'],
+ '采购囤货现金支出':['商品采购','生产专用空瓶','商品及运费采购','历史货款补结算'],
  '人工':['工资','阿姨 / 日常帮工','其他人工'],
  '田间':['场地','基础设施','种子苗木','工具','田间临时工','其他田间'],
  '办公室':['软件订阅','餐费','水电','电话','宽带','办公日用品','其他办公室'],
@@ -812,8 +813,14 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
   <button type="button" class="btn" id="toggleFormCfg" style="font-size:11px;padding:5px 10px;color:#718175">⚙ 更换表单链接</button>
 </div>
 <div id="formCfgRow" style="margin-top:12px" hidden>
-  <label style="font-size:12px;color:#52665a">飞书收集表链接（换月时修改，自动记住）
-    <input id="feishuFormUrl" type="url" placeholder="https://feishu.cn/base/..." style="width:100%;margin-top:6px" />
+  <label style="font-size:12px;color:#52665a">销售单收集表链接（换月时修改，自动记住）
+    <input id="feishuFormUrl" type="url" placeholder="https://feishu.cn/share/base/form/..." style="width:100%;margin-top:6px" />
+  </label>
+  <label style="font-size:12px;color:#52665a">采购入库收集表链接（在飞书「采购入库」表生成收集表后填入）
+    <input id="feishuPurchaseUrl" type="url" placeholder="https://feishu.cn/share/base/form/..." style="width:100%;margin-top:6px" />
+  </label>
+  <label style="font-size:12px;color:#52665a">经营支出收集表链接（在飞书「经营支出」表生成收集表后填入）
+    <input id="feishuExpenseUrl" type="url" placeholder="https://feishu.cn/share/base/form/..." style="width:100%;margin-top:6px" />
   </label>
 </div>
 <div id="saleStatusRow" class="bridge-grid" style="margin:14px 0">
@@ -841,36 +848,79 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
 'use strict';
 const DEFAULT_FEISHU_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcndEAn7GEH75MPEURgAbHPXg';
 const STORAGE_KEY='ct_feishu_form_url_v2';
+const STORAGE_PUR_KEY='ct_feishu_purchase_url_v1';
+const STORAGE_EXP_KEY='ct_feishu_expense_url_v1';
 const E=id=>document.getElementById(id);
 const status=s=>{E('bridgeStatus').textContent=s};
 
 const savedUrl=localStorage.getItem(STORAGE_KEY)||DEFAULT_FEISHU_URL;
 E('feishuFormUrl').value=savedUrl;
+E('feishuPurchaseUrl').value=localStorage.getItem(STORAGE_PUR_KEY)||'';
+E('feishuExpenseUrl').value=localStorage.getItem(STORAGE_EXP_KEY)||'';
 E('toggleFormCfg').onclick=()=>{E('formCfgRow').hidden=!E('formCfgRow').hidden;};
 E('selfPickup').onclick=()=>{E('shippingAddress').value='自提';if(E('entryShip'))E('entryShip').value='已自提';showToast('已填写自提');};
 E('feishuFormUrl').addEventListener('change',()=>{
   const v=E('feishuFormUrl').value.trim()||DEFAULT_FEISHU_URL;
   E('feishuFormUrl').value=v;
   localStorage.setItem(STORAGE_KEY,v);
-  status('已保存飞书表单链接');
+  status('已保存销售单飞书表单链接');
+});
+E('feishuPurchaseUrl').addEventListener('change',()=>{
+  const v=E('feishuPurchaseUrl').value.trim();
+  E('feishuPurchaseUrl').value=v;
+  localStorage.setItem(STORAGE_PUR_KEY,v);
+  status(v?'已保存采购入库飞书表单链接':'已清空采购入库表单链接');
+});
+E('feishuExpenseUrl').addEventListener('change',()=>{
+  const v=E('feishuExpenseUrl').value.trim();
+  E('feishuExpenseUrl').value=v;
+  localStorage.setItem(STORAGE_EXP_KEY,v);
+  status(v?'已保存经营支出飞书表单链接':'已清空经营支出表单链接');
 });
 
+function currentModeKey(){
+  if(document.body.classList.contains('expense-mode'))return 'expense';
+  if(document.body.classList.contains('purchase-mode'))return 'purchase';
+  return 'sales';
+}
 function getFeishuUrl(){
+  const m=currentModeKey();
+  if(m==='expense')return E('feishuExpenseUrl').value.trim();
+  if(m==='purchase')return E('feishuPurchaseUrl').value.trim();
   return (E('feishuFormUrl').value.trim()||DEFAULT_FEISHU_URL);
 }
 
 function buildPrefillUrl(baseUrl,txt){
+  if(!baseUrl)return '';
   if(!txt)return baseUrl;
   try{
     const u=new URL(baseUrl);
-    if(!document.body.classList.contains('purchase-mode')&&!document.body.classList.contains('expense-mode')&&!document.body.classList.contains('internal-page')){
+    const m=currentModeKey();
+    if(m==='expense'){
+      const ex=window.ctExpense.read().data;
+      u.searchParams.set('prefill_经办人',ex.person);
+      u.searchParams.set('prefill_支出大类',ex.main);
+      u.searchParams.set('prefill_支出细项',ex.sub);
+      u.searchParams.set('prefill_金额',ex.amount.toFixed(2));
+      u.searchParams.set('prefill_费用归属月份',(ex.date||'').slice(0,7));
+      u.searchParams.set('prefill_付款与报销状态',ex.payer);
+      if(ex.cashOut!==null)u.searchParams.set('prefill_现金流出金额',ex.cashOut.toFixed(2));
+      u.searchParams.set('prefill_费用说明',ex.description);
+    }else if(m==='purchase'){
+      const pr=window.ctPurchase.read().data;
+      u.searchParams.set('prefill_供应商文本',pr.supplier||'');
+      u.searchParams.set('prefill_总金额',Number(pr.total||0).toFixed(2));
+      if(pr.paid!==null&&pr.paid!==undefined)u.searchParams.set('prefill_已付款金额',Number(pr.paid).toFixed(2));
+      u.searchParams.set('prefill_收货状态',pr.status||'');
+      u.searchParams.set('prefill_录单备注',txt);
+    }else if(!document.body.classList.contains('internal-page')){
       const d=calculate();
       const amt=(priceMode==='internal')?'0':((d.total||0)/100).toFixed(2);
       u.searchParams.set('prefill_渠道',orderChannel);
       u.searchParams.set('prefill_代理单',isAgency()?'是':'否');
       u.searchParams.set('prefill_实付',amt);
+      u.searchParams.set('prefill_订单原文',txt);
     }
-    u.searchParams.set('prefill_订单原文',txt);
     return u.toString();
   }catch(_){
     return baseUrl;
@@ -878,9 +928,11 @@ function buildPrefillUrl(baseUrl,txt){
 }
 
 function openFeishuForm(txt){
-  const url=buildPrefillUrl(getFeishuUrl(),txt);
+  const base=getFeishuUrl();
+  if(!base)return {w:null,url:'',missingUrl:true};
+  const url=buildPrefillUrl(base,txt);
   const w=window.open(url,'_blank','noopener');
-  return {w,url};
+  return {w,url,missingUrl:false};
 }
 
 function syncCopyFallback(value){
@@ -944,12 +996,15 @@ E('bridgeCopyAndGo').addEventListener('click',async()=>{
     const syncOk=syncCopyFallback(txt);
     E('bridgeReceipt').value=txt;
     E('bridgeReceipt').hidden=false;
-    const {w,url}=openFeishuForm(txt);
+    const {w,url,missingUrl}=openFeishuForm(txt);
     const ok=syncOk||await writeClipboard(txt);
     const st=E('bridgeStatus');
     st.replaceChildren();
-    if(w){
-      st.textContent=ok?'✅ 已打开飞书表单（请在新页面点「提交」），同时订单已复制进剪贴板，可直接粘贴发到私域群！':'⚠️ 已打开飞书表单；自动复制失败，请手动复制下方文本框内容发群。';
+    if(missingUrl){
+      E('formCfgRow').hidden=false;
+      st.textContent=(ok?'✅ 内容已复制！':'⚠️ 请复制下方文本框内容；')+'请先在上方「⚙ 更换表单链接」中填入飞书「'+(currentModeKey()==='expense'?'经营支出':'采购入库')+'」收集表链接，以后即可一键带入提交。';
+    }else if(w){
+      st.textContent=ok?'✅ 已打开飞书表单（请在新页面点「提交」），同时内容已复制进剪贴板！':'⚠️ 已打开飞书表单；自动复制失败，请手动复制下方文本框内容。';
     }else{
       st.appendChild(document.createTextNode((ok?'✅ 订单已复制！':'⚠️ 请复制下方文本框内容；')+'浏览器拦截了自动弹窗，'));
       const a=document.createElement('a');
