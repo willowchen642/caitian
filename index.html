@@ -1009,13 +1009,15 @@ E('bridgeCopyAndGo').addEventListener('click',async()=>{
       E('formCfgRow').hidden=false;
       st.textContent=(ok?'✅ 内容已复制！':'⚠️ 请复制下方文本框内容；')+'请先在上方「⚙ 更换表单链接」中填入飞书「'+(currentModeKey()==='expense'?'经营支出':'采购入库')+'」收集表链接，以后即可一键带入提交。';
     }else if(w){
-      st.textContent=ok?'✅ 已打开飞书表单（请在新页面点「提交」），同时内容已复制进剪贴板！':'⚠️ 已打开飞书表单；自动复制失败，请手动复制下方文本框内容。';
+      st.textContent=ok?'✅ 已打开飞书表单！请在新页面底部点一下「提交」才算录入完成。':'⚠️ 已打开飞书表单（请点「提交」）；内容也已放入下方文本框。';
     }else{
-      st.appendChild(document.createTextNode((ok?'✅ 订单已复制！':'⚠️ 请复制下方文本框内容；')+'浏览器拦截了自动弹窗，'));
+      st.appendChild(document.createTextNode((ok?'✅ 单据已复制！':'⚠️ 请复制下方文本框内容；')+'微信/手机拦截了自动跳转，请点下面按钮打开飞书并点「提交」：'));
+      const br=document.createElement('br');st.appendChild(br);
       const a=document.createElement('a');
       a.href=url;a.target='_blank';a.rel='noopener';
-      a.textContent='点这里打开飞书表单 →';
-      a.style.cssText='color:var(--green);font-weight:700;text-decoration:underline';
+      a.className='btn primary';
+      a.textContent='立即打开飞书表单点「提交」 →';
+      a.style.cssText='display:inline-block;margin-top:8px;text-decoration:none';
       st.appendChild(a);
     }
   }catch(e){
