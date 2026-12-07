@@ -846,7 +846,8 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
 </section>
 <script>(()=>{
 'use strict';
-const DEFAULT_FEISHU_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcndEAn7GEH75MPEURgAbHPXg';
+const OLD_FEISHU_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcndEAn7GEH75MPEURgAbHPXg';
+const DEFAULT_FEISHU_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcnguHP3kOfIWFol2YBLgm4Ed';
 const DEFAULT_PURCHASE_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcnqsDF4JvuSpZSKDYXm3Ufyc';
 const DEFAULT_EXPENSE_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcn7bhwatEAjk1DYzxxo29rmf';
 const STORAGE_KEY='ct_feishu_form_url_v2';
@@ -855,7 +856,9 @@ const STORAGE_EXP_KEY='ct_feishu_expense_url_v1';
 const E=id=>document.getElementById(id);
 const status=s=>{E('bridgeStatus').textContent=s};
 
-const savedUrl=localStorage.getItem(STORAGE_KEY)||DEFAULT_FEISHU_URL;
+const rawSaved=localStorage.getItem(STORAGE_KEY);
+const savedUrl=(!rawSaved||rawSaved===OLD_FEISHU_URL)?DEFAULT_FEISHU_URL:rawSaved;
+if(rawSaved===OLD_FEISHU_URL)localStorage.setItem(STORAGE_KEY,DEFAULT_FEISHU_URL);
 E('feishuFormUrl').value=savedUrl;
 E('feishuPurchaseUrl').value=localStorage.getItem(STORAGE_PUR_KEY)||DEFAULT_PURCHASE_URL;
 E('feishuExpenseUrl').value=localStorage.getItem(STORAGE_EXP_KEY)||DEFAULT_EXPENSE_URL;
@@ -921,9 +924,18 @@ function buildPrefillUrl(baseUrl,txt){
     }else if(!document.body.classList.contains('internal-page')){
       const d=calculate();
       const amt=(priceMode==='internal')?'0':((d.total||0)/100).toFixed(2);
+      const od=$('orderDate').value;
+      if(od)u.searchParams.set('prefill_下单时间',od);
+      const cn=$('customerName').value.trim();
+      if(cn)u.searchParams.set('prefill_下单人',cn);
       u.searchParams.set('prefill_渠道',orderChannel);
       u.searchParams.set('prefill_代理单',isAgency()?'是':'否');
+      if(isAgency()&&$('agencyName').value.trim())u.searchParams.set('prefill_代理',$('agencyName').value.trim());
+      if(d.pieces)u.searchParams.set('prefill_件数',String(d.pieces));
       u.searchParams.set('prefill_实付',amt);
+      if($('entryPay')?.value)u.searchParams.set('prefill_收款状态',$('entryPay').value);
+      if($('entryShip')?.value)u.searchParams.set('prefill_发货状态',$('entryShip').value);
+      u.searchParams.set('prefill_商品明细',txt);
       u.searchParams.set('prefill_订单原文',txt);
     }
     return u.toString();
