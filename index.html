@@ -847,6 +847,8 @@ E('exDate').value=cnDate();fillCategories();setPayer('company');setReimbursed(fa
 <script>(()=>{
 'use strict';
 const DEFAULT_FEISHU_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcndEAn7GEH75MPEURgAbHPXg';
+const DEFAULT_PURCHASE_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcnqsDF4JvuSpZSKDYXm3Ufyc';
+const DEFAULT_EXPENSE_URL='https://dcnl0as2rp5e.feishu.cn/share/base/form/shrcn7bhwatEAjk1DYzxxo29rmf';
 const STORAGE_KEY='ct_feishu_form_url_v2';
 const STORAGE_PUR_KEY='ct_feishu_purchase_url_v1';
 const STORAGE_EXP_KEY='ct_feishu_expense_url_v1';
@@ -855,8 +857,8 @@ const status=s=>{E('bridgeStatus').textContent=s};
 
 const savedUrl=localStorage.getItem(STORAGE_KEY)||DEFAULT_FEISHU_URL;
 E('feishuFormUrl').value=savedUrl;
-E('feishuPurchaseUrl').value=localStorage.getItem(STORAGE_PUR_KEY)||'';
-E('feishuExpenseUrl').value=localStorage.getItem(STORAGE_EXP_KEY)||'';
+E('feishuPurchaseUrl').value=localStorage.getItem(STORAGE_PUR_KEY)||DEFAULT_PURCHASE_URL;
+E('feishuExpenseUrl').value=localStorage.getItem(STORAGE_EXP_KEY)||DEFAULT_EXPENSE_URL;
 E('toggleFormCfg').onclick=()=>{E('formCfgRow').hidden=!E('formCfgRow').hidden;};
 E('selfPickup').onclick=()=>{E('shippingAddress').value='自提';if(E('entryShip'))E('entryShip').value='已自提';showToast('已填写自提');};
 E('feishuFormUrl').addEventListener('change',()=>{
@@ -866,16 +868,16 @@ E('feishuFormUrl').addEventListener('change',()=>{
   status('已保存销售单飞书表单链接');
 });
 E('feishuPurchaseUrl').addEventListener('change',()=>{
-  const v=E('feishuPurchaseUrl').value.trim();
+  const v=E('feishuPurchaseUrl').value.trim()||DEFAULT_PURCHASE_URL;
   E('feishuPurchaseUrl').value=v;
   localStorage.setItem(STORAGE_PUR_KEY,v);
-  status(v?'已保存采购入库飞书表单链接':'已清空采购入库表单链接');
+  status('已保存采购入库飞书表单链接');
 });
 E('feishuExpenseUrl').addEventListener('change',()=>{
-  const v=E('feishuExpenseUrl').value.trim();
+  const v=E('feishuExpenseUrl').value.trim()||DEFAULT_EXPENSE_URL;
   E('feishuExpenseUrl').value=v;
   localStorage.setItem(STORAGE_EXP_KEY,v);
-  status(v?'已保存经营支出飞书表单链接':'已清空经营支出表单链接');
+  status('已保存经营支出飞书表单链接');
 });
 
 function currentModeKey(){
@@ -885,8 +887,8 @@ function currentModeKey(){
 }
 function getFeishuUrl(){
   const m=currentModeKey();
-  if(m==='expense')return E('feishuExpenseUrl').value.trim();
-  if(m==='purchase')return E('feishuPurchaseUrl').value.trim();
+  if(m==='expense')return (E('feishuExpenseUrl').value.trim()||DEFAULT_EXPENSE_URL);
+  if(m==='purchase')return (E('feishuPurchaseUrl').value.trim()||DEFAULT_PURCHASE_URL);
   return (E('feishuFormUrl').value.trim()||DEFAULT_FEISHU_URL);
 }
 
