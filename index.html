@@ -302,7 +302,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    <div class="p-form">
     <div class="p-field"><label for="pDate">日期（北京时间）</label><input type="date" id="pDate"></div>
     <div class="p-field" id="pMonthField" hidden><label for="pSettleMonth">货款结算月份 <span class="p-required">*</span></label><input type="month" id="pSettleMonth" aria-label="结算对应月份"></div>
-    <div class="p-field"><label for="pSupplierSelect">供应商 <span class="p-required">*</span></label><select id="pSupplierSelect"><option value="">请选择供应商</option><option>清欢</option><option>小余（工厂）</option><option>几维</option><option>洋甘菊供应商</option><option>面膜供应商</option><option>彩田自采</option><option>吴相娜</option><option>葛师兄</option><option>猕猴桃供应商</option><option>人本</option><option>醇道孝道</option><option>油鸡枞</option><option>依卡图</option><option value="__new__">＋ 新增供应商...</option></select><input type="text" id="pSupplier" placeholder="输入新供应商名称" maxlength="100" hidden style="margin-top:6px"></div>
+    <div class="p-field"><label for="pSupplierSelect">供应商 <span class="p-required">*</span></label><select id="pSupplierSelect"><option value="">请选择供应商</option><option>清欢</option><option>马洁</option><option>小余（工厂）</option><option>几维</option><option>洋甘菊供应商</option><option>面膜供应商</option><option>彩田自采</option><option>葛师兄</option><option>吴相娜</option><option>猕猴桃供应商</option><option>雪苹果供应商</option><option>人本</option><option>醇道孝道</option><option>油鸡枞</option><option>依卡图</option><option value="__new__">＋ 新增供应商...</option></select><input type="text" id="pSupplier" placeholder="输入新供应商名称" maxlength="100" hidden style="margin-top:6px"></div>
     <div class="p-field" id="pReceiptField"><label for="pStatus">收货状态</label><select id="pStatus"><option>待收货</option><option>部分收货</option><option>已收货</option></select></div>
     <div class="p-field p-full"><label for="pBuyer">采购 / 录单人</label><input id="pBuyer" placeholder="选填" maxlength="100"></div>
     <div class="p-field p-full"><label for="pRemarks">备注</label><input id="pRemarks" placeholder="选填，例如：采购批次说明、月结差额、预计到货日期" maxlength="250"></div>
@@ -329,7 +329,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    </div>
    <p class="p-soft-note p-cost-source" id="pCostSource">目前使用商品库的历史成本快照（不是飞书实时数据），染发膏三色成本均为¥21/包。采购或结算前请核对最新成本；支持导入商品库 CSV 覆盖本页成本。</p>
    <div id="pWarning" class="warning" hidden></div>
-   <div class="p-actions"><button type="button" id="pCopy" class="btn primary">复制单据</button><button type="button" id="pExport" class="btn" hidden>导出 CSV</button><button type="button" id="pClear" class="btn">清空商品</button><span id="pStatusMsg" role="status" class="p-status"></span></div>
+   <div class="p-actions"><button type="button" id="pCopy" class="btn primary" hidden>复制单据</button><button type="button" id="pExport" class="btn" hidden>导出 CSV</button><button type="button" id="pClear" class="btn">清空商品</button><span id="pStatusMsg" role="status" class="p-status"></span></div>
   </section>
 </section>
 
@@ -368,7 +368,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    <div class="ex-summary" id="exPreviewStatus">请选择费用分类并填写费用说明</div>
   </div>
   <div class="ex-actionrow">
-   <button type="button" class="btn primary" id="exCopy">复制费用记录</button>
+   <button type="button" class="btn primary" id="exCopy" hidden>复制费用记录</button>
    <button type="button" class="btn" id="exExport" hidden>导出 CSV</button>
    <button type="button" class="btn muted" id="exClear">清空填写</button>
    <span class="ex-feedback" id="exFeedback" role="status" aria-live="polite"></span>
@@ -731,14 +731,27 @@ function tell(s){E('pStatusMsg').textContent=s;}
 function cart(){return carts[mode]}
 function list(){return procMaster.filter(p=>p.recordType===mode&&!p.temporary)}
 function setTopMode(view){const isPurchase=view==='purchase',isExpense=view==='expense';document.body.classList.toggle('purchase-mode',isPurchase);document.body.classList.toggle('expense-mode',isExpense);for(const [id,on] of [['chooseSales',!isPurchase&&!isExpense],['choosePurchase',isPurchase],['chooseExpense',isExpense]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}}
-function syncBridgeRows(view){const isSale=view==='sales';E('saleStatusRow').hidden=!isSale;E('addrRow').hidden=!isSale;}
+function syncBridgeRows(view){const isSale=view==='sales';E('saleStatusRow').hidden=!isSale;E('addrRow').hidden=!isSale;E('bridgeCopyAndGo').textContent=isSale?'提交到飞书并复制（发私域群）':'提交到飞书并复制（发流水账群）';}
 E('chooseSales').onclick=()=>{setTopMode('sales');syncBridgeRows('sales');};E('choosePurchase').onclick=()=>{setTopMode('purchase');syncBridgeRows('purchase');};E('chooseExpense').onclick=()=>{setTopMode('expense');syncBridgeRows('expense');};
 E('pDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const SUPPLIER_PRODS={
+  '清欢':{mode:'采购入库',keys:['生姜洗发水','生姜护发液','染发膏']},
+  '马洁':{mode:'采购入库',keys:['植物口红','植物润唇膏']},
+  '小余（工厂）':{mode:'采购入库',keys:['植物卸妆油']},
+  '几维':{mode:'采购入库',keys:['眼霜']},
+  '洋甘菊供应商':{mode:'采购入库',keys:['洋甘菊保湿霜']},
+  '面膜供应商':{mode:'采购入库',keys:['大马士革玫瑰面膜']},
+  '葛师兄':{mode:'一件代发货款结算',keys:['腐乳']},
+  '人本':{mode:'一件代发货款结算',keys:['酵素洗衣液','酵素洗碗液']},
+  '猕猴桃供应商':{mode:'一件代发货款结算',keys:['猕猴桃']},
+  '雪苹果供应商':{mode:'一件代发货款结算',keys:['雪苹果']},
+  '醇道孝道':{mode:'采购入库',keys:['万用滴']},
+};
 function setMode(type){mode=type;const purchase=type==='采购入库';document.body.classList.toggle('dropship-view',!purchase);for(const [id,on] of [['pProcureMode',purchase],['pDropshipMode',!purchase]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}E('pReceiptField').hidden=!purchase;E('pMonthField').hidden=purchase;E('pExtraSource').hidden=purchase;E('pTotalLabel').textContent=meta[type].label;E('pModeHint').textContent=meta[type].hint;E('pSearch').value='';E('pCategory').value='';E('pPaid').value='';tell('');renderCatalog();renderCart()}
-E('pSupplierSelect').onchange=function(){if(this.value==='__new__'){E('pSupplier').hidden=false;E('pSupplier').value='';E('pSupplier').focus();}else{E('pSupplier').hidden=true;E('pSupplier').value=this.value;}};
+E('pSupplierSelect').onchange=function(){if(this.value==='__new__'){E('pSupplier').hidden=false;E('pSupplier').value='';E('pSupplier').focus();}else{E('pSupplier').hidden=true;E('pSupplier').value=this.value;const cfg=SUPPLIER_PRODS[this.value];if(cfg&&cfg.mode!==mode){setMode(cfg.mode);}else{renderCatalog();}}};
 E('pProcureMode').onclick=()=>setMode('采购入库');E('pDropshipMode').onclick=()=>setMode('一件代发货款结算');
 const classes=[...new Set(procMaster.map(p=>p.cat))];for(const cl of classes){let op=document.createElement('option');op.textContent=cl;op.value=cl;E('pCategory').append(op)}
-function renderCatalog(){const keyword=E('pSearch').value.trim().toLowerCase().replace(/\s+/g,'');const cat=E('pCategory').value;const rows=list().filter(p=>(!cat||p.cat===cat)&&(!keyword||(p.name+p.spec+p.sku).toLowerCase().replace(/\s+/g,'').includes(keyword)));E('pCatalogCount').textContent=`${rows.length} / ${list().length} 个常用规格`;const root=E('pCatalog');root.replaceChildren();for(const p of rows){const el=document.createElement('div');el.className='p-catalog-row';const info=document.createElement('div');const name=document.createElement('div');name.className='p-prod-name';name.textContent=p.name+' · '+p.spec;const meta=document.createElement('div');meta.className='p-prod-meta';meta.textContent=(p.sku?'SKU '+p.sku+' · ':'')+'参考成本 '+money(p.cost);info.append(name,meta);const b=document.createElement('button');b.type='button';b.className='p-add';b.textContent='+';b.setAttribute('aria-label','添加'+p.name);b.onclick=()=>add(p);el.append(info,b);root.append(el)}if(!rows.length){const d=document.createElement('div');d.className='p-empty';d.textContent='暂无匹配商品，可尝试临时添加';root.append(d)}}
+function renderCatalog(){const keyword=E('pSearch').value.trim().toLowerCase().replace(/\s+/g,'');const cat=E('pCategory').value;const sup=E('pSupplier').value.trim();const supCfg=(!keyword&&sup)?SUPPLIER_PRODS[sup]:null;const rows=list().filter(p=>(!cat||p.cat===cat)&&(!supCfg||supCfg.keys.some(k=>p.name.includes(k)))&&(!keyword||(p.name+p.spec+p.sku).toLowerCase().replace(/\s+/g,'').includes(keyword)));E('pCatalogCount').textContent=`${rows.length} / ${list().length} 个常用规格`+(supCfg?'（已按供应商「'+sup+'」自动筛选）':'');const root=E('pCatalog');root.replaceChildren();for(const p of rows){const el=document.createElement('div');el.className='p-catalog-row';const info=document.createElement('div');const name=document.createElement('div');name.className='p-prod-name';name.textContent=p.name+' · '+p.spec;const meta=document.createElement('div');meta.className='p-prod-meta';meta.textContent=(p.sku?'SKU '+p.sku+' · ':'')+'参考成本 '+money(p.cost);info.append(name,meta);const b=document.createElement('button');b.type='button';b.className='p-add';b.textContent='+';b.setAttribute('aria-label','添加'+p.name);b.onclick=()=>add(p);el.append(info,b);root.append(el)}if(!rows.length){const d=document.createElement('div');d.className='p-empty';d.textContent='暂无匹配商品，可尝试搜索或临时添加';root.append(d)}}
 function add(p){cart().set(p.id,(cart().get(p.id)||0)+1);renderCart();tell('已添加 '+p.name)}
 function renderExtraOptions(){const root=E('pExtraSelect');root.replaceChildren();const first=document.createElement('option');first.textContent='选择其他商品（如眼霜）';first.value='';root.append(first);const names=new Set();for(const p of procMaster){if(p.recordType!=='采购入库')continue;const k=p.sku||p.name+p.spec;if(names.has(k))continue;names.add(k);const op=document.createElement('option');op.value='proc:'+p.id;op.textContent=p.name+' / '+p.spec+' · '+money(p.cost);root.append(op)}for(const p of saleCandidates){const k=p.name+p.spec;if(procMaster.some(a=>a.name===p.name&&a.spec===p.spec))continue;if(names.has(k))continue;names.add(k);const op=document.createElement('option');op.value='sale:'+p.id;op.textContent=p.name+' / '+p.spec+' · 成本待核';root.append(op)}}
 E('pExtraAdd').onclick=()=>{const val=E('pExtraSelect').value;if(!val){tell('请先选择一个商品');return}const [source,sid]=val.split(':');const match=source==='proc'?byId.get(Number(sid)):saleCandidates.find(p=>p.id===Number(sid));if(!match)return;const sku=match.sku||'';let existing=procMaster.find(p=>p.recordType==='一件代发货款结算'&&p.sku&&sku&&p.sku===sku)||procMaster.find(p=>p.recordType==='一件代发货款结算'&&p.name===match.name&&p.spec===match.spec);if(existing){add(existing);return}const item={...match,id:nextId++,sku,cost:source==='proc'?match.cost:null,cat:match.cat||'临时商品',recordType:'一件代发货款结算',source:source==='proc'?'商品库历史成本（临时代发）':'销售商品库未含成本，待核',temporary:true};procMaster.push(item);byId.set(item.id,item);add(item)};
@@ -914,11 +927,21 @@ function buildPrefillUrl(baseUrl,txt){
       if(ex.cashDate)u.searchParams.set('prefill_现金流出日期',ex.cashDate);
       u.searchParams.set('prefill_费用说明',ex.description);
     }else if(m==='purchase'){
-      const pr=window.ctPurchase.read().data;
+      const prRes=window.ctPurchase.read();
+      const pr=prRes.data||prRes;
+      const totQty=(pr.rows||[]).reduce((a,x)=>a+(x.qty||0),0);
+      const itemNames=(pr.rows||[]).map(x=>x.name+(x.qty>1?'×'+x.qty:'')).join('、');
+      const skus=(pr.rows||[]).map(x=>x.sku).filter(Boolean).join(',');
+      u.searchParams.set('prefill_单据编号',txt);
       if(pr.date)u.searchParams.set('prefill_采购日期',pr.date);
-      u.searchParams.set('prefill_供应商文本',pr.supplier||'');
+      if(itemNames)u.searchParams.set('prefill_商品名称',itemNames);
+      if(skus)u.searchParams.set('prefill_货号',skus);
+      if(totQty)u.searchParams.set('prefill_数量',String(totQty));
+      if(pr.rows&&pr.rows.length===1&&pr.rows[0].cost!=null)u.searchParams.set('prefill_采购单价',Number(pr.rows[0].cost).toFixed(2));
       u.searchParams.set('prefill_总金额',Number(pr.total||0).toFixed(2));
-      if(pr.paid!==null&&pr.paid!==undefined)u.searchParams.set('prefill_已付款金额',Number(pr.paid).toFixed(2));
+      if(pr.payment!==null&&pr.payment!==undefined)u.searchParams.set('prefill_已付款金额',Number(pr.payment).toFixed(2));
+      u.searchParams.set('prefill_结算状态',(pr.payment!==null&&pr.payment>=pr.total)?'已结':'待结');
+      u.searchParams.set('prefill_供应商文本',pr.supplier||'');
       u.searchParams.set('prefill_收货状态',pr.status||'');
       u.searchParams.set('prefill_录单备注',txt);
     }else if(!document.body.classList.contains('internal-page')){
