@@ -307,7 +307,6 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
     <div class="p-field p-full"><label for="pBuyer">采购 / 录单人</label><input id="pBuyer" placeholder="选填" maxlength="100"></div>
     <div class="p-field p-full"><label for="pRemarks">备注</label><input id="pRemarks" placeholder="选填，例如：采购批次说明、月结差额、预计到货日期" maxlength="250"></div>
    </div>
-   <p class="p-soft-note">采购金额、货款结算金额代表本单应付货款；<b>只有填写的「本次实际付款金额」才作为「期间采购囤货现金支出」计入经营支出现金流口径</b>。待收货不表示已入库；一件代发结算不产生本仓库存入库。核对后可使用页底的飞书录入入口。</p>
   </section>
   <section class="panel purchase-pane">
    <div class="p-flex"><div><div class="section-head" style="margin:0"><span class="step">02</span><h2>选择商品</h2></div><p class="p-sub" id="pModeHint">这里只展示需要采购入库的商品，不包含自产商品。</p></div><input id="pImportFile" type="file" accept=".csv,text/csv" hidden></div>
@@ -323,9 +322,10 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    <div class="table-wrap"><table class="p-table"><thead><tr><th>商品 / SKU</th><th>数量</th><th>成本单价</th><th>小计</th><th></th></tr></thead><tbody id="pCartBody"></tbody></table></div>
    <div id="pCartEmpty" class="p-empty">还未添加商品</div>
    <div class="p-total"><div><b id="pTotalLabel">采购货款合计</b><div id="pPieces" class="p-sub">共0件</div></div><strong id="pTotal">¥0.00</strong></div>
-   <div class="payment-grid" hidden>
-    <div class="p-field"><label for="pPaid">本次实际付款金额（¥）</label><input type="number" id="pPaid" min="0" step="0.01" placeholder="未付款填0；未知可留空"></div>
-    <div class="payment-overview"><span>尚待支付</span><strong id="pUnpaid">待核对</strong><small id="pPaymentNote">填写实际付款后自动计算余额</small></div>
+   <div class="payment-grid" style="grid-template-columns:1fr">
+    <div class="p-field"><label for="pPaidStatus">本次是否已付款</label><select id="pPaidStatus"><option value="paid">已付款（全额）</option><option value="unpaid">未付款</option></select></div>
+    <input type="number" id="pPaid" hidden>
+    <div class="payment-overview" hidden><strong id="pUnpaid"></strong><small id="pPaymentNote"></small></div>
    </div>
    <p class="p-soft-note p-cost-source" id="pCostSource" hidden></p>
    <div id="pWarning" class="warning" hidden></div>
@@ -759,12 +759,12 @@ E('pExtraAdd').onclick=()=>{const val=E('pExtraSelect').value;if(!val){tell('请
 E('pShowCustom').onclick=()=>{const panel=E('pCustomPanel');panel.hidden=!panel.hidden;E('pShowCustom').textContent=panel.hidden?'＋ 新增商品':'收起新增';if(!panel.hidden)E('pCustomName').focus()};
 E('pCustomAdd').onclick=()=>{const name=E('pCustomName').value.trim();if(!name){tell('请填写临时商品名称');E('pCustomName').focus();return}const c=E('pCustomCost').value.trim();const n=c===''?null:Number(c);if(n!==null&&(!Number.isFinite(n)||n<0)){tell('成本单价需为大于或等于0的数字');return}const item={id:nextId++,name,spec:E('pCustomSpec').value.trim()||'规格待核',sku:E('pCustomSku').value.trim(),cost:n===null?null:Math.round(n*100)/100,cat:'临时商品',source:'人工录入；须核对商品库成本',recordType:'一件代发货款结算',temporary:true};procMaster.push(item);byId.set(item.id,item);add(item);E('pCustomName').value='';E('pCustomSpec').value='';E('pCustomSku').value='';E('pCustomCost').value='';tell('已加入临时商品；成本未确定时请在明细填入')};
 function summary(){let q=0,total=0,missing=[];for(const [id,qty] of cart()){const p=byId.get(id);q+=qty;if(!p||p.cost===null||!Number.isFinite(p.cost)){missing.push(p?.name||'未知商品');continue}total+=cents(p.cost)*qty}return {q,total,missing}}
-function paid(){const s=E('pPaid').value.trim();return s===''?null:cents(s)/100}
+function paid(){const st=E('pPaidStatus')?.value||'paid';if(st==='unpaid')return 0;const s=summary();return s.missing.length?null:s.total/100;}
 function renderCart(){const b=E('pCartBody');b.replaceChildren();for(const [id,qty] of cart()){const p=byId.get(id);if(!p)continue;const tr=document.createElement('tr'),n=document.createElement('td');n.innerHTML='<div class="rowname"></div><div class="sku"></div>';n.children[0].textContent=p.name+' '+p.spec;n.children[1].textContent=p.sku||'无SKU（临时商品）';tr.append(n);
 const qTd=document.createElement('td'),inp=document.createElement('input');inp.className='p-quantity';inp.type='number';inp.min='1';inp.max='999999';inp.step='1';inp.value=qty;inp.onchange=()=>{const v=Number(inp.value);if(!Number.isInteger(v)||v<1||v>999999){tell('数量必须为1到999999的整数');inp.value=qty;return}cart().set(id,v);renderCart()};qTd.append(inp);tr.append(qTd);
 const uTd=document.createElement('td');if(p.cost==null||p.temporary){const cost=document.createElement('input');cost.className='p-cost-input';cost.type='number';cost.min='0';cost.step='0.01';cost.placeholder='待填成本';cost.value=p.cost??'';cost.setAttribute('aria-label',p.name+'成本单价');cost.onchange=()=>{const v=cost.value.trim(),num=v===''?null:Number(v);if(num!==null&&(!Number.isFinite(num)||num<0)){tell('成本不能为负数');return}p.cost=num===null?null:Math.round(num*100)/100;setTimeout(renderCart,0)};uTd.append(cost)}else uTd.textContent=money(p.cost);tr.append(uTd);
 const sub=document.createElement('td');sub.textContent=p.cost==null?'待核':money(p.cost*qty);tr.append(sub);const td=document.createElement('td');const rm=document.createElement('button');rm.className='p-remove';rm.type='button';rm.textContent='×';rm.setAttribute('aria-label','移除'+p.name);rm.onclick=()=>{cart().delete(id);renderCart()};td.append(rm);tr.append(td);b.append(tr)}const s=summary();E('pItemCount').textContent=`${cart().size}种商品`;E('pCartEmpty').hidden=cart().size>0;E('pPieces').textContent=`共${s.q}件`;E('pTotal').textContent=s.missing.length?'成本待核':money(s.total/100);const v=paid();E('pUnpaid').textContent=v==null||s.missing.length?'待核对':money(s.total/100-v);E('pPaymentNote').textContent=v==null?'填写实际付款金额，或填0表示尚未付款':`本次实际付款 ${money(v)}（仅已付款记现金流出）`;const err=E('pWarning');err.hidden=!s.missing.length;err.textContent=s.missing.length?'请先核对以下商品成本（商品库未提供准确成本）：'+s.missing.join('、'):'';E('pCopy').disabled=!cart().size||!!s.missing.length;E('pExport').disabled=E('pCopy').disabled}
-E('pSearch').oninput=renderCatalog;E('pCategory').onchange=renderCatalog;E('pPaid').oninput=renderCart;
+E('pSearch').oninput=renderCatalog;E('pCategory').onchange=renderCatalog;E('pPaid').oninput=renderCart;if(E('pPaidStatus'))E('pPaidStatus').onchange=renderCart;
 function validate(){if(!cart().size){tell('请先添加商品');return false}if(!E('pDate').value){tell('请填写日期');return false}if(mode==='一件代发货款结算'&&!/^\d{4}-\d{2}$/.test(E('pSettleMonth').value)){tell('请选择结算对应月份');E('pSettleMonth').focus();return false}if(!E('pSupplier').value.trim()){tell('请填写供应商');E('pSupplier').focus();return false}const s=summary(),v=paid();if(s.missing.length){tell('部分商品成本未核实，暂不能复制或导出');return false}if(v!==null&&(!Number.isFinite(v)||v<0||cents(v)>s.total)){tell('本次付款金额必须在0与应付货款之间');return false}return true}
 function plain(){const s=summary(),v=paid(),lines=[mode,`日期（北京时间）：${E('pDate').value}`];if(mode==='一件代发货款结算')lines.push('结算月份：'+E('pSettleMonth').value);lines.push('供应商：'+E('pSupplier').value.trim());if(mode==='采购入库')lines.push('收货状态：'+E('pStatus').value);if(E('pBuyer').value.trim())lines.push('录单人：'+E('pBuyer').value.trim());lines.push('','商品：');let ix=0;for(const [id,qty] of cart()){const p=byId.get(id);lines.push(`${++ix}. ${p.name}（${p.spec}${p.sku?' / SKU '+p.sku:''}）`,`   数量：${qty} · 成本：${money(p.cost)} · 小计：${money(p.cost*qty)}`)}lines.push('',`商品数量：${s.q}`,`${meta[mode].label}：${money(s.total/100)}`,`本次实际付款：${v===null?'未填写':money(v)}`,`尚待支付：${v===null?'待核对':money(s.total/100-v)}`);if(E('pRemarks').value.trim())lines.push('备注：'+E('pRemarks').value.trim());lines.push(mode==='采购入库'?'库存处理：待收货确认后入库':'库存处理：一件代发，不增加本仓库存');return lines.join('\n')}
 async function copy(){if(!validate())return;const str=plain();try{await navigator.clipboard.writeText(str);tell('单据已复制')}catch(err){const t=document.createElement('textarea');t.value=str;t.style.cssText='position:fixed;left:-9999px';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(ok)tell('单据已复制');else window.prompt('复制单据',str)}}
@@ -935,17 +935,19 @@ function buildPrefillUrl(baseUrl,txt){
       const skus=(pr.rows||[]).map(x=>x.sku).filter(Boolean).join(',');
       const yymmdd=(pr.date||'').replace(/-/g,'').slice(2);
       const shortType=pr.mode==='一件代发货款结算'?'一件代发':'采购';
-      const docId=`${yymmdd}·${shortType}·${pr.supplier||''}`;
+      const docId=`${yymmdd} · ${shortType} · ${pr.supplier||''}`;
       u.searchParams.set('prefill_单据编号',docId);
+      if(pr.supplier)u.searchParams.set('prefill_供应商名称',pr.supplier);
       if(pr.date)u.searchParams.set('prefill_采购日期',pr.date);
       if(itemNames)u.searchParams.set('prefill_商品名称',itemNames);
       if(skus)u.searchParams.set('prefill_货号',skus);
       if(totQty)u.searchParams.set('prefill_数量',String(totQty));
       if(pr.rows&&pr.rows.length===1&&pr.rows[0].cost!=null)u.searchParams.set('prefill_采购单价',Number(pr.rows[0].cost).toFixed(2));
       u.searchParams.set('prefill_总金额',Number(pr.total||0).toFixed(2));
-      const paidAmt=(pr.payment!==null&&pr.payment!==undefined)?Number(pr.payment):Number(pr.total||0);
+      const isPaid=(E('pPaidStatus')?.value||'paid')==='paid';
+      const paidAmt=isPaid?Number(pr.total||0):0;
       u.searchParams.set('prefill_已付款金额',paidAmt.toFixed(2));
-      u.searchParams.set('prefill_结算状态','已结');
+      u.searchParams.set('prefill_结算状态',isPaid?'已结':'未付款');
       u.searchParams.set('prefill_供应商文本',pr.supplier||'');
       u.searchParams.set('prefill_收货状态',pr.status||'');
       u.searchParams.set('prefill_录单备注',txt);
