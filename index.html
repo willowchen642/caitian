@@ -302,7 +302,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    <div class="p-form">
     <div class="p-field"><label for="pDate">日期（北京时间）</label><input type="date" id="pDate"></div>
     <div class="p-field" id="pMonthField" hidden><label for="pSettleMonth">货款结算月份 <span class="p-required">*</span></label><input type="month" id="pSettleMonth" aria-label="结算对应月份"></div>
-    <div class="p-field"><label for="pSupplier">供应商 <span class="p-required">*</span></label><input type="text" id="pSupplier" placeholder="填写供应商名称" maxlength="100"></div>
+    <div class="p-field"><label for="pSupplierSelect">供应商 <span class="p-required">*</span></label><select id="pSupplierSelect"><option value="">请选择供应商</option><option>清欢</option><option>小余（工厂）</option><option>几维</option><option>洋甘菊供应商</option><option>面膜供应商</option><option>彩田自采</option><option>吴相娜</option><option>葛师兄</option><option>猕猴桃供应商</option><option>人本</option><option>醇道孝道</option><option>油鸡枞</option><option>依卡图</option><option value="__new__">＋ 新增供应商...</option></select><input type="text" id="pSupplier" placeholder="输入新供应商名称" maxlength="100" hidden style="margin-top:6px"></div>
     <div class="p-field" id="pReceiptField"><label for="pStatus">收货状态</label><select id="pStatus"><option>待收货</option><option>部分收货</option><option>已收货</option></select></div>
     <div class="p-field p-full"><label for="pBuyer">采购 / 录单人</label><input id="pBuyer" placeholder="选填" maxlength="100"></div>
     <div class="p-field p-full"><label for="pRemarks">备注</label><input id="pRemarks" placeholder="选填，例如：采购批次说明、月结差额、预计到货日期" maxlength="250"></div>
@@ -310,8 +310,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    <p class="p-soft-note">采购金额、货款结算金额代表本单应付货款；<b>只有填写的「本次实际付款金额」才作为「期间采购囤货现金支出」计入经营支出现金流口径</b>。待收货不表示已入库；一件代发结算不产生本仓库存入库。核对后可使用页底的飞书录入入口。</p>
   </section>
   <section class="panel purchase-pane">
-   <div class="p-flex"><div><div class="section-head" style="margin:0"><span class="step">02</span><h2>选择商品</h2></div><p class="p-sub" id="pModeHint">这里只展示需要采购入库的商品，不包含自产商品。</p></div><label for="pImportFile" class="p-import-label">导入商品库成本 CSV</label><input id="pImportFile" type="file" accept=".csv,text/csv"></div>
-   <p class="p-sub">成本按商品编码（SKU）匹配；不使用零售价、代理价代替成本。无已知成本的临时商品须核实后填写。</p>
+   <div class="p-flex"><div><div class="section-head" style="margin:0"><span class="step">02</span><h2>选择商品</h2></div><p class="p-sub" id="pModeHint">这里只展示需要采购入库的商品，不包含自产商品。</p></div><input id="pImportFile" type="file" accept=".csv,text/csv" hidden></div>
    <div class="p-tools"><input id="pSearch" class="p-search" type="search" placeholder="搜索商品或 SKU"><select id="pCategory" class="p-search" aria-label="筛选分类"><option value="">全部分类</option></select></div>
    <div class="p-sub" id="pCatalogCount" style="margin:4px 0 8px"></div><div id="pCatalog" class="p-catalog"></div>
    <div class="extra-source" id="pExtraSource" hidden>
@@ -330,7 +329,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
    </div>
    <p class="p-soft-note p-cost-source" id="pCostSource">目前使用商品库的历史成本快照（不是飞书实时数据），染发膏三色成本均为¥21/包。采购或结算前请核对最新成本；支持导入商品库 CSV 覆盖本页成本。</p>
    <div id="pWarning" class="warning" hidden></div>
-   <div class="p-actions"><button type="button" id="pCopy" class="btn primary">复制单据</button><button type="button" id="pExport" class="btn">导出 CSV</button><button type="button" id="pClear" class="btn">清空商品</button><span id="pStatusMsg" role="status" class="p-status"></span></div>
+   <div class="p-actions"><button type="button" id="pCopy" class="btn primary">复制单据</button><button type="button" id="pExport" class="btn" hidden>导出 CSV</button><button type="button" id="pClear" class="btn">清空商品</button><span id="pStatusMsg" role="status" class="p-status"></span></div>
   </section>
 </section>
 
@@ -370,7 +369,7 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
   </div>
   <div class="ex-actionrow">
    <button type="button" class="btn primary" id="exCopy">复制费用记录</button>
-   <button type="button" class="btn" id="exExport">导出 CSV</button>
+   <button type="button" class="btn" id="exExport" hidden>导出 CSV</button>
    <button type="button" class="btn muted" id="exClear">清空填写</button>
    <span class="ex-feedback" id="exFeedback" role="status" aria-live="polite"></span>
   </div>
@@ -412,11 +411,11 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <div class="panel-top"><div class="section-head" style="margin:0"><span class="step">04</span><div class="order-heading"><h2>订单明细</h2><small id="count">0 种商品</small></div></div><p>这里仅显示当前价格类型的单价和小计。</p></div>
 <div class="table-wrap"><table id="cartTable"><colgroup><col style="width:39%" /><col style="width:15%" /><col style="width:20%" /><col style="width:19%" /><col style="width:7%" /></colgroup><thead><tr><th>商品</th><th>数量</th><th>单价</th><th>小计</th><th></th></tr></thead><tbody id="cartBody"></tbody></table></div>
 <div class="empty" id="empty"><div class="empty-icon">＋</div>还没有商品<br />请从左侧添加商品</div>
-<div class="summary"><div class="sum-label"><span id="modeSummary">正常</span><strong id="pieces">0 件</strong></div><div class="promo-breakdown" id="promoBreakdown" hidden><div class="promo-breakdown-line"><span>活动折后商品小计</span><strong id="promoEligibleSubtotal">¥0.00</strong></div><div class="promo-breakdown-line" id="promoExcludedRow" hidden><span>其中：原价商品</span><strong id="promoExcludedSubtotal">¥0.00</strong></div><div class="promo-breakdown-line"><span id="promoThresholdLabel">活动满减（未达门槛）</span><strong id="promoDiscount">-¥0.00</strong></div></div><div class="total-line"><span>订单总额</span><strong id="grandTotal">¥0.00</strong></div><div id="warning" class="warning" hidden></div></div>
-<div class="actions"><button type="button" class="btn" id="csv">导出 CSV</button><button type="button" class="btn muted" id="clear">清空商品</button></div>
+<div class="summary"><div class="sum-label"><span id="modeSummary">正常</span><strong id="pieces">0 件</strong></div><div class="promo-breakdown" id="promoBreakdown" hidden style="display:none!important"><div class="promo-breakdown-line"><span>活动折后商品小计</span><strong id="promoEligibleSubtotal">¥0.00</strong></div><div class="promo-breakdown-line" id="promoExcludedRow" hidden><span>其中：原价商品</span><strong id="promoExcludedSubtotal">¥0.00</strong></div><div class="promo-breakdown-line"><span id="promoThresholdLabel">活动满减（未达门槛）</span><strong id="promoDiscount">-¥0.00</strong></div></div><div class="total-line"><span>订单总额</span><strong id="grandTotal">¥0.00</strong></div><div id="warning" class="warning" hidden></div></div>
+<div class="actions"><button type="button" class="btn" id="csv" hidden>导出 CSV</button><button type="button" class="btn muted" id="clear">清空商品</button></div>
 </section>
 </div>
-<p class="hint sales-only"><b>价格说明：</b>默认按正常零售价计算；代理价按商品折扣计算，面膜代理订单满50盒时每盒¥38（进货价）；特殊折扣可输入整单折扣（按零售价计算）。金额不含运费。收货地址仅在复制订单时填写；粘贴识别的地址会在复制对话框自动带入。</p>
+<p class="hint sales-only">默认按零售价计算（不含运费）；特殊折扣可输入整单折扣。</p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -736,6 +735,7 @@ function syncBridgeRows(view){const isSale=view==='sales';E('saleStatusRow').hid
 E('chooseSales').onclick=()=>{setTopMode('sales');syncBridgeRows('sales');};E('choosePurchase').onclick=()=>{setTopMode('purchase');syncBridgeRows('purchase');};E('chooseExpense').onclick=()=>{setTopMode('expense');syncBridgeRows('expense');};
 E('pDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function setMode(type){mode=type;const purchase=type==='采购入库';document.body.classList.toggle('dropship-view',!purchase);for(const [id,on] of [['pProcureMode',purchase],['pDropshipMode',!purchase]]){E(id).classList.toggle('active',on);E(id).setAttribute('aria-pressed',String(on))}E('pReceiptField').hidden=!purchase;E('pMonthField').hidden=purchase;E('pExtraSource').hidden=purchase;E('pTotalLabel').textContent=meta[type].label;E('pModeHint').textContent=meta[type].hint;E('pSearch').value='';E('pCategory').value='';E('pPaid').value='';tell('');renderCatalog();renderCart()}
+E('pSupplierSelect').onchange=function(){if(this.value==='__new__'){E('pSupplier').hidden=false;E('pSupplier').value='';E('pSupplier').focus();}else{E('pSupplier').hidden=true;E('pSupplier').value=this.value;}};
 E('pProcureMode').onclick=()=>setMode('采购入库');E('pDropshipMode').onclick=()=>setMode('一件代发货款结算');
 const classes=[...new Set(procMaster.map(p=>p.cat))];for(const cl of classes){let op=document.createElement('option');op.textContent=cl;op.value=cl;E('pCategory').append(op)}
 function renderCatalog(){const keyword=E('pSearch').value.trim().toLowerCase().replace(/\s+/g,'');const cat=E('pCategory').value;const rows=list().filter(p=>(!cat||p.cat===cat)&&(!keyword||(p.name+p.spec+p.sku).toLowerCase().replace(/\s+/g,'').includes(keyword)));E('pCatalogCount').textContent=`${rows.length} / ${list().length} 个常用规格`;const root=E('pCatalog');root.replaceChildren();for(const p of rows){const el=document.createElement('div');el.className='p-catalog-row';const info=document.createElement('div');const name=document.createElement('div');name.className='p-prod-name';name.textContent=p.name+' · '+p.spec;const meta=document.createElement('div');meta.className='p-prod-meta';meta.textContent=(p.sku?'SKU '+p.sku+' · ':'')+'参考成本 '+money(p.cost);info.append(name,meta);const b=document.createElement('button');b.type='button';b.className='p-add';b.textContent='+';b.setAttribute('aria-label','添加'+p.name);b.onclick=()=>add(p);el.append(info,b);root.append(el)}if(!rows.length){const d=document.createElement('div');d.className='p-empty';d.textContent='暂无匹配商品，可尝试临时添加';root.append(d)}}
