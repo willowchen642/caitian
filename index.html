@@ -403,6 +403,13 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <div class="grid sales-only">
 <section class="panel catalog-panel" aria-label="商品目录">
 <div class="panel-top"><div class="section-head" style="margin:0"><span class="step">03</span><h2>添加商品</h2></div><p>搜索商品并点击「＋」，可加入多款商品。</p></div>
+<div id="salesCatPills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+ <button type="button" class="btn active" data-grp="" style="padding:6px 12px;font-size:13px">全部</button>
+ <button type="button" class="btn" data-grp="纯露" style="padding:6px 12px;font-size:13px">纯露</button>
+ <button type="button" class="btn" data-grp="护肤" style="padding:6px 12px;font-size:13px">护肤</button>
+ <button type="button" class="btn" data-grp="洗护" style="padding:6px 12px;font-size:13px">洗护</button>
+ <button type="button" class="btn" data-grp="食物" style="padding:6px 12px;font-size:13px">食物</button>
+</div>
 <div class="searchbar"><input id="search" type="search" placeholder="搜索商品 / 规格" aria-label="搜索商品" /><select id="category" aria-label="筛选品类"><option value="">全部品类</option></select></div>
 <div class="catalog-count" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span id="catalogCount"></span><label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--green);font-weight:600"><input type="checkbox" id="includeMoreProducts" /><span>搜全部微店代卖（+131款）</span></label></div><div class="catalog" id="catalog"></div>
 <div class="catalog-note">仅展示已提供零售价的商品。元气大米代理按内部价单9折；护手霜已下架。</div>
@@ -438,6 +445,15 @@ const money=x=>x==null?'待确认':'¥'+(x/100).toLocaleString('zh-CN',{minimumF
 const categories=[...new Set(allProducts.map(p=>p.cat))];
 for(const cat of categories){const option=document.createElement('option');option.value=cat;option.textContent=cat;$('category').appendChild(option)}
 function todayBeijing(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return [p.year,p.month,p.day].join('-')}
+function nowBeijingHM(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return `${p.hour==='24'?'00':p.hour}:${p.minute}`}
+const CAT_GROUPS={'纯露':['植物纯露'],'护肤':['植物护肤','自产精油'],'洗护':['精油与洗护','天然清洁'],'食物':['天然食品','水果']};
+let salesCatGroup='';
+document.querySelectorAll('#salesCatPills button').forEach(b=>b.addEventListener('click',()=>{
+  salesCatGroup=b.dataset.grp||'';
+  document.querySelectorAll('#salesCatPills button').forEach(x=>x.classList.toggle('active',x===b));
+  if(salesCatGroup&&$('category').value)$('category').value='';
+  renderCatalog();
+}));
 $('orderDate').value=todayBeijing();
 function showToast(str){const e=$('toast');e.textContent=str;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2200)}
 function agentUnit(p,qty){if(manualPrices.has(p.id))return manualPrices.get(p.id);if(p.special&&qty>=p.special.minQty)return cents(p.special.price);if(p.factor==null)return null;return Math.round(cents(p.retail)*p.factor)}
@@ -452,7 +468,8 @@ function renderCatalog(){
  if(category==='微店代卖'&&$('includeMoreProducts'))$('includeMoreProducts').checked=true;
  const showMore=!!$('includeMoreProducts')?.checked;
  const pool=showMore?allProducts:products;
- const matches=pool.filter(p=>(!category||p.cat===category)&&(!q||(p.name+p.spec+p.cat).toLowerCase().replace(/\s+/g,'').includes(q)));
+ const grpCats=salesCatGroup?(CAT_GROUPS[salesCatGroup]||null):null;
+ const matches=pool.filter(p=>(!category||p.cat===category)&&(!grpCats||grpCats.includes(p.cat))&&(!q||(p.name+p.spec+p.cat).toLowerCase().replace(/\s+/g,'').includes(q)));
  $('catalogCount').textContent=`${matches.length} / ${pool.length} 款商品规格`;
  const box=$('catalog');box.replaceChildren();
  if(!matches.length){
@@ -510,7 +527,7 @@ function copyText(includeAddress){
  const customer=$('customerName').value.trim();
  const placedBy=$('orderPlacedBy').value.trim()||customer;
  const isInt=priceMode==='internal';
- const lines=[isInt?($('internalTypeSelect').value+'记录（不计销售收入）'):'私域订单','日期：'+$('orderDate').value,'姓名：'+customer,'渠道：'+orderChannel,'下单人：'+placedBy,'价格类型：'+priceTypeLabel(),...(isInt&&$('internalPurpose').value.trim()?['用途：'+$('internalPurpose').value.trim()]:[]),'是否代理单：'+(isAgency()?'是':'否'),...(isAgency()?['代理名称：'+$('agencyName').value.trim()]:[]),'','商品：'];
+ const lines=[isInt?($('internalTypeSelect').value+'记录（不计销售收入）'):'私域订单','日期：'+$('orderDate').value+' '+nowBeijingHM(),'姓名：'+customer,'渠道：'+orderChannel,'下单人：'+placedBy,'价格类型：'+priceTypeLabel(),...(isInt&&$('internalPurpose').value.trim()?['用途：'+$('internalPurpose').value.trim()]:[]),'是否代理单：'+(isAgency()?'是':'否'),...(isAgency()?['代理名称：'+$('agencyName').value.trim()]:[]),'','商品：'];
  d.rows.forEach((r,index)=>{const price=money(r.unit);const sub=money(r.subtotal);const suffix=r.p.special&&priceMode==='agent'&&r.qty>=r.p.special.minQty?'（50盒及以上进货价）':priceMode==='november'?'（'+novemberLabel(r.p,r.qty)+'）':'';lines.push(`${index+1}. ${r.p.name}｜${r.p.spec}`);lines.push(`   件数：${r.qty}`);lines.push(`   单价：${price}${suffix}`);lines.push(`   小计：${sub}`)});
  if(priceMode==='november'){lines.push('',`活动折后小计（全商品）：${money(d.subtotalBeforePromo)}`);if(d.promoExcludedSubtotal)lines.push(`其中原价商品：${money(d.promoExcludedSubtotal)}`);lines.push(`活动满减：-${money(d.promoDiscount)}${d.promoDiscount===10000?'（满1000减100）':d.promoDiscount===2500?'（满500减25）':''}`)}
  lines.push('','总件数：'+d.quantity,(priceMode==='internal'?'参考成本合计：':'总额：')+(d.missing.length?'待确认':money(d.total)));
@@ -966,7 +983,7 @@ function buildPrefillUrl(baseUrl,txt){
       const addrTxt=($('shippingAddress')?.value.trim()||importedAddress||'').trim();
       if(yymmdd&&cn)u.searchParams.set('prefill_单据',`${yymmdd} · ${orderChannel} · ${cn}`);
       if(oid){u.searchParams.set('prefill_单号',oid);u.searchParams.set('prefill_平台单号',oid);}
-      if(od)u.searchParams.set('prefill_下单时间',od);
+      if(od)u.searchParams.set('prefill_下单时间',`${od} ${nowBeijingHM()}`);
       if(cn)u.searchParams.set('prefill_下单人',cn);
       u.searchParams.set('prefill_渠道',orderChannel);
       u.searchParams.set('prefill_代理',isAgency()?(agName||'是'):'否');
