@@ -764,7 +764,7 @@ function syncBridgeRows(view){const isSale=view==='sales';E('saleStatusRow').hid
 E('chooseSales').onclick=()=>{setTopMode('sales');syncBridgeRows('sales');};E('choosePurchase').onclick=()=>{setTopMode('purchase');syncBridgeRows('purchase');};E('chooseExpense').onclick=()=>{setTopMode('expense');syncBridgeRows('expense');};
 E('pDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const SUPPLIER_PRODS={
-  '清欢':{mode:'采购入库',keys:['生姜洗发水','生姜护发液','染发膏']},
+  '清欢':{mode:'采购入库',keys:['生姜洗发水','生姜护发液']},
   '马洁':{mode:'采购入库',keys:['植物口红','植物润唇膏']},
   '小余（工厂）':{mode:'采购入库',keys:['植物卸妆油']},
   '几维':{mode:'采购入库',keys:['眼霜']},
