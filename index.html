@@ -392,14 +392,14 @@ body.expense-mode .ex-field select:focus,body.expense-mode .ex-field input:focus
 <div class="info-grid">
 <div class="field"><label for="orderDate">订单日期</label><input id="orderDate" type="date" required /></div>
 <div class="field"><label for="customerName">姓名</label><input id="customerName" type="text" autocomplete="off" maxlength="80" placeholder="客户姓名" required /></div>
-<div class="field"><label>渠道</label><div class="channel-buttons" role="group" aria-label="下单渠道"><button type="button" class="channel-choice active" id="serviceChannel" data-channel="客服微信" aria-pressed="true">客服微信</button><button type="button" class="channel-choice" id="keleChannel" data-channel="可乐微信" aria-pressed="false">可乐微信</button></div></div>
+<div class="field"><label>渠道 <span class="p-required">*</span></label><div class="channel-buttons" role="group" aria-label="下单渠道"><button type="button" class="channel-choice" id="serviceChannel" data-channel="客服微信" aria-pressed="false">客服微信</button><button type="button" class="channel-choice" id="keleChannel" data-channel="可乐微信" aria-pressed="false">可乐微信</button></div></div>
 <div class="field"><label for="orderPlacedBy">下单人</label><input id="orderPlacedBy" type="text" autocomplete="off" maxlength="80" placeholder="不填则同姓名" /></div>
-<div class="mode-field"><span class="mode-label">价格类型</span><div class="price-controls"><div class="mode-toggle" role="group" aria-label="订单价格类型"><button type="button" id="novemberMode" aria-pressed="false" hidden>11月活动</button><button type="button" id="retailMode" class="active" aria-pressed="true">正常</button><button type="button" id="agentMode" aria-pressed="false">代理价</button><button type="button" id="specialMode" aria-pressed="false">特殊折扣</button><button type="button" id="internalMode" aria-pressed="false">公司自用／赠送</button></div><div class="field discount-field" id="discountField" hidden><label for="discountRate">整单折扣（折）</label><input id="discountRate" type="number" min="0.1" max="10" step="0.1" inputmode="decimal" placeholder="例如 7.5" /><div class="discount-help">按零售价计算；例如输入 7.5 表示 7.5 折</div></div><div class="promo-note" id="novemberNote" hidden style="display:none!important"></div></div></div>
+<div class="mode-field"><span class="mode-label">价格类型 <span class="p-required">*</span></span><div class="price-controls"><div class="mode-toggle" role="group" aria-label="订单价格类型"><button type="button" id="novemberMode" aria-pressed="false" hidden>11月活动</button><button type="button" id="retailMode" aria-pressed="false">正常</button><button type="button" id="agentMode" aria-pressed="false">代理价</button><button type="button" id="specialMode" aria-pressed="false">特殊折扣</button><button type="button" id="internalMode" aria-pressed="false">公司自用／赠送</button></div><div class="field discount-field" id="discountField" hidden><label for="discountRate">整单折扣（折）</label><input id="discountRate" type="number" min="0.1" max="10" step="0.1" inputmode="decimal" placeholder="例如 7.5" /><div class="discount-help">按零售价计算；例如输入 7.5 表示 7.5 折</div></div><div class="promo-note" id="novemberNote" hidden style="display:none!important"></div></div></div>
 <div id="internalInfoRow" class="field" style="grid-column:1/-1;display:grid;grid-template-columns:180px 1fr;gap:12px" hidden>
   <div><label for="internalTypeSelect">出库类型</label><select id="internalTypeSelect"><option value="公司自用">公司自用</option><option value="赠送">赠送</option></select></div>
   <div><label for="internalPurpose">用途说明 <span class="p-required">*</span></label><input id="internalPurpose" type="text" maxlength="150" placeholder="例如：农业大会样品、客户赠礼（不计销售收入）" /></div>
 </div>
-<div class="agency-box"><div class="agency-line"><span class="mode-label">是否代理单</span><div class="agency-toggle" role="group" aria-label="是否代理单"><button type="button" id="agencyNo" class="active" aria-pressed="true">否</button><button type="button" id="agencyYes" aria-pressed="false">是</button></div></div><div id="agencyNameRow" class="agency-name" hidden><label for="agencyName">代理名称 <span class="p-required">*</span></label><input id="agencyName" type="text" maxlength="100" placeholder="填写该订单所属代理，方便对账" /><div class="agency-help">代理名称用于订单归属核对，不代表客户实际付款金额。</div></div></div>
+<div class="agency-box"><div class="agency-line"><span class="mode-label">是否代理单 <span class="p-required">*</span></span><div class="agency-toggle" role="group" aria-label="是否代理单"><button type="button" id="agencyNo" aria-pressed="false">否</button><button type="button" id="agencyYes" aria-pressed="false">是</button></div></div><div id="agencyNameRow" class="agency-name" hidden><label for="agencySelect">代理名称 <span class="p-required">*</span></label><select id="agencySelect" style="width:100%;height:42px;padding:0 10px;border:1px solid #d5e0d7;border-radius:8px;background:#fff;color:var(--ink)"><option value="">请选择代理</option><option>Lora罗丹</option><option>生态云南💐</option><option>绿手指</option><option>法逸</option><option>🕊呵护地球🌏</option><option>罗木仓</option><option>素伙伴纯素友好商城</option><option>平凡生活</option><option>小江～中医通乳～产后康复～肩颈理</option><option>那厝自然选品</option><option>吳艷</option><option>罗丹</option><option>丽芳的茶18659424168</option><option>樂道</option><option>春天姐姐 🙏果赫</option><option>飞燕生态有机分享(素食)</option><option>素造新生活</option><option>沧海君君</option><option>安心能量铺</option><option>步达之家</option><option>四时山野-小四</option><option>汪爱华</option><option>Winner</option><option>王晶</option><option>刘沙</option><option>婷婷有礼</option><option>静婷厨房</option><option>乔姐</option><option>食有爱健康环保团</option><option>雁归情</option><option>禅心缘生活馆客服（8:00-20:30）</option><option>seven</option><option>林燕清</option><option>张芳芳</option><option>梓盟份额农场</option><option>SHANYETIAN.山也田</option><option>李岡玶</option><option value="__other__">＋ 其他代理（手填）</option></select><input id="agencyName" type="text" maxlength="100" placeholder="输入其他代理名称" hidden style="margin-top:6px" /><div class="agency-help">代理名称用于订单归属核对，不代表客户实际付款金额。</div></div></div>
 </div>
 </section>
 <div class="grid sales-only">
@@ -436,11 +436,12 @@ const allProducts=[...products,...extraProducts];
 const byId=new Map(allProducts.map(p=>[p.id,p]));
 const cart=new Map();
 const manualPrices=new Map();
-let orderChannel='客服微信';
+let orderChannel='';
 let importedAddress='';
 // 11月活动：不是所有商品统一8折。所有商品（包括原价商品）均计入满减门槛。
 // 保留代理面膜50盒进货价；活动10盒特别价仅在11月模式生效。
-let priceMode='retail';
+let priceMode='';
+let agencySelected=false;
 let toastTimer;
 const cents=x=>Math.round(Number(x)*100);
 const money=x=>x==null?'待确认':'¥'+(x/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -460,11 +461,11 @@ $('orderDate').value=todayBeijing();
 function showToast(str){const e=$('toast');e.textContent=str;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2200)}
 function agentUnit(p,qty){if(manualPrices.has(p.id))return manualPrices.get(p.id);if(p.special&&qty>=p.special.minQty)return cents(p.special.price);if(p.factor==null)return null;return Math.round(cents(p.retail)*p.factor)}
 function specialRate(){const raw=$('discountRate').value.trim();const val=Number(raw);return raw!==''&&Number.isFinite(val)&&val>=0.1&&val<=10?Math.round(val*100)/100:null}
-function priceTypeLabel(){if(priceMode==='retail')return '正常';if(priceMode==='agent')return '代理价';if(priceMode==='november')return '11月活动（分商品优惠＋全商品满减）';if(priceMode==='internal')return ($('internalTypeSelect')?.value||'公司自用')+'（按成本参考，不计销售收入）';return specialRate()==null?'特殊折扣（未填写）':`特殊折扣（${specialRate()}折）`}
+function priceTypeLabel(){if(!priceMode)return '未选择';if(priceMode==='retail')return '正常';if(priceMode==='agent')return '代理价';if(priceMode==='november')return '11月活动（分商品优惠＋全商品满减）';if(priceMode==='internal')return ($('internalTypeSelect')?.value||'公司自用')+'（按成本参考，不计销售收入）';return specialRate()==null?'特殊折扣（未填写）':`特殊折扣（${specialRate()}折）`}
 function novemberLabel(p,qty=1){const conf=novemberConfig[p.id]||{rate:1,fixed:null,note:''};if(p.id===23&&qty>=10)return '10盒起7.5折';if(conf.fixed!=null)return '活动特价';return conf.rate===1?'活动原价':(conf.rate*10).toFixed(0)+'折'}
 function novemberUnit(p,qty){const conf=novemberConfig[p.id]||{rate:1,fixed:null,note:''};if(p.id===23&&qty>=10)return Math.round(cents(p.retail)*.75);if(conf.fixed!=null)return cents(conf.fixed);return Math.round(cents(p.retail)*conf.rate)}
 function internalCostCents(p){const m=window.ctPurchase?.catalog?.().find(x=>x.id===p.id||(x.name===p.name&&x.spec===p.spec));if(m&&m.cost!=null)return cents(m.cost);return p.cost!=null?cents(p.cost):0}
-function currentUnit(p,qty){if(priceMode==='retail')return cents(p.retail);if(priceMode==='agent')return agentUnit(p,qty);if(priceMode==='november')return novemberUnit(p,qty);if(priceMode==='internal')return internalCostCents(p);const rate=specialRate();return rate==null?null:Math.round(cents(p.retail)*rate/10)}
+function currentUnit(p,qty){if(!priceMode||priceMode==='retail')return cents(p.retail);if(priceMode==='agent')return agentUnit(p,qty);if(priceMode==='november')return novemberUnit(p,qty);if(priceMode==='internal')return internalCostCents(p);const rate=specialRate();return rate==null?null:Math.round(cents(p.retail)*rate/10)}
 function renderCatalog(){
  const q=$('search').value.trim().toLowerCase().replace(/\s+/g,'');const category=$('category').value;
  if(category==='微店代卖'&&$('includeMoreProducts'))$('includeMoreProducts').checked=true;
@@ -520,10 +521,11 @@ function setMode(mode){priceMode=mode;$('discountField').hidden=mode!=='special'
 for(const name of ['retail','agent','special','november','internal']){const btn=$(name+'Mode');const on=(mode===name);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on))}renderCatalog();renderOrder()}
 function setChannel(value){orderChannel=value;for(const button of document.querySelectorAll('.channel-choice')){const active=button.dataset.channel===value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))}}
 function isAgency(){return $('agencyYes').classList.contains('active')}
-function setAgency(yes){for(const [id,on] of [['agencyYes',yes],['agencyNo',!yes]]){const b=$(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}$('agencyNameRow').hidden=!yes;renderOrder()}
+function setAgency(yes){agencySelected=true;for(const [id,on] of [['agencyYes',yes],['agencyNo',!yes]]){const b=$(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}$('agencyNameRow').hidden=!yes;renderOrder()}
+if($('agencySelect'))$('agencySelect').addEventListener('change',function(){if(this.value==='__other__'){$('agencyName').hidden=false;$('agencyName').value='';$('agencyName').focus();}else{$('agencyName').hidden=true;$('agencyName').value=this.value;}});
 $('agencyNo').addEventListener('click',()=>setAgency(false));
 $('agencyYes').addEventListener('click',()=>setAgency(true));
-function validateAgency(){if(isAgency()&&!$('agencyName').value.trim()){showToast('请填写代理名称，便于后续对账');$('agencyName').focus();return false}return true}
+function validateAgency(){if(!agencySelected){showToast('请先选择是否代理单');return false}if(isAgency()&&!$('agencyName').value.trim()){showToast('请选择或填写代理名称，便于后续对账');($('agencyName').hidden?$('agencySelect'):$('agencyName')).focus();return false}return true}
 function copyText(includeAddress){
  const d=calculate();
  const customer=$('customerName').value.trim();
@@ -730,7 +732,7 @@ $('togglePaste').addEventListener('click',()=>{const newShow=$('pasteContent').h
 $('recognizePaste').addEventListener('click',()=>{const raw=$('pasteOrder').value.trim();if(!raw){showToast('请先粘贴订单文字');return}pendingImport=parseOrderText(raw);renderImportResults(pendingImport)});
 $('clearPaste').addEventListener('click',()=>{$('pasteOrder').value='';$('recognitionResults').hidden=true;pendingImport=null});
 
-setMode('retail');
+setMode('');
 </script>
 
 <script>
@@ -1068,7 +1070,10 @@ E('bridgeCopyAndGo').addEventListener('click',async()=>{
     }else if(document.body.classList.contains('purchase-mode')){
       txt=window.ctPurchase.read().receipt;
     }else{
-      if(isAgency()&&!$('agencyName').value.trim()){$('agencyName').focus();showFail('请先填写代理名称（上方“是否代理单”已选是）');return;}
+      if(!orderChannel){showFail('请先选择下单渠道（客服微信 / 可乐微信）');return;}
+      if(!priceMode){showFail('请先选择价格类型');return;}
+      if(!agencySelected){showFail('请先选择是否代理单（是 / 否）');return;}
+      if(isAgency()&&!$('agencyName').value.trim()){($('agencyName').hidden?$('agencySelect'):$('agencyName')).focus();showFail('请先选择或填写代理名称（上方“是否代理单”已选是）');return;}
       if(!cart.size){showFail('请先在上方添加至少 1 件商品');return;}
       if(!$('customerName').value.trim()){$('customerName').focus();showFail(priceMode==='internal'?'请先填写领用/受赠人姓名':'请先填写客户姓名');return;}
       if(priceMode==='internal'&&!$('internalPurpose').value.trim()){$('internalPurpose').focus();showFail('请先填写用途说明');return;}
