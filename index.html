@@ -621,7 +621,8 @@ function parseOrderText(raw){
  if(sumLine){const s=sumLine.match(/^(?:合计|总额|应付)\s*[：:]?\s*[¥￥]?\s*(\d+(?:\.\d{1,2})?)/);if(s)detail.statedTotal=Number(s[1])}
 
  detail.name=field(['姓名','客户姓名','客户','收件人','收货人','联系人']).replace(/(?:手机|电话|联系方式|联系电话)\s*[：:].*$/,'').replace(/(?:\+?86[-\s]?)?1[3-9]\d{9}.*$/,'').trim() || detail.name;
- detail.placedBy=field(['下单人','订单录入人']);
+ if(!detail.name){const namePhone=lines.map(l=>l.match(/^([^\d：:，,\s]{1,12})\s+(?:\+?86[-\s]?)?1[3-9]\d{9}/)).find(Boolean);if(namePhone)detail.name=namePhone[1].trim();}
+ detail.placedBy=field(['下单人','订单录入人']) || detail.name;
  detail.agentName=field(['代理名称','代理姓名','所属代理']);
  const channelRaw=field(['渠道','下单渠道']);
  if(/客服微信|彩田微信/.test(channelRaw))detail.channel='客服微信';else if(/可乐微信|可乐/.test(channelRaw))detail.channel='可乐微信';
@@ -635,6 +636,7 @@ function parseOrderText(raw){
  }
  if(!detail.address){const inline=txt.match(/(?:收货地址|详细地址|地址)\s*[：:]\s*([^\n，,；;]+)/);if(inline)detail.address=inline[1].trim()}
  if(!detail.address){const possible=lines.find(l=>/1[3-9]\d{9}/.test(l)&&/(?:省|市|自治区|街道|路|县|区|村|镇|号)/.test(l)&&!/(?:商品|总额|单价)/.test(l));if(possible)detail.address=possible.trim()}
+ if(!detail.address){const addrOnly=lines.find(l=>/(?:省|自治区|市).*(?:区|县|镇|乡|路|街|村|号)/.test(l)&&!/(?:商品|总额|单价|元|¥)/.test(l));if(addrOnly)detail.address=addrOnly.trim()}
  const pickup=field(['收货方式','发货方式','配送方式']);if(!detail.address&&/自提/.test(pickup))detail.address='自提';
  if(!detail.address&&/^(?:自提|到店自提)$/.test(lines.at(-1)||''))detail.address='自提';
  const telField=field(['手机号码','手机','联系电话','电话']);
@@ -664,6 +666,11 @@ function parseOrderText(raw){
        if(matches.length>1){
          const matchSpec=context.match(/(?:^|[^\d])(50|100|200|500|1000)\s*(?:ml|毫升)/i);
          if(matchSpec)matches=matches.filter(p=>p.spec.toLowerCase()===matchSpec[1]+'ml');
+         if(matches.length>1&&matches.every(p=>p.name==='植物润唇膏')){
+           if(/组|2支/.test(context))matches=matches.filter(p=>p.spec==='2支');
+           else if(/单支|1支/.test(context))matches=matches.filter(p=>p.spec==='1支');
+           else matches=matches.filter(p=>p.spec==='1支');
+         }
          if(matches.length!==1){detail.warnings.push('请确认规格：'+m.key+'（例如 100ml / 500ml）');continue;}
        }
        const p=matches[0];
@@ -672,7 +679,8 @@ function parseOrderText(raw){
        if(nextQty)quantity=Number(nextQty[1]);
        const xMatch=after.match(/(?:[x×*]\s*|数量\s*[：:]\s*)(\d{1,4})/i);
        if(quantity===null&&xMatch)quantity=Number(xMatch[1]);
-       if(quantity===null){const qMatch=after.match(/(?:^|[\s\(（])([一二两三四五六七八九十\d]{1,4})\s*(?:盒|瓶|包|袋|罐|支|套|份|件|个|箱)(?!\w)/);if(qMatch)quantity=countCN(qMatch[1])}
+       if(quantity===null&&p.spec==='2支'){const grpMatch=after.match(/(?:^|[\s\(（])([一二两三四五六七八九十\d]{1,4})\s*组/);if(grpMatch)quantity=countCN(grpMatch[1]);}
+       if(quantity===null){const qMatch=after.match(/(?:^|[\s\(（])([一二两三四五六七八九十\d]{1,4})\s*(?:盒|瓶|包|袋|罐|支|套|份|件|个|箱|组)(?!\w)/);if(qMatch)quantity=countCN(qMatch[1])}
        if(quantity===null){const qBefore=before.match(/([一二两三四五六七八九十\d]{1,4})\s*(?:盒|瓶|包|袋|罐|支|套|份|件|个|箱)\s*$/);if(qBefore)quantity=countCN(qBefore[1])}
        if(quantity===null){
          const candidate=after.trim().match(/^[¥￥]?\s*(\d+(?:\.\d{1,2})?)\s*$/);
@@ -722,7 +730,7 @@ function applyImportedOrder(){if(!pendingImport)return;
  if(p.channel)setChannel(p.channel);
  if(p.date)$('orderDate').value=p.date;
  if(p.priceMode){setMode(p.priceMode);if(p.priceMode==='agent')setAgency(true)}
- if(p.agentName){setAgency(true);$('agencyName').value=p.agentName}
+ if(p.agentName){setAgency(true);$('agencyName').value=p.agentName;if($('agencySelect')){const opt=[...$('agencySelect').options].find(o=>o.value===p.agentName||o.text===p.agentName);if(opt){$('agencySelect').value=opt.value;$('agencyName').hidden=true;}else{$('agencySelect').value='__other__';$('agencyName').hidden=false;}}}
  if(p.paid&&$('entryPaid'))$('entryPaid').value=p.paid;
  if(p.address){importedAddress=p.address;$('shippingAddress').value=p.address;}
  renderCatalog();renderOrder();showToast(`已填入${list.length}款商品，请核对订单`);
